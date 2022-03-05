@@ -12,12 +12,15 @@ namespace NewPingTool
         //全域變數
         float A1 = 0; //x軸計數器
         int ms_X = 0; //x軸座標
+        int avg_y = 0;//平均值y軸
         int Run_Counter = 0;
         int timeout; //毫秒
         string locate;//目標位置
         int Ticks; //執行間隔
         bool ForeverRefish; //即時更新圖表焦點 核取方塊
         string IPAddress;
+        double AvgT;
+        double AvgMS;
 
 
         //執行類別
@@ -183,6 +186,9 @@ namespace NewPingTool
                                         + " 回覆: [" + IPAddress + "] "
                                         + " 延遲: " + UseTime
                                         + " 毫秒。");
+                        //#####################################
+                        //#            刷新延遲圖表           #
+                        //#####################################
                         A1 = Convert.ToInt32(UseTime); //字串值轉換
                         chart1.Series[0].Points.AddXY(ms_X, A1); //X點以定義為0 Y點定義為延遲值
                         if (ms_X > 10)
@@ -190,6 +196,19 @@ namespace NewPingTool
                             chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - 10; //將x軸焦點維持在最新的點那邊
                         }
                         ms_X++;
+                        //#####################################
+                        //#            刷新平均延遲           #
+                        //#####################################
+                        //取平均值
+                        AvgMS += r.RoundtripTime;
+                        AvgT = AvgMS/ms_X;
+                        chart1.Series[1].Points.AddXY(ms_X, AvgT);
+
+                        //chart1.Series[1].Points.AddXY(ms_X, A1); //X點以定義為0 Y點定義為延遲值
+
+                        //#####################################
+                        //#            校正圖表焦點           #
+                        //#####################################
                         if (chart1.ChartAreas[0].AxisY.ScaleView.Position < r.RoundtripTime & ForeverRefish == true)//設定y軸焦點
                         {
                             chart1.ChartAreas[0].AxisY.ScaleView.Position = r.RoundtripTime + 3;
@@ -226,12 +245,6 @@ namespace NewPingTool
                         A1 = Convert.ToInt32(UseTime); //字串值轉換
                         return;
                     }
-                    //#################
-                    //#   其他備註    #
-                    //#################
-                    //IPV4 || IPV6 r.Address.ToString()
-                    //IPV4 r.Address.MapToIPv4()
-                    //IPV6 r.Address.MapToIPv6()
                 }
 
                 //###################
@@ -271,7 +284,9 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 ReNewTimer.Enabled = false;
                 chart1.Series[0].Points.Clear();
+                chart1.Series[1].Points.Clear();
                 chart1.Series[0].Points.AddXY(0, 0);
+                chart1.Series[1].Points.AddXY(0, 0);
                 chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
                 MessageBox.Show(ex.Message);
             }
@@ -320,7 +335,9 @@ namespace NewPingTool
                 ReNewTimer.Enabled = false;
                 ReNewTimer.Stop();
                 chart1.Series[0].Points.Clear();
+                chart1.Series[1].Points.Clear();
                 chart1.Series[0].Points.AddXY(0, 0);
+                chart1.Series[1].Points.AddXY(0, 0);
                 chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - ms_X;
             }
             else
@@ -328,7 +345,9 @@ namespace NewPingTool
                 ms_X = 0;
                 ReNewTimer.Enabled = false;
                 chart1.Series[0].Points.Clear();
+                chart1.Series[1].Points.Clear();
                 chart1.Series[0].Points.AddXY(0, 0);
+                chart1.Series[1].Points.AddXY(0, 0);
                 chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - ms_X;
             }
         }
@@ -340,7 +359,10 @@ namespace NewPingTool
             listBox1.Items.Clear();
             textBox4.Text = "0";
             chart1.Series[0].Points.Clear();
+            chart1.Series[1].Points.Clear();
             chart1.Series[0].Points.AddXY(0, 0);
+            chart1.Series[1].Points.AddXY(0, 0);
+            chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
         }
 
         private void toolTip1_Popup(object sender, PopupEventArgs e)
