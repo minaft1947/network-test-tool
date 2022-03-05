@@ -380,7 +380,6 @@ namespace NewPingTool
             int.TryParse(textBox2.Text, out int s);//嘗試轉換填寫延遲之方塊內容並輸出成功值到s
             if (textBox2.Text == string.Empty || s == 0) //如果延遲方格內未填入字串或嘗試轉換回傳失敗則執行
             {
-                MessageBox.Show("間格不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 ReNewTimer.Stop();
                 return;
             }
