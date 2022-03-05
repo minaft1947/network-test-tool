@@ -325,6 +325,7 @@ namespace NewPingTool
             this.checkBox1.TabIndex = 17;
             this.checkBox1.Text = "即時刷新圖表焦點";
             this.checkBox1.UseVisualStyleBackColor = true;
+            this.checkBox1.Visible = false;
             this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // checkBoxV4
