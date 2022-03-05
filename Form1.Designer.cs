@@ -36,7 +36,6 @@ namespace NewPingTool
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.ReNewTimer = new System.Windows.Forms.Timer(this.components);
-            this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.listBox1 = new System.Windows.Forms.ListBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.textBox4 = new System.Windows.Forms.TextBox();
@@ -51,47 +50,45 @@ namespace NewPingTool
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.textBox10 = new System.Windows.Forms.TextBox();
+            this.textBox9 = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.textBox8 = new System.Windows.Forms.TextBox();
+            this.textBox7 = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.textBox6 = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.checkBoxV6 = new System.Windows.Forms.CheckBox();
+            this.checkBoxV4 = new System.Windows.Forms.CheckBox();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.textBox5 = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.checkBoxV4 = new System.Windows.Forms.CheckBox();
-            this.checkBoxV6 = new System.Windows.Forms.CheckBox();
-            this.groupBox3.SuspendLayout();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.groupBox1.SuspendLayout();
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
+            this.groupBox3.SuspendLayout();
             this.SuspendLayout();
             // 
             // ReNewTimer
             // 
             this.ReNewTimer.Tick += new System.EventHandler(this.ReNewTimer_Tick);
             // 
-            // groupBox3
-            // 
-            this.groupBox3.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.groupBox3.Controls.Add(this.listBox1);
-            this.groupBox3.Location = new System.Drawing.Point(710, 12);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(493, 681);
-            this.groupBox3.TabIndex = 11;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "記錄";
-            // 
             // listBox1
             // 
-            this.listBox1.ColumnWidth = 300;
+            this.listBox1.ColumnWidth = 3000;
             this.listBox1.Font = new System.Drawing.Font("思源黑體 TW", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.listBox1.FormattingEnabled = true;
             this.listBox1.HorizontalExtent = 360;
             this.listBox1.HorizontalScrollbar = true;
-            this.listBox1.IntegralHeight = false;
             this.listBox1.ItemHeight = 23;
             this.listBox1.Location = new System.Drawing.Point(6, 21);
             this.listBox1.MaximumSize = new System.Drawing.Size(9999, 9999);
             this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(481, 654);
+            this.listBox1.Size = new System.Drawing.Size(592, 648);
             this.listBox1.TabIndex = 4;
             // 
             // groupBox2
@@ -216,13 +213,22 @@ namespace NewPingTool
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(144, 40);
             this.button1.TabIndex = 1;
-            this.button1.Text = "開始";
+            this.button1.Text = "開始 / 繼續";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // groupBox1
             // 
             this.groupBox1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.groupBox1.Controls.Add(this.textBox10);
+            this.groupBox1.Controls.Add(this.textBox9);
+            this.groupBox1.Controls.Add(this.label8);
+            this.groupBox1.Controls.Add(this.textBox8);
+            this.groupBox1.Controls.Add(this.textBox7);
+            this.groupBox1.Controls.Add(this.label7);
+            this.groupBox1.Controls.Add(this.label6);
+            this.groupBox1.Controls.Add(this.textBox6);
+            this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.checkBoxV6);
             this.groupBox1.Controls.Add(this.checkBoxV4);
             this.groupBox1.Controls.Add(this.checkBox1);
@@ -245,6 +251,131 @@ namespace NewPingTool
             this.groupBox1.TabIndex = 9;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "設置與輸出控制";
+            // 
+            // textBox10
+            // 
+            this.textBox10.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox10.Location = new System.Drawing.Point(375, 116);
+            this.textBox10.Name = "textBox10";
+            this.textBox10.ReadOnly = true;
+            this.textBox10.Size = new System.Drawing.Size(57, 27);
+            this.textBox10.TabIndex = 28;
+            this.textBox10.Text = "N/A";
+            // 
+            // textBox9
+            // 
+            this.textBox9.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox9.Location = new System.Drawing.Point(315, 116);
+            this.textBox9.Name = "textBox9";
+            this.textBox9.ReadOnly = true;
+            this.textBox9.Size = new System.Drawing.Size(54, 27);
+            this.textBox9.TabIndex = 27;
+            this.textBox9.Text = "N/A";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label8.Location = new System.Drawing.Point(238, 122);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(71, 15);
+            this.label8.TabIndex = 26;
+            this.label8.Text = "成敗次數:";
+            // 
+            // textBox8
+            // 
+            this.textBox8.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox8.Location = new System.Drawing.Point(315, 83);
+            this.textBox8.Name = "textBox8";
+            this.textBox8.ReadOnly = true;
+            this.textBox8.Size = new System.Drawing.Size(117, 27);
+            this.textBox8.TabIndex = 25;
+            this.textBox8.Text = "N/A";
+            // 
+            // textBox7
+            // 
+            this.textBox7.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox7.Location = new System.Drawing.Point(315, 50);
+            this.textBox7.Name = "textBox7";
+            this.textBox7.ReadOnly = true;
+            this.textBox7.Size = new System.Drawing.Size(117, 27);
+            this.textBox7.TabIndex = 24;
+            this.textBox7.Text = "N/A";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label7.Location = new System.Drawing.Point(238, 87);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(71, 15);
+            this.label7.TabIndex = 23;
+            this.label7.Text = "最低延遲:";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label6.Location = new System.Drawing.Point(238, 54);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(71, 15);
+            this.label6.TabIndex = 22;
+            this.label6.Text = "平均延遲:";
+            // 
+            // textBox6
+            // 
+            this.textBox6.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox6.Location = new System.Drawing.Point(315, 21);
+            this.textBox6.Name = "textBox6";
+            this.textBox6.ReadOnly = true;
+            this.textBox6.Size = new System.Drawing.Size(117, 27);
+            this.textBox6.TabIndex = 21;
+            this.textBox6.Text = "N/A";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label5.Location = new System.Drawing.Point(238, 25);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(71, 15);
+            this.label5.TabIndex = 20;
+            this.label5.Text = "最高延遲:";
+            // 
+            // checkBoxV6
+            // 
+            this.checkBoxV6.AutoSize = true;
+            this.checkBoxV6.Font = new System.Drawing.Font("新細明體", 11F);
+            this.checkBoxV6.Location = new System.Drawing.Point(454, 71);
+            this.checkBoxV6.Name = "checkBoxV6";
+            this.checkBoxV6.Size = new System.Drawing.Size(128, 19);
+            this.checkBoxV6.TabIndex = 19;
+            this.checkBoxV6.Text = "強制以IPv6輸出";
+            this.checkBoxV6.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxV4
+            // 
+            this.checkBoxV4.AutoSize = true;
+            this.checkBoxV4.Font = new System.Drawing.Font("新細明體", 11F);
+            this.checkBoxV4.Location = new System.Drawing.Point(454, 46);
+            this.checkBoxV4.Name = "checkBoxV4";
+            this.checkBoxV4.Size = new System.Drawing.Size(128, 19);
+            this.checkBoxV4.TabIndex = 18;
+            this.checkBoxV4.Text = "強制以IPv4輸出";
+            this.checkBoxV4.UseVisualStyleBackColor = true;
+            // 
+            // checkBox1
+            // 
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Font = new System.Drawing.Font("新細明體", 11F);
+            this.checkBox1.Location = new System.Drawing.Point(454, 21);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(146, 19);
+            this.checkBox1.TabIndex = 17;
+            this.checkBox1.Text = "即時刷新圖表焦點";
+            this.checkBox1.UseVisualStyleBackColor = true;
+            this.checkBox1.Visible = false;
+            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // textBox5
             // 
@@ -290,12 +421,13 @@ namespace NewPingTool
             this.chart1.Legends.Add(legend1);
             this.chart1.Location = new System.Drawing.Point(6, 21);
             this.chart1.Name = "chart1";
+            this.chart1.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
             series1.BackImageTransparentColor = System.Drawing.Color.White;
             series1.BackSecondaryColor = System.Drawing.Color.White;
             series1.BorderColor = System.Drawing.Color.CornflowerBlue;
             series1.BorderWidth = 2;
             series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
             series1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(236)))), ((int)(((byte)(247)))));
             series1.Legend = "Legend1";
             series1.LegendText = "延遲";
@@ -303,8 +435,8 @@ namespace NewPingTool
             series2.BackImageWrapMode = System.Windows.Forms.DataVisualization.Charting.ChartImageWrapMode.Unscaled;
             series2.BorderWidth = 2;
             series2.ChartArea = "ChartArea1";
-            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
-            series2.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series2.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
             series2.Legend = "Legend1";
             series2.LegendText = "平均延遲";
             series2.Name = "MsAvg_Series";
@@ -315,46 +447,22 @@ namespace NewPingTool
             this.chart1.Text = "chart1";
             this.chart1.TextAntiAliasingQuality = System.Windows.Forms.DataVisualization.Charting.TextAntiAliasingQuality.SystemDefault;
             // 
-            // checkBox1
+            // groupBox3
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.checkBox1.Location = new System.Drawing.Point(454, 21);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(146, 19);
-            this.checkBox1.TabIndex = 17;
-            this.checkBox1.Text = "即時刷新圖表焦點";
-            this.checkBox1.UseVisualStyleBackColor = true;
-            this.checkBox1.Visible = false;
-            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
-            // 
-            // checkBoxV4
-            // 
-            this.checkBoxV4.AutoSize = true;
-            this.checkBoxV4.Font = new System.Drawing.Font("新細明體", 11F);
-            this.checkBoxV4.Location = new System.Drawing.Point(454, 46);
-            this.checkBoxV4.Name = "checkBoxV4";
-            this.checkBoxV4.Size = new System.Drawing.Size(128, 19);
-            this.checkBoxV4.TabIndex = 18;
-            this.checkBoxV4.Text = "強制以IPv4輸出";
-            this.checkBoxV4.UseVisualStyleBackColor = true;
-            // 
-            // checkBoxV6
-            // 
-            this.checkBoxV6.AutoSize = true;
-            this.checkBoxV6.Font = new System.Drawing.Font("新細明體", 11F);
-            this.checkBoxV6.Location = new System.Drawing.Point(454, 71);
-            this.checkBoxV6.Name = "checkBoxV6";
-            this.checkBoxV6.Size = new System.Drawing.Size(128, 19);
-            this.checkBoxV6.TabIndex = 19;
-            this.checkBoxV6.Text = "強制以IPv6輸出";
-            this.checkBoxV6.UseVisualStyleBackColor = true;
+            this.groupBox3.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.groupBox3.Controls.Add(this.listBox1);
+            this.groupBox3.Location = new System.Drawing.Point(710, 12);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(604, 681);
+            this.groupBox3.TabIndex = 11;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "記錄";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1216, 700);
+            this.ClientSize = new System.Drawing.Size(1326, 700);
             this.Controls.Add(this.groupBox4);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
@@ -362,11 +470,11 @@ namespace NewPingTool
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form1";
             this.Text = "網路延遲測試工具";
-            this.groupBox3.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
+            this.groupBox3.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -375,7 +483,6 @@ namespace NewPingTool
         #endregion
 
         private System.Windows.Forms.Timer ReNewTimer;
-        private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.ListBox listBox1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.TextBox textBox4;
@@ -391,12 +498,22 @@ namespace NewPingTool
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox4;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.TextBox textBox5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.CheckBox checkBox1;
         private System.Windows.Forms.CheckBox checkBoxV6;
         private System.Windows.Forms.CheckBox checkBoxV4;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+        private System.Windows.Forms.TextBox textBox6;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.TextBox textBox8;
+        private System.Windows.Forms.TextBox textBox7;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.TextBox textBox9;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.TextBox textBox10;
+        private System.Windows.Forms.GroupBox groupBox3;
     }
 }
 
