@@ -42,7 +42,6 @@ namespace NewPingTool
             this.textBox4 = new System.Windows.Forms.TextBox();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.button5 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
@@ -56,6 +55,9 @@ namespace NewPingTool
             this.label4 = new System.Windows.Forms.Label();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.checkBoxV4 = new System.Windows.Forms.CheckBox();
+            this.checkBoxV6 = new System.Windows.Forms.CheckBox();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -79,6 +81,7 @@ namespace NewPingTool
             // 
             // listBox1
             // 
+            this.listBox1.ColumnWidth = 300;
             this.listBox1.Font = new System.Drawing.Font("思源黑體 TW", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.listBox1.FormattingEnabled = true;
             this.listBox1.HorizontalExtent = 360;
@@ -108,18 +111,18 @@ namespace NewPingTool
             this.textBox4.Location = new System.Drawing.Point(154, 83);
             this.textBox4.Name = "textBox4";
             this.textBox4.ReadOnly = true;
-            this.textBox4.Size = new System.Drawing.Size(51, 27);
+            this.textBox4.Size = new System.Drawing.Size(78, 27);
             this.textBox4.TabIndex = 14;
             this.textBox4.Text = "0";
             // 
             // textBox3
             // 
             this.textBox3.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox3.Location = new System.Drawing.Point(97, 83);
+            this.textBox3.Location = new System.Drawing.Point(87, 83);
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(51, 27);
+            this.textBox3.Size = new System.Drawing.Size(61, 27);
             this.textBox3.TabIndex = 13;
-            this.textBox3.Text = "10";
+            this.textBox3.Text = "100";
             // 
             // label3
             // 
@@ -131,20 +134,10 @@ namespace NewPingTool
             this.label3.TabIndex = 12;
             this.label3.Text = "執行次數:";
             // 
-            // button5
-            // 
-            this.button5.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button5.Location = new System.Drawing.Point(4, 136);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(144, 40);
-            this.button5.TabIndex = 11;
-            this.button5.Text = "測試";
-            this.button5.UseVisualStyleBackColor = true;
-            // 
             // button4
             // 
             this.button4.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button4.Location = new System.Drawing.Point(154, 182);
+            this.button4.Location = new System.Drawing.Point(154, 197);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(144, 40);
             this.button4.TabIndex = 10;
@@ -155,7 +148,7 @@ namespace NewPingTool
             // button3
             // 
             this.button3.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button3.Location = new System.Drawing.Point(304, 182);
+            this.button3.Location = new System.Drawing.Point(304, 197);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(144, 40);
             this.button3.TabIndex = 9;
@@ -186,7 +179,7 @@ namespace NewPingTool
             // button2
             // 
             this.button2.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button2.Location = new System.Drawing.Point(454, 182);
+            this.button2.Location = new System.Drawing.Point(454, 197);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(144, 40);
             this.button2.TabIndex = 6;
@@ -202,20 +195,24 @@ namespace NewPingTool
             this.textBox2.Size = new System.Drawing.Size(135, 27);
             this.textBox2.TabIndex = 3;
             this.textBox2.Text = "2000";
+            this.textBox2.TextAlignChanged += new System.EventHandler(this.textBox2_TextChanged);
+            this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
             // 
             // textBox1
             // 
             this.textBox1.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox1.Location = new System.Drawing.Point(82, 21);
+            this.textBox1.Location = new System.Drawing.Point(70, 21);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(135, 27);
+            this.textBox1.Size = new System.Drawing.Size(162, 27);
             this.textBox1.TabIndex = 2;
-            this.textBox1.Text = "192.168.1.1";
+            this.textBox1.Text = "127.0.0.1";
+            this.textBox1.TextAlignChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // button1
             // 
             this.button1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button1.Location = new System.Drawing.Point(4, 182);
+            this.button1.Location = new System.Drawing.Point(4, 198);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(144, 40);
             this.button1.TabIndex = 1;
@@ -226,12 +223,14 @@ namespace NewPingTool
             // groupBox1
             // 
             this.groupBox1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.groupBox1.Controls.Add(this.checkBoxV6);
+            this.groupBox1.Controls.Add(this.checkBoxV4);
+            this.groupBox1.Controls.Add(this.checkBox1);
             this.groupBox1.Controls.Add(this.textBox5);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Controls.Add(this.textBox4);
             this.groupBox1.Controls.Add(this.textBox3);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.button5);
             this.groupBox1.Controls.Add(this.button4);
             this.groupBox1.Controls.Add(this.button3);
             this.groupBox1.Controls.Add(this.label2);
@@ -250,9 +249,9 @@ namespace NewPingTool
             // textBox5
             // 
             this.textBox5.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox5.Location = new System.Drawing.Point(361, 21);
+            this.textBox5.Location = new System.Drawing.Point(127, 118);
             this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(135, 27);
+            this.textBox5.Size = new System.Drawing.Size(105, 27);
             this.textBox5.TabIndex = 16;
             this.textBox5.Text = "999";
             // 
@@ -260,7 +259,7 @@ namespace NewPingTool
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label4.Location = new System.Drawing.Point(244, 25);
+            this.label4.Location = new System.Drawing.Point(10, 122);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(111, 15);
             this.label4.TabIndex = 15;
@@ -316,6 +315,40 @@ namespace NewPingTool
             this.chart1.Text = "chart1";
             this.chart1.TextAntiAliasingQuality = System.Windows.Forms.DataVisualization.Charting.TextAntiAliasingQuality.SystemDefault;
             // 
+            // checkBox1
+            // 
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Font = new System.Drawing.Font("新細明體", 11F);
+            this.checkBox1.Location = new System.Drawing.Point(454, 21);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(146, 19);
+            this.checkBox1.TabIndex = 17;
+            this.checkBox1.Text = "即時刷新圖表焦點";
+            this.checkBox1.UseVisualStyleBackColor = true;
+            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
+            // 
+            // checkBoxV4
+            // 
+            this.checkBoxV4.AutoSize = true;
+            this.checkBoxV4.Font = new System.Drawing.Font("新細明體", 11F);
+            this.checkBoxV4.Location = new System.Drawing.Point(454, 46);
+            this.checkBoxV4.Name = "checkBoxV4";
+            this.checkBoxV4.Size = new System.Drawing.Size(128, 19);
+            this.checkBoxV4.TabIndex = 18;
+            this.checkBoxV4.Text = "強制以IPv4輸出";
+            this.checkBoxV4.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxV6
+            // 
+            this.checkBoxV6.AutoSize = true;
+            this.checkBoxV6.Font = new System.Drawing.Font("新細明體", 11F);
+            this.checkBoxV6.Location = new System.Drawing.Point(454, 71);
+            this.checkBoxV6.Name = "checkBoxV6";
+            this.checkBoxV6.Size = new System.Drawing.Size(128, 19);
+            this.checkBoxV6.TabIndex = 19;
+            this.checkBoxV6.Text = "強制以IPv6輸出";
+            this.checkBoxV6.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -347,7 +380,6 @@ namespace NewPingTool
         private System.Windows.Forms.TextBox textBox4;
         private System.Windows.Forms.TextBox textBox3;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Label label2;
@@ -361,6 +393,9 @@ namespace NewPingTool
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.TextBox textBox5;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.CheckBox checkBoxV6;
+        private System.Windows.Forms.CheckBox checkBoxV4;
     }
 }
 
