@@ -4,6 +4,7 @@ using System.Net.NetworkInformation; //關於調用ping時使用到的成員
 using System.Windows.Forms.DataVisualization.Charting; //使用圖表資料時調用到的成員
 using System.Text;
 using System.Diagnostics;
+using System.Drawing;
 
 namespace NewPingTool
 {
@@ -30,14 +31,10 @@ namespace NewPingTool
         double AvgT =0;
         double AvgMS;
         bool DF = false; //是否允許分割封包
-
-
-
         //執行類別
         Ping p = new Ping();
         PingReply r;
 
-        
         public Form1()
         {
             InitializeComponent();
@@ -196,28 +193,21 @@ namespace NewPingTool
             toolTip13.AutoPopDelay = 600000;
             toolTip14.AutoPopDelay = 600000;
         }
-
         private void ReNewTimer_Tick(object sender, EventArgs e) //計時器在一個刻內執行的事情
         {
             try
             {
-                //#####################################
-                //#          記錄區自動捲動           #
-                //#####################################
+                //記錄區自動捲動
                 listBox1.SelectedIndex = listBox1.Items.Count - 1;
                 listBox1.SelectedIndex = -1;
-                //#####################################
-                //#        Ping執行代表修改           #
-                //#####################################
+                //Ping執行代表修改
                 locate = textBox1.Text;
                 PingOptions Options = new PingOptions();
                 Options.Ttl = TTL; //設定存活時間
                 Options.DontFragment = DF; //是否允許分割封包
                 data = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
                 byte[] buffer = Encoding.ASCII.GetBytes(data);
-                //#####################################
-                //#   執行前檢查目標文字盒是否留空    #
-                //#####################################
+                //執行前檢查目標文字盒是否留空
                 if (string.IsNullOrWhiteSpace(textBox1.Text) == true || textBox1.Text == "")
                 {
                     ReNewTimer.Stop();
@@ -227,9 +217,7 @@ namespace NewPingTool
                 else//檢查通過
                 {
                     r = p.Send(locate, timeout, buffer, Options); //在開始執行時的條件
-                    //######################################################
-                    //#   輸出到listbox的內容並且在從中額外執行新的作業    #
-                    //######################################################
+                    //輸出到listbox的內容並且在從中額外執行新的作業
                     if (r.Status == IPStatus.Success)//完全成功時做
                     {
                         string IPv4 = Convert.ToString(r.Address.MapToIPv4());
@@ -262,9 +250,7 @@ namespace NewPingTool
                         {
                             IPAddress = IPvAll;
                         }
-                        //#####################################
-                        //#        完整的輸出方式配置         #
-                        //#####################################
+                        //完整的輸出方式配置
                         string UseTime = r.RoundtripTime.ToString(); //儲存字串值
                         if (r.Options == null)//由於ipv6不適用TTL與分割封包標誌則先判斷Options是否為null
                         {
@@ -282,14 +268,10 @@ namespace NewPingTool
                                          + " ,延遲: " + UseTime + "ms"
                                          + " ," + TtlDis
                                          + " ," + DfDis);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
+                        //執行次數+1
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            刷新延遲圖表           #
-                        //#####################################
+                        //刷新延遲圖表
                         A1 = Convert.ToInt32(UseTime); //字串值轉換
                         chart1.Series[0].Points.AddXY(ms_X, A1); //X點以定義為0 Y點定義為延遲值
                         if (ms_X > 10)
@@ -297,18 +279,14 @@ namespace NewPingTool
                             chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - 10; //將x軸焦點維持在最新的點那邊
                         }
                         ms_X++;
-                        //#####################################
-                        //#            刷新平均延遲           #
-                        //#####################################
+                        //刷新平均延遲
                         //取平均值
                         AvgMS += r.RoundtripTime;
                         AvgT = AvgMS/ms_X;
                         chart1.Series[1].Points.AddXY(ms_X, AvgT);
                         textBox7.Text = Convert.ToString(AvgT.ToString("0.00")) + "ms";
                         //chart1.Series[1].Points.AddXY(ms_X, A1); //X點以定義為0 Y點定義為延遲值
-                        //#####################################
-                        //#            最大最小延遲           #
-                        //#####################################
+                        //最大最小延遲
                         NowMs = r.RoundtripTime;
                         if(MaxMs < NowMs)
                         {
@@ -331,9 +309,7 @@ namespace NewPingTool
                             MinMs = NowMs;
                             textBox8.Text = Convert.ToString(NowMs);
                         }
-                        //#######################################
-                        //#            計算經過路由             #
-                        //#######################################
+                        //計算經過路由
                         
                         if (r.Options == null)
                         {
@@ -349,163 +325,82 @@ namespace NewPingTool
                     else if(r.Status == IPStatus.TimedOut)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 等待超時(失敗)");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: TOut";
                     }
                     else if (r.Status == IPStatus.DestinationPortUnreachable)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 目標端口擁塞(失敗)");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: DPU";
                     }
                     else if (r.Status == IPStatus.DestinationNetworkUnreachable)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 目標網域/IP不存在(失敗)");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: CF";
                     }
                     else if (r.Status == IPStatus.DestinationProhibited)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 連線被防火牆或管理員拒絕(失敗)[IPV6 ONLY]");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: CF";
                     }
                     else if (r.Status == IPStatus.TimeExceeded)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 留存時間已為0，封包被遺棄(失敗)");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: TE";
                     }
                     else if (r.Status == IPStatus.TtlExpired)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 留存時間已為0，封包被遺棄(失敗)");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: TE";
                     }
                     else if (r.Status == IPStatus.TtlReassemblyTimeExceeded)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 封包分段傳輸，已等待超過60秒(失敗)");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: TT";
                     }
                     else if (r.Status == IPStatus.NoResources)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 本機網路擁塞(失敗)");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: NR";
                     }
                     else if (r.Status == IPStatus.DestinationHostUnreachable)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 目標主機不存在(失敗)");
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: TT";
                     }
                     else
@@ -513,27 +408,15 @@ namespace NewPingTool
                         string UseTime = r.RoundtripTime.ToString(); //儲存字串值
                         listBox1.Items.Add("請求: " + locate.ToString() + " 出現異常例外(失敗)");
                         A1 = Convert.ToInt32(UseTime); //字串值轉換
-                        //#####################################
-                        //#            失敗次數+1             #
-                        //#####################################
                         PingFail = PingFail + 1;
                         textBox10.Text = Convert.ToString(PingFail);
-                        //#####################################
-                        //#            執行次數+1             #
-                        //#####################################
                         PingRun = PingRun + 1;
                         textBox9.Text = Convert.ToString(PingRun);
-                        //#####################################
-                        //#            封包轉傳值             #
-                        //#####################################
                         textBox12.Text = "錯誤: NULL";
                         return;
                     }
                 }
-
-                //###################
-                //#   處理計數器    #
-                //###################
+                //處理計數器
                 int Set_Counter;
                 string SuperRun = "-1";
                 if (textBox3.Text == SuperRun || textBox3.Text == string.Empty ) //如果textbox3為空 或 -1
@@ -567,7 +450,7 @@ namespace NewPingTool
                 chart1.Series[0].Points.AddXY(0, 0);
                 chart1.Series[1].Points.AddXY(0, 0);
                 chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(ex.Message + "\n\n排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤" + "\n2.輸入了不是網域或ip的內容");
             }
         }
 
@@ -659,6 +542,17 @@ namespace NewPingTool
         private void textBox1_TextChanged(object sender, EventArgs e)//如果在執行時修改目標未址會執行動作
         {
             ReNewTimer.Stop();
+            //判斷是不是網址(標頭檢查)
+            if (textBox1.Text.StartsWith("https://") == true)
+            {
+                textBox1.Text = textBox1.Text.Replace("https://", "");//把標頭處理掉
+                textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/")); //把資料處理掉
+            }
+            else if (textBox1.Text.StartsWith("http://") == true)
+            {
+                textBox1.Text = textBox1.Text.Replace("http://", "");//把標頭處理掉
+                textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/")); //把資料處理掉
+            }
         }
 
         private void textBox2_TextChanged(object sender, EventArgs e)//如果在執行時修改執行間隔內容將直接同步
