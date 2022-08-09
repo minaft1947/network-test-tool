@@ -36,8 +36,6 @@ namespace NewPingTool
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.button5 = new System.Windows.Forms.Button();
             this.textBox12 = new System.Windows.Forms.TextBox();
@@ -76,20 +74,22 @@ namespace NewPingTool
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.MenuStrip1 = new System.Windows.Forms.MenuStrip();
             this.Set_Menu = new System.Windows.Forms.ToolStripMenuItem();
-            this.Tool_Menu = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_CreateCfg = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_OutPutCfg = new System.Windows.Forms.ToolStripMenuItem();
+            this.Tool_Menu = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_GetLocateIP = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLogs = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_txt = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_csv = new System.Windows.Forms.ToolStripMenuItem();
+            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
-            this.groupBox4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.MenuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
+            this.groupBox4.SuspendLayout();
             this.SuspendLayout();
             // 
             // flowLayoutPanel1
@@ -99,62 +99,10 @@ namespace NewPingTool
             flowLayoutPanel1.Controls.Add(this.groupBox1);
             flowLayoutPanel1.Controls.Add(this.groupBox3);
             flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            flowLayoutPanel1.Location = new System.Drawing.Point(12, 37);
+            flowLayoutPanel1.Location = new System.Drawing.Point(12, 28);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new System.Drawing.Size(1516, 717);
+            flowLayoutPanel1.Size = new System.Drawing.Size(1516, 705);
             flowLayoutPanel1.TabIndex = 13;
-            // 
-            // groupBox4
-            // 
-            this.groupBox4.AutoSize = true;
-            this.groupBox4.Controls.Add(this.chart1);
-            this.groupBox4.Location = new System.Drawing.Point(3, 3);
-            this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(697, 445);
-            this.groupBox4.TabIndex = 12;
-            this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "圖表";
-            // 
-            // chart1
-            // 
-            this.chart1.AntiAliasing = System.Windows.Forms.DataVisualization.Charting.AntiAliasingStyles.Text;
-            chartArea1.AxisX.InterlacedColor = System.Drawing.Color.White;
-            chartArea1.AxisX.LineColor = System.Drawing.Color.DimGray;
-            chartArea1.AxisX.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
-            chartArea1.AxisY.LineColor = System.Drawing.Color.DimGray;
-            chartArea1.AxisY.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
-            chartArea1.BackImageTransparentColor = System.Drawing.Color.White;
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
-            this.chart1.Location = new System.Drawing.Point(6, 21);
-            this.chart1.Name = "chart1";
-            this.chart1.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
-            series1.BackImageTransparentColor = System.Drawing.Color.White;
-            series1.BackSecondaryColor = System.Drawing.Color.White;
-            series1.BorderColor = System.Drawing.Color.CornflowerBlue;
-            series1.BorderWidth = 2;
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(236)))), ((int)(((byte)(247)))));
-            series1.Legend = "Legend1";
-            series1.LegendText = "延遲";
-            series1.Name = "MS_Series";
-            series2.BackImageWrapMode = System.Windows.Forms.DataVisualization.Charting.ChartImageWrapMode.Unscaled;
-            series2.BorderWidth = 2;
-            series2.ChartArea = "ChartArea1";
-            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series2.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
-            series2.Legend = "Legend1";
-            series2.LegendText = "平均延遲";
-            series2.Name = "MsAvg_Series";
-            this.chart1.Series.Add(series1);
-            this.chart1.Series.Add(series2);
-            this.chart1.Size = new System.Drawing.Size(685, 403);
-            this.chart1.TabIndex = 1;
-            this.chart1.Text = "chart1";
-            this.chart1.TextAntiAliasingQuality = System.Windows.Forms.DataVisualization.Charting.TextAntiAliasingQuality.SystemDefault;
             // 
             // groupBox1
             // 
@@ -524,13 +472,12 @@ namespace NewPingTool
             // 
             this.groupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBox3.AutoSize = true;
             this.groupBox3.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.groupBox3.Controls.Add(this.listBox1);
             this.groupBox3.Location = new System.Drawing.Point(706, 3);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.groupBox3.Size = new System.Drawing.Size(801, 706);
+            this.groupBox3.Size = new System.Drawing.Size(798, 696);
             this.groupBox3.TabIndex = 11;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "記錄";
@@ -542,13 +489,16 @@ namespace NewPingTool
             this.listBox1.FormattingEnabled = true;
             this.listBox1.HorizontalExtent = 360;
             this.listBox1.HorizontalScrollbar = true;
+            this.listBox1.ImeMode = System.Windows.Forms.ImeMode.Off;
             this.listBox1.IntegralHeight = false;
             this.listBox1.ItemHeight = 23;
             this.listBox1.Location = new System.Drawing.Point(6, 14);
             this.listBox1.MaximumSize = new System.Drawing.Size(9999, 9999);
             this.listBox1.Name = "listBox1";
+            this.listBox1.ScrollAlwaysVisible = true;
+            this.listBox1.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple;
             this.listBox1.Size = new System.Drawing.Size(789, 671);
-            this.listBox1.TabIndex = 4;
+            this.listBox1.TabIndex = 1;
             // 
             // ReNewTimer
             // 
@@ -572,7 +522,7 @@ namespace NewPingTool
             this.Tool_Menu});
             this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
             this.MenuStrip1.Name = "MenuStrip1";
-            this.MenuStrip1.Size = new System.Drawing.Size(1528, 24);
+            this.MenuStrip1.Size = new System.Drawing.Size(1550, 24);
             this.MenuStrip1.TabIndex = 14;
             this.MenuStrip1.Text = "menuStrip1";
             // 
@@ -584,15 +534,6 @@ namespace NewPingTool
             this.Set_Menu.Name = "Set_Menu";
             this.Set_Menu.Size = new System.Drawing.Size(43, 20);
             this.Set_Menu.Text = "設定";
-            // 
-            // Tool_Menu
-            // 
-            this.Tool_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Tool_Menu_GetLocateIP,
-            this.Tool_Menu_OutputLogs});
-            this.Tool_Menu.Name = "Tool_Menu";
-            this.Tool_Menu.Size = new System.Drawing.Size(43, 20);
-            this.Tool_Menu.Text = "工具";
             // 
             // Set_Menu_CreateCfg
             // 
@@ -606,11 +547,21 @@ namespace NewPingTool
             this.Set_Menu_OutPutCfg.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_OutPutCfg.Text = "輸出設定檔";
             // 
+            // Tool_Menu
+            // 
+            this.Tool_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Tool_Menu_GetLocateIP,
+            this.Tool_Menu_OutputLogs});
+            this.Tool_Menu.Name = "Tool_Menu";
+            this.Tool_Menu.Size = new System.Drawing.Size(43, 20);
+            this.Tool_Menu.Text = "工具";
+            // 
             // Tool_Menu_GetLocateIP
             // 
             this.Tool_Menu_GetLocateIP.Name = "Tool_Menu_GetLocateIP";
             this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(180, 22);
             this.Tool_Menu_GetLocateIP.Text = "取得本機位置";
+            this.Tool_Menu_GetLocateIP.Click += new System.EventHandler(this.Tool_Menu_GetLocateIP_Click);
             // 
             // Tool_Menu_OutputLogs
             // 
@@ -624,39 +575,90 @@ namespace NewPingTool
             // Tool_Menu_OutputLog_txt
             // 
             this.Tool_Menu_OutputLog_txt.Name = "Tool_Menu_OutputLog_txt";
-            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(180, 22);
+            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(133, 22);
             this.Tool_Menu_OutputLog_txt.Text = "匯出成 .txt";
             // 
             // Tool_Menu_OutputLog_csv
             // 
             this.Tool_Menu_OutputLog_csv.Name = "Tool_Menu_OutputLog_csv";
-            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(180, 22);
+            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(133, 22);
             this.Tool_Menu_OutputLog_csv.Text = "匯出成 .csv";
+            // 
+            // chart1
+            // 
+            this.chart1.AntiAliasing = System.Windows.Forms.DataVisualization.Charting.AntiAliasingStyles.Text;
+            chartArea1.AxisX.InterlacedColor = System.Drawing.Color.White;
+            chartArea1.AxisX.LineColor = System.Drawing.Color.DimGray;
+            chartArea1.AxisX.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
+            chartArea1.AxisY.LineColor = System.Drawing.Color.DimGray;
+            chartArea1.AxisY.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
+            chartArea1.BackImageTransparentColor = System.Drawing.Color.White;
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chart1.Legends.Add(legend1);
+            this.chart1.Location = new System.Drawing.Point(6, 21);
+            this.chart1.Name = "chart1";
+            this.chart1.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
+            series1.BackImageTransparentColor = System.Drawing.Color.White;
+            series1.BackSecondaryColor = System.Drawing.Color.White;
+            series1.BorderColor = System.Drawing.Color.CornflowerBlue;
+            series1.BorderWidth = 2;
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(236)))), ((int)(((byte)(247)))));
+            series1.Legend = "Legend1";
+            series1.LegendText = "延遲";
+            series1.Name = "MS_Series";
+            series2.BackImageWrapMode = System.Windows.Forms.DataVisualization.Charting.ChartImageWrapMode.Unscaled;
+            series2.BorderWidth = 2;
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series2.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
+            series2.Legend = "Legend1";
+            series2.LegendText = "平均延遲";
+            series2.Name = "MsAvg_Series";
+            this.chart1.Series.Add(series1);
+            this.chart1.Series.Add(series2);
+            this.chart1.Size = new System.Drawing.Size(685, 403);
+            this.chart1.TabIndex = 1;
+            this.chart1.Text = "chart1";
+            this.chart1.TextAntiAliasingQuality = System.Windows.Forms.DataVisualization.Charting.TextAntiAliasingQuality.SystemDefault;
+            // 
+            // groupBox4
+            // 
+            this.groupBox4.AutoSize = true;
+            this.groupBox4.Controls.Add(this.chart1);
+            this.groupBox4.Location = new System.Drawing.Point(3, 3);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(697, 445);
+            this.groupBox4.TabIndex = 12;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "圖表";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.AutoSize = true;
-            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(1540, 745);
+            this.ClientSize = new System.Drawing.Size(1550, 745);
             this.Controls.Add(flowLayoutPanel1);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.MenuStrip1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.MenuStrip1;
             this.Name = "Form1";
             this.Text = "網路延遲測試工具";
             flowLayoutPanel1.ResumeLayout(false);
             flowLayoutPanel1.PerformLayout();
-            this.groupBox4.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox3.ResumeLayout(false);
             this.MenuStrip1.ResumeLayout(false);
             this.MenuStrip1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
+            this.groupBox4.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -679,13 +681,11 @@ namespace NewPingTool
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.TextBox textBox5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.CheckBox checkBox1;
         private System.Windows.Forms.CheckBox checkBoxV6;
         private System.Windows.Forms.CheckBox checkBoxV4;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.TextBox textBox6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox textBox8;
@@ -711,6 +711,8 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem Tool_Menu_OutputLogs;
         private System.Windows.Forms.ToolStripMenuItem Tool_Menu_OutputLog_txt;
         private System.Windows.Forms.ToolStripMenuItem Tool_Menu_OutputLog_csv;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
     }
 }
 

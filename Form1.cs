@@ -4,7 +4,11 @@ using System.Net.NetworkInformation; //關於調用ping時使用到的成員
 using System.Windows.Forms.DataVisualization.Charting; //使用圖表資料時調用到的成員
 using System.Text;
 using System.Diagnostics;
-using System.Drawing;
+using System.Net;
+using System.Net.Sockets;
+using System.Net.Security;
+using System.IO;
+using System.Text.RegularExpressions;
 
 namespace NewPingTool
 {
@@ -20,15 +24,17 @@ namespace NewPingTool
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//成功次數計數器
         int TTL = 128; //存活時間
-        long MaxMs = 0;
-        long MinMs = 0;
-        long NowMs = 0;
+        long MaxMs = 0; //最大延遲
+        long MinMs = 0; //最小延遲
+        long NowMs = 0; //現在延遲
         string locate;//目標位置
         string IPAddress; //顯示用目標位置
         string DfDis; //用於ipv6時分割封包旗標返回null時顯示內容
         string TtlDis;//用於ipv6時ttl值回傳null時顯示內容
         string data;
-        double AvgT =0;
+        string ip1; //內網v4
+        string ip2; //內網v6
+        double AvgT = 0;
         double AvgMS;
         bool DF = false; //是否允許分割封包
         //執行類別
@@ -70,15 +76,14 @@ namespace NewPingTool
             ToolTip toolTip14 = new ToolTip();
             ToolTip toolTip15 = new ToolTip();
             //定義控制項會跳出提示的文字
-            toolTip1.SetToolTip(textBox1, "被嘗試PING之主機位址，不可留空，網址去除https，IPv4 or IPv6皆可用。" +
+            toolTip1.SetToolTip(textBox1, "被嘗試PING之主機位址，不可留空，IPv4 or IPv6皆可用，若填入網址將會自動擷取網域。" +
                                           "\n範例:" +
                                           "\ngoogle.com(估狗搜尋引擎) " +
-                                          "\nstaynight.ddns.net(創世神伺服器) " +
                                           "\n127.0.0.1(本機位址)");
 
             toolTip2.SetToolTip(textBox2, "此處意旨每執行一次測試動作之相隔時間。" +
-                                          "\n最快為55毫秒,"+
-                                          "\n由於執行精度問題不建議將數值設置得太小,"+
+                                          "\n最快為55毫秒," +
+                                          "\n由於執行精度問題不建議將數值設置得太小," +
                                           "\n不可為空，僅限數字，以毫秒為單位。");
 
             toolTip3.SetToolTip(textBox3, "填入需要的執行次數，如果不限次數請留空或者填入\"-1\"。");
@@ -86,10 +91,10 @@ namespace NewPingTool
             toolTip4.SetToolTip(textBox4, "次數紀錄區，顯示已經執行幾次。");
 
             toolTip5.SetToolTip(textBox5, "最大等待時間意旨超過該區域內規定時間則判定超時。" +
-                                          "\n由於程式整體執行流暢度考量，最大延遲不建議超過5秒(即5000)"+
-                                          "\n單位為毫秒，若留空則預設999。"+
+                                          "\n由於程式整體執行流暢度考量，最大延遲不建議超過5秒(即5000)" +
+                                          "\n單位為毫秒，若留空則預設999。" +
                                           "\n※幾使timeout也有可能收到回覆封包");
-                                          
+
 
             toolTip6.SetToolTip(chart1, "這是將延遲數值轉換得出的圖表" +
                                         "\n若測試結果為失敗或者超時將不會繪製圖表。");
@@ -102,13 +107,13 @@ namespace NewPingTool
             toolTip11.SetToolTip(textBox9, "此處紀錄實際上已經執行的ping次數，該值受執行間隔與目標主機連線回應能力影響精度。");
             toolTip12.SetToolTip(textBox10, "此處紀錄執行時發生的錯誤次數");
 
-            toolTip13.SetToolTip(textBox12, "此處為由(設定之TTL)-(回傳的TTL)計算出經過的路由數量" + 
+            toolTip13.SetToolTip(textBox12, "此處為由(設定之TTL)-(回傳的TTL)計算出經過的路由數量" +
                                             "\n※該值僅供實驗性參考，若自行修改過TTL值則該參數完全不可信(在預設值128之外的情況下)" +
                                             "\n※該值僅適用於IPV6協議，勾選強制使用IPV4不會改變此值。");
 
-            toolTip14.SetToolTip(textBox11, "此處設定TTL，改變數字才會更新TTL的值。" + 
-                                            "\n※每次經過1個路由TTL值都會被-1。" + 
-                                            "\n※一旦TTL值為0路由將會丟棄封包，並回傳訊息。" + 
+            toolTip14.SetToolTip(textBox11, "此處設定TTL，改變數字才會更新TTL的值。" +
+                                            "\n※每次經過1個路由TTL值都會被-1。" +
+                                            "\n※一旦TTL值為0路由將會丟棄封包，並回傳訊息。" +
                                             "\n※該值僅適用於IPV4協議，在pingIPV6時勾選強制使用IPV4不會改變此值。" +
                                             "\n※windows中預設為128，除非必要否則不建議隨意修改。");
 
@@ -282,13 +287,13 @@ namespace NewPingTool
                         //刷新平均延遲
                         //取平均值
                         AvgMS += r.RoundtripTime;
-                        AvgT = AvgMS/ms_X;
+                        AvgT = AvgMS / ms_X;
                         chart1.Series[1].Points.AddXY(ms_X, AvgT);
                         textBox7.Text = Convert.ToString(AvgT.ToString("0.00")) + "ms";
                         //chart1.Series[1].Points.AddXY(ms_X, A1); //X點以定義為0 Y點定義為延遲值
                         //最大最小延遲
                         NowMs = r.RoundtripTime;
-                        if(MaxMs < NowMs)
+                        if (MaxMs < NowMs)
                         {
                             MaxMs = NowMs;
                             textBox6.Text = Convert.ToString(NowMs);
@@ -310,7 +315,7 @@ namespace NewPingTool
                             textBox8.Text = Convert.ToString(NowMs);
                         }
                         //計算經過路由
-                        
+
                         if (r.Options == null)
                         {
                             textBox12.Text = "Ipv4Only";
@@ -322,7 +327,7 @@ namespace NewPingTool
                             textBox12.Text = Convert.ToString(OTTL - RTTL);
                         }
                     }
-                    else if(r.Status == IPStatus.TimedOut)
+                    else if (r.Status == IPStatus.TimedOut)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 等待超時(失敗)");
                         PingFail = PingFail + 1;
@@ -419,12 +424,12 @@ namespace NewPingTool
                 //處理計數器
                 int Set_Counter;
                 string SuperRun = "-1";
-                if (textBox3.Text == SuperRun || textBox3.Text == string.Empty ) //如果textbox3為空 或 -1
+                if (textBox3.Text == SuperRun || textBox3.Text == string.Empty) //如果textbox3為空 或 -1
                 {
                     Run_Counter = Run_Counter + 1;
                     textBox4.Text = Run_Counter.ToString();
                 }
-                else 
+                else
                 {
                     Set_Counter = Convert.ToInt32(textBox3.Text);
                     if (Run_Counter == Set_Counter)
@@ -450,7 +455,7 @@ namespace NewPingTool
                 chart1.Series[0].Points.AddXY(0, 0);
                 chart1.Series[1].Points.AddXY(0, 0);
                 chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
-                MessageBox.Show(ex.Message + "\n\n排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤" + "\n2.輸入了不是網域或ip的內容");
+                MessageBox.Show("錯誤: " + ex.Message + "\n\n排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤" + "\n2.輸入了不是網域或ip的內容", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -462,7 +467,7 @@ namespace NewPingTool
                 MessageBox.Show("間格不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            else if (textBox5.Text == string.Empty ) //如果超時方格內未填入字串則將延遲設置為999毫秒
+            else if (textBox5.Text == string.Empty) //如果超時方格內未填入字串則將延遲設置為999毫秒
             {
                 MessageBox.Show("等待回應時間不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 textBox5.Text = "999";
@@ -590,7 +595,7 @@ namespace NewPingTool
 
         private void checkBox2_CheckedChanged(object sender, EventArgs e)
         {
-            if(checkBox1.Checked == true)
+            if (checkBox1.Checked == true)
             {
                 DF = false;//允許封包分割傳送
             }
@@ -621,7 +626,7 @@ namespace NewPingTool
         {
             if (textBox4.Text == "0")
             {
-                MessageBox.Show("在驗證前，請至少先執行過一次ping!","執行意外",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                MessageBox.Show("在驗證前，請至少先執行過一次ping!", "執行意外", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (string.IsNullOrWhiteSpace(textBox5.Text) == true)//檢查延遲
@@ -662,6 +667,39 @@ namespace NewPingTool
                 string command = "/K " + "ping " + locate + " -w " + timeout + " -n " + "10" + "&&" + "pause" + "&&" + "exit";
                 Process.Start("CMD.exe", command);
             }
+        }
+
+        private void Tool_Menu_GetLocateIP_Click(object sender, EventArgs e)
+        {
+            var host = Dns.GetHostEntry(Dns.GetHostName());
+            foreach (var ip in host.AddressList)
+            {
+                if (ip.AddressFamily == AddressFamily.InterNetwork)
+                {
+                    ip1 = ip.ToString();
+                }
+                if (ip.AddressFamily == AddressFamily.InterNetworkV6)
+                {
+                    ip2 = ip.ToString();
+                }
+            }
+            string start_ip = GetExtranetIPAddress();
+            MessageBox.Show("本機內網域(V4): " + ip1 + "\n" + "本機內網域(V6): " + ip2 + "\n本機對外IP:" + start_ip, "IP位址", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+        }
+        private string GetExtranetIPAddress()// 取得外網 IP Address
+        {
+            HttpWebRequest request = WebRequest.Create("https://www.rus.net.tw/myip.php") as HttpWebRequest;
+            request.Method = "GET";
+            request.ContentType = "application/x-www-form-urlencoded";
+            string ip = string.Empty;
+            WebResponse response = request.GetResponse();
+            using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+            {
+                string result = reader.ReadToEnd();
+                string pattern = @"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}";
+                ip = Regex.Match(result, pattern).ToString();
+            }
+            return ip; // result: 210.125.21.xxx
         }
     }
 }
