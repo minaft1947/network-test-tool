@@ -540,12 +540,14 @@ namespace NewPingTool
             this.Set_Menu_CreateCfg.Name = "Set_Menu_CreateCfg";
             this.Set_Menu_CreateCfg.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_CreateCfg.Text = "建立設定檔";
+            this.Set_Menu_CreateCfg.Click += new System.EventHandler(this.Set_Menu_CreateCfg_Click);
             // 
             // Set_Menu_OutPutCfg
             // 
             this.Set_Menu_OutPutCfg.Name = "Set_Menu_OutPutCfg";
             this.Set_Menu_OutPutCfg.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_OutPutCfg.Text = "輸出設定檔";
+            this.Set_Menu_OutPutCfg.Click += new System.EventHandler(this.Set_Menu_OutPutCfg_Click);
             // 
             // Tool_Menu
             // 
@@ -575,14 +577,16 @@ namespace NewPingTool
             // Tool_Menu_OutputLog_txt
             // 
             this.Tool_Menu_OutputLog_txt.Name = "Tool_Menu_OutputLog_txt";
-            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(133, 22);
+            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(180, 22);
             this.Tool_Menu_OutputLog_txt.Text = "匯出成 .txt";
+            this.Tool_Menu_OutputLog_txt.Click += new System.EventHandler(this.Tool_Menu_OutputLog_txt_Click);
             // 
             // Tool_Menu_OutputLog_csv
             // 
             this.Tool_Menu_OutputLog_csv.Name = "Tool_Menu_OutputLog_csv";
-            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(133, 22);
+            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(180, 22);
             this.Tool_Menu_OutputLog_csv.Text = "匯出成 .csv";
+            this.Tool_Menu_OutputLog_csv.Click += new System.EventHandler(this.Tool_Menu_OutputLog_csv_Click);
             // 
             // chart1
             // 

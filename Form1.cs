@@ -684,11 +684,11 @@ namespace NewPingTool
                 }
             }
             string start_ip = GetExtranetIPAddress();
-            MessageBox.Show("本機內網域(V4): " + ip1 + "\n" + "本機內網域(V6): " + ip2 + "\n本機對外IP:" + start_ip, "IP位址", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+            MessageBox.Show("本機內網域(V4): " + ip1 + "\n" + "本機內網域(V6): " + ip2 + "\n本機對外IP:" + start_ip, "IP位址資訊", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
         }
         private string GetExtranetIPAddress()// 取得外網 IP Address
         {
-            HttpWebRequest request = WebRequest.Create("https://www.rus.net.tw/myip.php") as HttpWebRequest;
+            HttpWebRequest request = WebRequest.Create("https://www.rus.net.tw/myip.php") as HttpWebRequest; //通過外部網站傳遞資訊過濾
             request.Method = "GET";
             request.ContentType = "application/x-www-form-urlencoded";
             string ip = string.Empty;
@@ -700,6 +700,25 @@ namespace NewPingTool
                 ip = Regex.Match(result, pattern).ToString();
             }
             return ip; // result: 210.125.21.xxx
+        }
+        private void Tool_Menu_OutputLog_txt_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!","功能未開放:",MessageBoxButtons.OK,MessageBoxIcon.Information);
+        }
+
+        private void Tool_Menu_OutputLog_csv_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未開放:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void Set_Menu_CreateCfg_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未開放:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void Set_Menu_OutPutCfg_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未開放:", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
