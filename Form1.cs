@@ -274,7 +274,7 @@ namespace NewPingTool
                                          + " ," + TtlDis
                                          + " ," + DfDis);
                         //執行次數+1
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         //刷新延遲圖表
                         A1 = Convert.ToInt32(UseTime); //字串值轉換
@@ -330,81 +330,81 @@ namespace NewPingTool
                     else if (r.Status == IPStatus.TimedOut)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 等待超時(失敗)");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: TOut";
                     }
                     else if (r.Status == IPStatus.DestinationPortUnreachable)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 目標端口擁塞(失敗)");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: DPU";
                     }
                     else if (r.Status == IPStatus.DestinationNetworkUnreachable)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 目標網域/IP不存在(失敗)");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: CF";
                     }
                     else if (r.Status == IPStatus.DestinationProhibited)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 連線被防火牆或管理員拒絕(失敗)[IPV6 ONLY]");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: CF";
                     }
                     else if (r.Status == IPStatus.TimeExceeded)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 留存時間已為0，封包被遺棄(失敗)");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: TE";
                     }
                     else if (r.Status == IPStatus.TtlExpired)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 留存時間已為0，封包被遺棄(失敗)");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: TE";
                     }
                     else if (r.Status == IPStatus.TtlReassemblyTimeExceeded)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 封包分段傳輸，已等待超過60秒(失敗)");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: TT";
                     }
                     else if (r.Status == IPStatus.NoResources)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 本機網路擁塞(失敗)");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: NR";
                     }
                     else if (r.Status == IPStatus.DestinationHostUnreachable)
                     {
                         listBox1.Items.Add("請求: " + locate.ToString() + " 目標主機不存在(失敗)");
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: TT";
                     }
@@ -413,9 +413,9 @@ namespace NewPingTool
                         string UseTime = r.RoundtripTime.ToString(); //儲存字串值
                         listBox1.Items.Add("請求: " + locate.ToString() + " 出現異常例外(失敗)");
                         A1 = Convert.ToInt32(UseTime); //字串值轉換
-                        PingFail = PingFail + 1;
+                        PingFail++;
                         textBox10.Text = Convert.ToString(PingFail);
-                        PingRun = PingRun + 1;
+                        PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         textBox12.Text = "錯誤: NULL";
                         return;
@@ -426,7 +426,7 @@ namespace NewPingTool
                 string SuperRun = "-1";
                 if (textBox3.Text == SuperRun || textBox3.Text == string.Empty) //如果textbox3為空 或 -1
                 {
-                    Run_Counter = Run_Counter + 1;
+                    Run_Counter++;
                     textBox4.Text = Run_Counter.ToString();
                 }
                 else
@@ -440,7 +440,7 @@ namespace NewPingTool
                     }
                     else
                     {
-                        Run_Counter = Run_Counter + 1;
+                        Run_Counter++;
                         textBox4.Text = Run_Counter.ToString();
                     }
                 }
@@ -473,7 +473,7 @@ namespace NewPingTool
                 textBox5.Text = "999";
                 return;
             }
-            else if (Convert.ToInt32(textBox5.Text) >= 0)
+            else if (Convert.ToInt32(textBox5.Text) <= 0)
             {
                 MessageBox.Show("等待回應時間不可以小於等於零", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 textBox5.Text = "1";
