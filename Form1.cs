@@ -467,10 +467,16 @@ namespace NewPingTool
                 MessageBox.Show("間格不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            else if (textBox5.Text == string.Empty) //如果超時方格內未填入字串則將延遲設置為999毫秒
+            else if (textBox5.Text == string.Empty ) //如果超時方格內未填入字串則將延遲設置為999毫秒
             {
                 MessageBox.Show("等待回應時間不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 textBox5.Text = "999";
+                return;
+            }
+            else if (Convert.ToInt32(textBox5.Text) >= 0)
+            {
+                MessageBox.Show("等待回應時間不可以小於等於零", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox5.Text = "1";
                 return;
             }
 
@@ -544,7 +550,7 @@ namespace NewPingTool
             chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)//如果在執行時修改目標未址會執行動作
+        private void textBox1_TextChanged(object sender, EventArgs e)//如果在執行時修改目標位置會執行動作
         {
             ReNewTimer.Stop();
             //判斷是不是網址(標頭檢查)
@@ -711,14 +717,153 @@ namespace NewPingTool
             MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未開放:", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private void Set_Menu_CreateCfg_Click(object sender, EventArgs e)
+        private void Set_Menu_OutputCfg_Click(object sender, EventArgs e)
         {
             MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未開放:", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private void Set_Menu_OutPutCfg_Click(object sender, EventArgs e)
+        private void Set_Menu_Cfg_RegularDelay_5000_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未開放:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (Set_Menu_Cfg_RegularDelay.Checked == false)
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                textBox5.Text = "5000";
+                textBox5.ReadOnly = true;
+            }
+            else if(textBox5.Text != "5000")
+            {
+                textBox5.Text = "5000";
+            }
+            else
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = false;
+                textBox5.ReadOnly = false;
+            }
+        }
+
+        private void Set_Menu_Cfg_RegularDelay_1000_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_RegularDelay.Checked == false)
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                textBox5.Text = "1000";
+                textBox5.ReadOnly = true;
+            }
+            else if (textBox5.Text != "1000")
+            {
+                textBox5.Text = "1000";
+            }
+            else
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = false;
+                textBox5.ReadOnly = false;
+            }
+        }
+
+        private void Set_Menu_Cfg_RegularDelay_500_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_RegularDelay.Checked == false)
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                textBox5.Text = "500";
+                textBox5.ReadOnly = true;
+            }
+            else if (textBox5.Text != "500")
+            {
+                textBox5.Text = "500";
+            }
+            else
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = false;
+                textBox5.ReadOnly = false;
+            }
+        }
+
+        private void Set_Menu_Cfg_RegularDelay_300_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_RegularDelay.Checked == false)
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                textBox5.Text = "300";
+                textBox5.ReadOnly = true;
+            }
+            else if (textBox5.Text != "300")
+            {
+                textBox5.Text = "300";
+            }
+            else
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = false;
+                textBox5.ReadOnly = false;
+            }
+        }
+        private void Set_Menu_Cfg_RegularDelay_200_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_RegularDelay.Checked == false)
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                textBox5.Text = "200";
+                textBox5.ReadOnly = true;
+            }
+            else if (textBox5.Text != "200")
+            {
+                textBox5.Text = "200";
+            }
+            else
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = false;
+                textBox5.ReadOnly = false;
+            }
+        }
+
+        private void Set_Menu_Cfg_RegularDelay_100_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_RegularDelay.Checked == false)
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                textBox5.Text = "100";
+                textBox5.ReadOnly = true;
+            }
+            else if (textBox5.Text != "100")
+            {
+                textBox5.Text = "100";
+            }
+            else
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = false;
+                textBox5.ReadOnly = false;
+            }
+        }
+
+        private void Set_Menu_Cfg_RegularDelay_50_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_RegularDelay.Checked == false)
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                textBox5.Text = "50";
+                textBox5.ReadOnly = true;
+            }
+            else if (textBox5.Text != "50")
+            {
+                textBox5.Text = "50";
+            }
+            else
+            {
+                Set_Menu_Cfg_RegularDelay.Checked = false;
+                textBox5.ReadOnly = false;
+            }
+        }
+
+        private void Set_Menu_Cfg_RegularDelay_OnlySet_Click(object sender, EventArgs e)
+        {
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                textBox5.ReadOnly = true;
+        }
+
+        private void Set_Menu_Cfg_RegularDelay_StopRegular_Click(object sender, EventArgs e)
+        {
+            Set_Menu_Cfg_RegularDelay.Checked = false;
+            textBox5.ReadOnly = false;
         }
     }
 }
