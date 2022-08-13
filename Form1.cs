@@ -731,18 +731,26 @@ namespace NewPingTool
         }
         private string GetExtranetIPAddress()// 取得外網 IP Address
         {
-            HttpWebRequest request = WebRequest.Create("https://www.rus.net.tw/myip.php") as HttpWebRequest; //通過外部網站傳遞資訊過濾
-            request.Method = "GET";
-            request.ContentType = "application/x-www-form-urlencoded";
-            string ip = string.Empty;
-            WebResponse response = request.GetResponse();
-            using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+            try
             {
-                string result = reader.ReadToEnd();
-                string pattern = @"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}";
-                ip = Regex.Match(result, pattern).ToString();
+                HttpWebRequest request = WebRequest.Create("https://www.rus.net.tw/myip.php") as HttpWebRequest; //通過外部網站傳遞資訊過濾
+                request.Method = "GET";
+                request.ContentType = "application/x-www-form-urlencoded";
+                string ip = string.Empty;
+                WebResponse response = request.GetResponse();
+                using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                {
+                    string result = reader.ReadToEnd();
+                    string pattern = @"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}";
+                    ip = Regex.Match(result, pattern).ToString();
+                }
+                return ip; // result: 210.125.21.xxx
             }
-            return ip; // result: 210.125.21.xxx
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\n白話翻譯: 測試IP的伺服器炸掉了!" , "錯誤" ,MessageBoxButtons.OK ,MessageBoxIcon.Warning);
+                return "ServerError";
+            }
         }
         private void Tool_Menu_OutputLog_txt_Click(object sender, EventArgs e)
         {
