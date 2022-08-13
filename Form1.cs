@@ -479,15 +479,11 @@ namespace NewPingTool
                 timeout = Convert.ToInt32(textBox5.Text);//設定TimeOut為延遲方塊內的字串轉換
                 ReNewTimer.Enabled = true;
                 ReNewTimer.Interval = Ticks;
+                RunTimer.Enabled = true;
+                RunTimer.Interval = 1000;
                 ReNewTimer.Start();
                 RunTimer.Start();
             }
-            //if (ReNewTimer.Enabled == true)
-            //{
-            //    ReNewTimer.Interval = Ticks;
-            //    ReNewTimer.Start();
-            //}
-            
         }
 
         private void button4_Click(object sender, EventArgs e)//暫停按鈕
@@ -921,19 +917,7 @@ namespace NewPingTool
                 Timer_h = 0;
                 Timer_d++;
             }
-
-            if(Timer_m < 0)
-            {
-                RunTimerBox.Text = Convert.ToString(Timer_s);
-            }
-            else if(Timer_m > 0)
-            {
-                RunTimerBox.Text = Convert.ToString(Timer_s) + ":" + Convert.ToString(Timer_m);
-            }
-            else if(Timer_h > 0)
-            {
-                RunTimerBox.Text = Convert.ToString(Timer_s) + ":" + Convert.ToString(Timer_m) + ":" + Convert.ToString(Timer_h);
-            }
+            RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h)+ "小時 ";
         }
     }
 }
