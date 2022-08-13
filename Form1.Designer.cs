@@ -31,10 +31,10 @@ namespace NewPingTool
         {
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series9 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series10 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
@@ -97,6 +97,12 @@ namespace NewPingTool
             this.label11 = new System.Windows.Forms.Label();
             this.RunTimerBox = new System.Windows.Forms.TextBox();
             this.RunTimer = new System.Windows.Forms.Timer(this.components);
+            this.SetRunTimer = new System.Windows.Forms.Timer(this.components);
+            this.label12 = new System.Windows.Forms.Label();
+            this.SetRunTimerBox = new System.Windows.Forms.TextBox();
+            this.Set_Menu_Cfg_RunMethod = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_RunMethod_Timer = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_RunMethod_Counter = new System.Windows.Forms.ToolStripMenuItem();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -132,39 +138,39 @@ namespace NewPingTool
             // chart1
             // 
             this.chart1.AntiAliasing = System.Windows.Forms.DataVisualization.Charting.AntiAliasingStyles.Text;
-            chartArea5.AxisX.InterlacedColor = System.Drawing.Color.White;
-            chartArea5.AxisX.LineColor = System.Drawing.Color.DimGray;
-            chartArea5.AxisX.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
-            chartArea5.AxisY.LineColor = System.Drawing.Color.DimGray;
-            chartArea5.AxisY.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
-            chartArea5.BackImageTransparentColor = System.Drawing.Color.White;
-            chartArea5.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea5);
-            legend5.Name = "Legend1";
-            this.chart1.Legends.Add(legend5);
+            chartArea1.AxisX.InterlacedColor = System.Drawing.Color.White;
+            chartArea1.AxisX.LineColor = System.Drawing.Color.DimGray;
+            chartArea1.AxisX.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
+            chartArea1.AxisY.LineColor = System.Drawing.Color.DimGray;
+            chartArea1.AxisY.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
+            chartArea1.BackImageTransparentColor = System.Drawing.Color.White;
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chart1.Legends.Add(legend1);
             this.chart1.Location = new System.Drawing.Point(6, 21);
             this.chart1.Name = "chart1";
             this.chart1.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
-            series9.BackImageTransparentColor = System.Drawing.Color.White;
-            series9.BackSecondaryColor = System.Drawing.Color.White;
-            series9.BorderColor = System.Drawing.Color.CornflowerBlue;
-            series9.BorderWidth = 2;
-            series9.ChartArea = "ChartArea1";
-            series9.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series9.Color = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(236)))), ((int)(((byte)(247)))));
-            series9.Legend = "Legend1";
-            series9.LegendText = "延遲";
-            series9.Name = "MS_Series";
-            series10.BackImageWrapMode = System.Windows.Forms.DataVisualization.Charting.ChartImageWrapMode.Unscaled;
-            series10.BorderWidth = 2;
-            series10.ChartArea = "ChartArea1";
-            series10.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series10.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
-            series10.Legend = "Legend1";
-            series10.LegendText = "平均延遲";
-            series10.Name = "MsAvg_Series";
-            this.chart1.Series.Add(series9);
-            this.chart1.Series.Add(series10);
+            series1.BackImageTransparentColor = System.Drawing.Color.White;
+            series1.BackSecondaryColor = System.Drawing.Color.White;
+            series1.BorderColor = System.Drawing.Color.CornflowerBlue;
+            series1.BorderWidth = 2;
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(236)))), ((int)(((byte)(247)))));
+            series1.Legend = "Legend1";
+            series1.LegendText = "延遲";
+            series1.Name = "MS_Series";
+            series2.BackImageWrapMode = System.Windows.Forms.DataVisualization.Charting.ChartImageWrapMode.Unscaled;
+            series2.BorderWidth = 2;
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series2.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
+            series2.Legend = "Legend1";
+            series2.LegendText = "平均延遲";
+            series2.Name = "MsAvg_Series";
+            this.chart1.Series.Add(series1);
+            this.chart1.Series.Add(series2);
             this.chart1.Size = new System.Drawing.Size(685, 403);
             this.chart1.TabIndex = 1;
             this.chart1.Text = "chart1";
@@ -174,6 +180,8 @@ namespace NewPingTool
             // 
             this.groupBox1.AutoSize = true;
             this.groupBox1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.groupBox1.Controls.Add(this.SetRunTimerBox);
+            this.groupBox1.Controls.Add(this.label12);
             this.groupBox1.Controls.Add(this.RunTimerBox);
             this.groupBox1.Controls.Add(this.label11);
             this.groupBox1.Controls.Add(this.button5);
@@ -552,7 +560,8 @@ namespace NewPingTool
             this.Set_Menu_Cfg_TTL,
             this.Set_Menu_Cfg_ForceV4,
             this.Set_Menu_Cfg_ForceV6,
-            this.Set_Menu_Cfg_CanUnAsync});
+            this.Set_Menu_Cfg_CanUnAsync,
+            this.Set_Menu_Cfg_RunMethod});
             this.Set_Menu.Name = "Set_Menu";
             this.Set_Menu.Size = new System.Drawing.Size(43, 20);
             this.Set_Menu.Text = "設定";
@@ -741,7 +750,7 @@ namespace NewPingTool
             this.RunTimerBox.Location = new System.Drawing.Point(527, 21);
             this.RunTimerBox.Name = "RunTimerBox";
             this.RunTimerBox.ReadOnly = true;
-            this.RunTimerBox.Size = new System.Drawing.Size(133, 27);
+            this.RunTimerBox.Size = new System.Drawing.Size(158, 27);
             this.RunTimerBox.TabIndex = 37;
             this.RunTimerBox.Text = "N/A";
             this.RunTimerBox.TextChanged += new System.EventHandler(this.RunTimerBox_TextChanged);
@@ -750,6 +759,55 @@ namespace NewPingTool
             // 
             this.RunTimer.Interval = 1000;
             this.RunTimer.Tick += new System.EventHandler(this.RunTimer_Tick);
+            // 
+            // SetRunTimer
+            // 
+            this.SetRunTimer.Interval = 1000;
+            this.SetRunTimer.Tick += new System.EventHandler(this.SetRunTimer_Tick);
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label12.Location = new System.Drawing.Point(454, 58);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(96, 15);
+            this.label12.TabIndex = 38;
+            this.label12.Text = "持續執行(秒):";
+            // 
+            // SetRunTimerBox
+            // 
+            this.SetRunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
+            this.SetRunTimerBox.Location = new System.Drawing.Point(552, 54);
+            this.SetRunTimerBox.Name = "SetRunTimerBox";
+            this.SetRunTimerBox.ReadOnly = true;
+            this.SetRunTimerBox.Size = new System.Drawing.Size(133, 27);
+            this.SetRunTimerBox.TabIndex = 39;
+            this.SetRunTimerBox.Text = "N/A";
+            this.SetRunTimerBox.TextChanged += new System.EventHandler(this.SetRunTimerBox_TextChanged);
+            // 
+            // Set_Menu_Cfg_RunMethod
+            // 
+            this.Set_Menu_Cfg_RunMethod.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_RunMethod_Timer,
+            this.Set_Menu_Cfg_RunMethod_Counter});
+            this.Set_Menu_Cfg_RunMethod.Name = "Set_Menu_Cfg_RunMethod";
+            this.Set_Menu_Cfg_RunMethod.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RunMethod.Text = "執行方式";
+            // 
+            // Set_Menu_Cfg_RunMethod_Timer
+            // 
+            this.Set_Menu_Cfg_RunMethod_Timer.Name = "Set_Menu_Cfg_RunMethod_Timer";
+            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RunMethod_Timer.Text = "時間";
+            this.Set_Menu_Cfg_RunMethod_Timer.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Timer_Click);
+            // 
+            // Set_Menu_Cfg_RunMethod_Counter
+            // 
+            this.Set_Menu_Cfg_RunMethod_Counter.Name = "Set_Menu_Cfg_RunMethod_Counter";
+            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RunMethod_Counter.Text = "次數";
+            this.Set_Menu_Cfg_RunMethod_Counter.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Counter_Click);
             // 
             // Form1
             // 
@@ -842,6 +900,12 @@ namespace NewPingTool
         private System.Windows.Forms.TextBox RunTimerBox;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Timer RunTimer;
+        private System.Windows.Forms.TextBox SetRunTimerBox;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Timer SetRunTimer;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_RunMethod;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_RunMethod_Timer;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_RunMethod_Counter;
     }
 }
 

@@ -9,6 +9,7 @@ using System.Net.Sockets;
 using System.Net.Security;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Linq;
 
 namespace NewPingTool
 {
@@ -40,6 +41,7 @@ namespace NewPingTool
         double AvgT = 0;
         double AvgMS;
         bool DF = false; //是否允許分割封包
+        bool UseTimer = false;
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
@@ -78,6 +80,7 @@ namespace NewPingTool
             ToolTip toolTip13 = new ToolTip();
             ToolTip toolTip14 = new ToolTip();
             ToolTip toolTip15 = new ToolTip();
+            ToolTip toolTip16 = new ToolTip();
             //定義控制項會跳出提示的文字
             toolTip1.SetToolTip(textBox1, "被嘗試PING之主機位址，不可留空，IPv4 or IPv6皆可用，若填入網址將會自動擷取網域。" +
                                           "\n範例:" +
@@ -122,7 +125,9 @@ namespace NewPingTool
             toolTip15.SetToolTip(button5, "此按鈕將會調用cmd中的ping指令來驗證目標ip位址是否存在或者其他資訊" +
                                             "\n※該按鈕會受到強制ipv4 or ipv6選項影響" +
                                             "\n※該按鈕會同步使用指定的延遲(timeout)" +
-                                            "\n※該按鈕調用之指令僅會顯示參考資訊，");
+                                            "\n※該按鈕調用之指令僅會顯示參考資訊。");
+
+            toolTip16.SetToolTip(button5, "紀錄執行的時間，它會被清除按鈕重製。");
             //以下為提示視窗的設定(通常會設定的部分)
             //ToolTipTitle：設定提示視窗的標題。
             toolTip1.ToolTipTitle = "目標位址填入區:";
@@ -140,6 +145,7 @@ namespace NewPingTool
             toolTip13.ToolTipTitle = "路由經過數:";
             toolTip14.ToolTipTitle = "TTL值設定:";
             toolTip15.ToolTipTitle = "外部驗證:";
+            toolTip16.ToolTipTitle = "執行經過的時間:";
             //設定顯示在提示視窗的圖示類型。
             toolTip1.ToolTipIcon = ToolTipIcon.Info;
             toolTip2.ToolTipIcon = ToolTipIcon.Info;
@@ -156,6 +162,7 @@ namespace NewPingTool
             toolTip13.ToolTipIcon = ToolTipIcon.Info;
             toolTip14.ToolTipIcon = ToolTipIcon.Info;
             toolTip15.ToolTipIcon = ToolTipIcon.Info;
+            toolTip16.ToolTipIcon = ToolTipIcon.Info;
             //指定游標到達控制項上時等待多久出現提示的時間
             toolTip1.InitialDelay = 100;
             toolTip2.InitialDelay = 100;
@@ -172,6 +179,7 @@ namespace NewPingTool
             toolTip13.InitialDelay = 100;
             toolTip14.InitialDelay = 100;
             toolTip15.InitialDelay = 100;
+            toolTip16.InitialDelay = 100;
             ////前景顏色
             //toolTip1.ForeColor = Color.Blue;
             //toolTip2.ForeColor = Color.Blue;
@@ -199,6 +207,8 @@ namespace NewPingTool
             toolTip12.AutoPopDelay = 600000;
             toolTip13.AutoPopDelay = 600000;
             toolTip14.AutoPopDelay = 600000;
+            toolTip15.AutoPopDelay = 600000;
+            toolTip16.AutoPopDelay = 600000;
         }
         private void ReNewTimer_Tick(object sender, EventArgs e) //計時器在一個刻內執行的事情
         {
@@ -424,7 +434,7 @@ namespace NewPingTool
                 else
                 {
                     Set_Counter = Convert.ToInt32(textBox3.Text);
-                    if (Run_Counter == Set_Counter)
+                    if (Run_Counter == Set_Counter && UseTimer == false) //如果次數計數器等於設定計數器並且計時執行狀態是否
                     {
                         ReNewTimer.Stop();
                         RunTimer.Stop();
@@ -455,26 +465,37 @@ namespace NewPingTool
 
         private void button1_Click(object sender, EventArgs e) //開始按鈕
         {
-            int.TryParse(textBox2.Text, out int s);//嘗試轉換填寫延遲之方塊內容並輸出成功值到s
-            if (textBox2.Text == string.Empty || s == 0) //如果延遲方格內未填入字串或嘗試轉換回傳失敗則執行
+            if (string.IsNullOrWhiteSpace(textBox2.Text) == true) //如果延遲方格內未填入字串或嘗試轉換回傳失敗則執行
             {
                 MessageBox.Show("間格不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            else if (textBox5.Text == string.Empty ) //如果超時方格內未填入字串則將延遲設置為999毫秒
+            else if (string.IsNullOrWhiteSpace(textBox5.Text) == true || Convert.ToInt32(textBox5.Text) <= 0) //如果超時方格內未填入字串則將延遲設置為999毫秒
             {
                 MessageBox.Show("等待回應時間不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 textBox5.Text = "999";
                 return;
             }
-            else if (Convert.ToInt32(textBox5.Text) <= 0)
+            else if(string.IsNullOrWhiteSpace(SetRunTimerBox.Text) == true)
             {
-                MessageBox.Show("等待回應時間不可以小於等於零", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                textBox5.Text = "1";
+                MessageBox.Show("執行時間不可留空", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SetRunTimerBox.Text = "60";
                 return;
             }
             else
             {
+                if(UseTimer == true)
+                {
+                    Ticks = Convert.ToInt32(textBox2.Text);//設定Ticks為延遲方塊內的字串轉換
+                    timeout = Convert.ToInt32(textBox5.Text);//設定TimeOut為延遲方塊內的字串轉換
+                    ReNewTimer.Enabled = true;
+                    ReNewTimer.Interval = Ticks;
+                    RunTimer.Enabled = true;
+                    RunTimer.Interval = 1000;
+                    ReNewTimer.Start();
+                    RunTimer.Start();
+                    SetRunTimer.Start();
+                }
                 Ticks = Convert.ToInt32(textBox2.Text);//設定Ticks為延遲方塊內的字串轉換
                 timeout = Convert.ToInt32(textBox5.Text);//設定TimeOut為延遲方塊內的字串轉換
                 ReNewTimer.Enabled = true;
@@ -917,7 +938,68 @@ namespace NewPingTool
                 Timer_h = 0;
                 Timer_d++;
             }
-            RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h)+ "小時 ";
+            RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
+        }
+
+        private void Set_Menu_Cfg_RunMethod_Timer_Click(object sender, EventArgs e)
+        {
+            if(Set_Menu_Cfg_RunMethod_Timer.Checked == true) //如果點擊時是開著的
+            {
+                Set_Menu_Cfg_RunMethod_Timer.Checked = false;
+                SetRunTimerBox.ReadOnly = true;
+                SetRunTimerBox.Text = "";
+                UseTimer = false;
+            }
+            else//如果點擊時是關著的
+            {
+                if (Set_Menu_Cfg_RunMethod_Counter.Checked == true) //如果點擊時另一個選項是開著的
+                {
+                    Set_Menu_Cfg_RunMethod_Timer.Checked = false;
+                    SetRunTimerBox.ReadOnly = true;
+                    SetRunTimerBox.Text = "";
+                    UseTimer = false;
+                }
+                Set_Menu_Cfg_RunMethod_Timer.Checked = true;
+                SetRunTimerBox.ReadOnly = false;
+                textBox3.ReadOnly = true;
+                UseTimer = true;
+            }
+        }
+        private void Set_Menu_Cfg_RunMethod_Counter_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_RunMethod_Counter.Checked == true)
+            {
+                Set_Menu_Cfg_RunMethod_Counter.Checked = false;
+                SetRunTimerBox.ReadOnly = true;
+                SetRunTimerBox.Text = "";
+                UseTimer = false;
+            }
+            else//如果點擊時是關著的
+            {
+                if (Set_Menu_Cfg_RunMethod_Timer.Checked == true) //如果點擊時另一個選項是開著的
+                {
+                    Set_Menu_Cfg_RunMethod_Timer.Checked = false;
+                    SetRunTimerBox.ReadOnly = true;
+                    SetRunTimerBox.Text = "";
+                    UseTimer = false;
+                }
+                Set_Menu_Cfg_RunMethod_Counter.Checked = true;
+                SetRunTimerBox.ReadOnly = false;
+                textBox3.ReadOnly = true;
+                UseTimer = false;
+            }
+        }
+
+        private void SetRunTimer_Tick(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SetRunTimerBox_TextChanged(object sender, EventArgs e)
+        {
+            ReNewTimer.Stop();
+            RunTimer.Stop();
+            SetRunTimer.Stop();
         }
     }
 }
