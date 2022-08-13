@@ -14,8 +14,11 @@ namespace NewPingTool
 {
     public partial class Form1 : Form
     {
-        //全域設定
-        //全域變數
+        //全域變數與設定
+        int Timer_s = 0; //計時器-秒
+        int Timer_m = 0; //計時器-分鐘
+        int Timer_h = 0; //計時器-小時
+        int Timer_d = 0; //計時器-天
         float A1 = 0; //x軸計數器
         int ms_X = 0; //x軸座標
         int Run_Counter = 0; //執行計數器
@@ -38,7 +41,7 @@ namespace NewPingTool
         double AvgMS;
         bool DF = false; //是否允許分割封包
         //執行類別
-        Ping p = new Ping();
+        readonly Ping p = new Ping();
         PingReply r;
 
         public Form1()
@@ -82,7 +85,6 @@ namespace NewPingTool
                                           "\n127.0.0.1(本機位址)");
 
             toolTip2.SetToolTip(textBox2, "此處意旨每執行一次測試動作之相隔時間。" +
-                                          "\n最快為55毫秒," +
                                           "\n由於執行精度問題不建議將數值設置得太小," +
                                           "\n不可為空，僅限數字，以毫秒為單位。");
 
@@ -123,7 +125,7 @@ namespace NewPingTool
                                             "\n※該按鈕調用之指令僅會顯示參考資訊，");
             //以下為提示視窗的設定(通常會設定的部分)
             //ToolTipTitle：設定提示視窗的標題。
-            toolTip1.ToolTipTitle = "網址填入區:";
+            toolTip1.ToolTipTitle = "目標位址填入區:";
             toolTip2.ToolTipTitle = "執行間隔填入區:";
             toolTip3.ToolTipTitle = "執行次數填入區:";
             toolTip4.ToolTipTitle = "記錄次數區:";
@@ -207,9 +209,11 @@ namespace NewPingTool
                 listBox1.SelectedIndex = -1;
                 //Ping執行代表修改
                 locate = textBox1.Text;
-                PingOptions Options = new PingOptions();
-                Options.Ttl = TTL; //設定存活時間
-                Options.DontFragment = DF; //是否允許分割封包
+                PingOptions Options = new PingOptions
+                {
+                    Ttl = TTL, //設定存活時間
+                    DontFragment = DF //是否允許分割封包
+                };
                 data = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
                 byte[] buffer = Encoding.ASCII.GetBytes(data);
                 //執行前檢查目標文字盒是否留空
@@ -231,23 +235,11 @@ namespace NewPingTool
                         //#####################################
                         //#        針對選取的值修改ip輸出     #
                         //#####################################
-                        if (checkBoxV4.Checked == true & checkBoxV6.Checked == true) //如果兩個都打勾
-                        {
-                            ReNewTimer.Stop();
-                            checkBoxV6.Checked = false;
-                            checkBoxV4.Checked = false;
-                            IPAddress = IPvAll;
-                            DialogResult I_know = MessageBox.Show("輸出協議一次只能選擇一種", "參數錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            if (I_know == DialogResult.OK)
-                            {
-                                ReNewTimer.Start();
-                            }
-                        }
-                        else if (checkBoxV4.Checked == true) //如果v4打勾
+                        if (Set_Menu_Cfg_ForceV4.Checked == true) //如果v4打勾
                         {
                             IPAddress = IPv4;
                         }
-                        else if (checkBoxV6.Checked == true)//如果v6打勾
+                        else if (Set_Menu_Cfg_ForceV6.Checked == true)//如果v6打勾
                         {
                             IPAddress = IPv6;
                         }
@@ -435,6 +427,7 @@ namespace NewPingTool
                     if (Run_Counter == Set_Counter)
                     {
                         ReNewTimer.Stop();
+                        RunTimer.Stop();
                         Run_Counter = 0;
                         return;
                     }
@@ -449,6 +442,7 @@ namespace NewPingTool
             {
                 ms_X = 1;
                 ReNewTimer.Stop();
+                RunTimer.Stop();
                 ReNewTimer.Enabled = false;
                 chart1.Series[0].Points.Clear();
                 chart1.Series[1].Points.Clear();
@@ -479,12 +473,6 @@ namespace NewPingTool
                 textBox5.Text = "1";
                 return;
             }
-
-            if (ReNewTimer.Enabled == true)
-            {
-                ReNewTimer.Interval = Ticks;
-                ReNewTimer.Start();
-            }
             else
             {
                 Ticks = Convert.ToInt32(textBox2.Text);//設定Ticks為延遲方塊內的字串轉換
@@ -492,12 +480,20 @@ namespace NewPingTool
                 ReNewTimer.Enabled = true;
                 ReNewTimer.Interval = Ticks;
                 ReNewTimer.Start();
+                RunTimer.Start();
             }
+            //if (ReNewTimer.Enabled == true)
+            //{
+            //    ReNewTimer.Interval = Ticks;
+            //    ReNewTimer.Start();
+            //}
+            
         }
 
         private void button4_Click(object sender, EventArgs e)//暫停按鈕
         {
             ReNewTimer.Stop();
+            RunTimer.Stop();
         }
 
         private void button3_Click(object sender, EventArgs e)//停止按鈕
@@ -511,6 +507,7 @@ namespace NewPingTool
                 PingFail = 0;
                 PingRun = 0;
                 ReNewTimer.Stop();
+                RunTimer.Stop();
             }
             else
             {
@@ -572,42 +569,13 @@ namespace NewPingTool
             if (textBox2.Text == string.Empty || s == 0) //如果延遲方格內未填入字串或嘗試轉換回傳失敗則執行
             {
                 ReNewTimer.Stop();
+                RunTimer.Stop();
                 return;
             }
             else
             {
                 Ticks = Convert.ToInt32(textBox2.Text);
                 ReNewTimer.Interval = Ticks;
-            }
-        }
-
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)//即時更新圖表
-        {
-            if (checkBox1.Checked == true)
-            {
-                textBox11.Text = "128";
-                textBox11.ReadOnly = true;
-            }
-            else
-            {
-                textBox11.ReadOnly = false;
-            }
-        }
-
-        private void checkBoxV4_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox2_CheckedChanged(object sender, EventArgs e)
-        {
-            if (checkBox1.Checked == true)
-            {
-                DF = false;//允許封包分割傳送
-            }
-            else
-            {
-                DF = true;//不允許封包分割傳送
             }
         }
 
@@ -620,6 +588,7 @@ namespace NewPingTool
                 TTL = 128;
                 textBox11.Text = "128";
                 ReNewTimer.Stop();
+                RunTimer.Stop();
                 return;
             }
             else
@@ -648,20 +617,20 @@ namespace NewPingTool
                 textBox1.Text = "127.0.0.1";
                 return;
             }
-            if (checkBoxV4.Checked == true & checkBoxV6.Checked == true) //如果兩個要求都打勾
+            if (Set_Menu_Cfg_ForceV4.Checked == true & Set_Menu_Cfg_ForceV6.Checked == true) //如果兩個要求都打勾
             {
-                checkBoxV6.Checked = false;
-                checkBoxV4.Checked = false;
+                Set_Menu_Cfg_ForceV4.Checked = false;
+                Set_Menu_Cfg_ForceV6.Checked = false;
                 MessageBox.Show("驗證用的輸出協議一次只能選擇一種，否則將以預設輸出!", "參數錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             //主條件判斷完畢，開始處理驗證部分。
-            else if (checkBoxV4.Checked == true)
+            else if (Set_Menu_Cfg_ForceV4.Checked == true)
             {
                 locate = textBox1.Text;
                 string command = "/K " + "ping " + locate + " -4 " + "-w " + timeout + " -n " + "10" + "&&" + "pause" + "&&" + "exit";
                 Process.Start("CMD.exe", command);
             }
-            else if (checkBoxV6.Checked == true)
+            else if (Set_Menu_Cfg_ForceV6.Checked == true)
             {
                 locate = textBox1.Text;
                 string command = "/K " + "ping " + locate + " -6 " + "-w " + timeout + " -n " + "10" + "&&" + "pause" + "&&" + "exit";
@@ -864,6 +833,107 @@ namespace NewPingTool
         {
             Set_Menu_Cfg_RegularDelay.Checked = false;
             textBox5.ReadOnly = false;
+        }
+
+        private void Set_Menu_Cfg_TTL_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_TTL.Checked == true)
+            {
+                textBox11.ReadOnly = false;
+                Set_Menu_Cfg_TTL.Checked = false;
+            }
+            else
+            {
+                textBox11.Text = "128";
+                textBox11.ReadOnly = true;
+                Set_Menu_Cfg_TTL.Checked = true;
+            }
+        }
+
+        private void Set_Menu_Cfg_ForceV4_Click(object sender, EventArgs e)
+        {
+            if(Set_Menu_Cfg_ForceV4.Checked == true)
+            {
+                Set_Menu_Cfg_ForceV4.Checked = false;
+            }
+            else
+            {
+                if(Set_Menu_Cfg_ForceV6.Checked == true)
+                {
+                    Set_Menu_Cfg_ForceV6.Checked = false;
+                }
+                Set_Menu_Cfg_ForceV4.Checked = true;
+
+            }
+        }
+
+        private void Set_Menu_Cfg_ForceV6_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_ForceV6.Checked == true)
+            {
+                Set_Menu_Cfg_ForceV6.Checked = false;
+            }
+            else
+            {
+                if (Set_Menu_Cfg_ForceV4.Checked == true)
+                {
+                    Set_Menu_Cfg_ForceV4.Checked = false;
+                }
+                Set_Menu_Cfg_ForceV6.Checked = true;
+
+            }
+        }
+
+        private void Set_Menu_Cfg_CanUnAsync_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_CanUnAsync.Checked == true)
+            {
+                DF = false;//允許封包分割傳送
+                Set_Menu_Cfg_CanUnAsync.Checked = false;
+            }
+            else
+            {
+                DF = true;//不允許封包分割傳送
+                Set_Menu_Cfg_CanUnAsync.Checked = true;
+            }
+        }
+
+        private void RunTimerBox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void RunTimer_Tick(object sender, EventArgs e)
+        {
+            Timer_s++;
+            if(Timer_s == 59)
+            {
+                Timer_s = 0;
+                Timer_m++;
+            }
+            if(Timer_m == 59)
+            {
+                Timer_m = 0;
+                Timer_h++;
+            }
+            if(Timer_h == 24)
+            {
+                Timer_h = 0;
+                Timer_d++;
+            }
+
+            if(Timer_m < 0)
+            {
+                RunTimerBox.Text = Convert.ToString(Timer_s);
+            }
+            else if(Timer_m > 0)
+            {
+                RunTimerBox.Text = Convert.ToString(Timer_s) + ":" + Convert.ToString(Timer_m);
+            }
+            else if(Timer_h > 0)
+            {
+                RunTimerBox.Text = Convert.ToString(Timer_s) + ":" + Convert.ToString(Timer_m) + ":" + Convert.ToString(Timer_h);
+            }
         }
     }
 }
