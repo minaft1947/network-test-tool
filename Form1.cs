@@ -16,6 +16,7 @@ namespace NewPingTool
     public partial class Form1 : Form
     {
         //全域變數與設定
+        int TimerRunSec = -1;
         int Timer_s = 0; //計時器-秒
         int Timer_m = 0; //計時器-分鐘
         int Timer_h = 0; //計時器-小時
@@ -41,7 +42,8 @@ namespace NewPingTool
         double AvgT = 0;
         double AvgMS;
         bool DF = false; //是否允許分割封包
-        bool UseTimer = false;
+        bool UseTimer = false; //是否以計時模式進行
+        bool AutoClear = false;
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
@@ -214,9 +216,6 @@ namespace NewPingTool
         {
             try
             {
-                //記錄區自動捲動
-                listBox1.SelectedIndex = listBox1.Items.Count - 1;
-                listBox1.SelectedIndex = -1;
                 //Ping執行代表修改
                 locate = textBox1.Text;
                 PingOptions Options = new PingOptions
@@ -230,6 +229,8 @@ namespace NewPingTool
                 if (string.IsNullOrWhiteSpace(textBox1.Text) == true || textBox1.Text == "")
                 {
                     ReNewTimer.Stop();
+                    RunTimer.Stop();
+                    SetRunTimer.Stop();
                     MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
@@ -422,6 +423,9 @@ namespace NewPingTool
                         textBox12.Text = "錯誤: NULL";
                         return;
                     }
+                    //記錄區自動捲動
+                    listBox1.SelectedIndex = listBox1.Items.Count -1;
+                    listBox1.SelectedIndex = -1;
                 }
                 //處理計數器
                 int Set_Counter;
@@ -434,7 +438,7 @@ namespace NewPingTool
                 else
                 {
                     Set_Counter = Convert.ToInt32(textBox3.Text);
-                    if (Run_Counter == Set_Counter && UseTimer == false) //如果次數計數器等於設定計數器並且計時執行狀態是否
+                    if (Run_Counter >= Set_Counter && UseTimer == false) //如果次數計數器等於設定計數器並且計時執行狀態是否
                     {
                         ReNewTimer.Stop();
                         RunTimer.Stop();
@@ -453,39 +457,40 @@ namespace NewPingTool
                 ms_X = 1;
                 ReNewTimer.Stop();
                 RunTimer.Stop();
+                SetRunTimer.Stop();
                 ReNewTimer.Enabled = false;
                 chart1.Series[0].Points.Clear();
                 chart1.Series[1].Points.Clear();
                 chart1.Series[0].Points.AddXY(0, 0);
                 chart1.Series[1].Points.AddXY(0, 0);
                 chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
-                MessageBox.Show("錯誤: " + ex.Message + "\n\n排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤" + "\n2.輸入了不是網域或ip的內容", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤" + "\n2.輸入了不是網域或ip的內容", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void button1_Click(object sender, EventArgs e) //開始按鈕
         {
-            if (string.IsNullOrWhiteSpace(textBox2.Text) == true) //如果延遲方格內未填入字串或嘗試轉換回傳失敗則執行
+            if (string.IsNullOrWhiteSpace(textBox2.Text) == true || textBox2.Text.All(char.IsDigit) == false || Convert.ToInt32(textBox2.Text) <= 0 ) //如果延遲方格內未填入字串或嘗試轉換回傳失敗則執行
             {
-                MessageBox.Show("間格不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("間格不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            else if (string.IsNullOrWhiteSpace(textBox5.Text) == true || Convert.ToInt32(textBox5.Text) <= 0) //如果超時方格內未填入字串則將延遲設置為999毫秒
+            else if (string.IsNullOrWhiteSpace(textBox5.Text) == true || textBox5.Text.All(char.IsDigit) == false || Convert.ToInt32(textBox5.Text) <= 0) //如果超時方格內未填入字串則將延遲設置為999毫秒
             {
-                MessageBox.Show("等待回應時間不可以留空或者非數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("等待回應時間不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 textBox5.Text = "999";
-                return;
-            }
-            else if(string.IsNullOrWhiteSpace(SetRunTimerBox.Text) == true)
-            {
-                MessageBox.Show("執行時間不可留空", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                SetRunTimerBox.Text = "60";
                 return;
             }
             else
             {
                 if(UseTimer == true)
                 {
+                    if (string.IsNullOrWhiteSpace(SetRunTimerBox.Text) == true || SetRunTimerBox.Text.All(char.IsDigit) == false || Convert.ToInt32(SetRunTimerBox.Text) <= 0)
+                    {
+                        MessageBox.Show("執行時間不可留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        SetRunTimerBox.Text = "60";
+                        return;
+                    }
                     Ticks = Convert.ToInt32(textBox2.Text);//設定Ticks為延遲方塊內的字串轉換
                     timeout = Convert.ToInt32(textBox5.Text);//設定TimeOut為延遲方塊內的字串轉換
                     ReNewTimer.Enabled = true;
@@ -495,6 +500,37 @@ namespace NewPingTool
                     ReNewTimer.Start();
                     RunTimer.Start();
                     SetRunTimer.Start();
+                }
+                if(AutoClear == true)
+                {
+                    ms_X = 0; //x軸計數器歸0
+                    Run_Counter = 0; //執行計數器歸0
+                    TimerRunSec = -1; //執行秒數歸0
+                    AvgMS = 0;
+                    PingFail = 0;
+                    PingRun = 0;
+                    TimerRunSec = 0;
+                    listBox1.Items.Clear();
+                    textBox4.Text = "0";
+                    textBox6.Text = "N/A";
+                    textBox7.Text = "N/A";
+                    textBox8.Text = "N/A";
+                    textBox9.Text = "N/A";
+                    textBox10.Text = "N/A";
+                    textBox12.Text = "N/A";
+                    RunTimerBox.Text = "N/A";
+                    Timer_s = 0;
+                    Timer_m = 0;
+                    Timer_h = 0;
+                    Timer_d = 0;
+                    MinMs = 0;
+                    MaxMs = 0;
+                    NowMs = 0;
+                    chart1.Series[0].Points.Clear();
+                    chart1.Series[1].Points.Clear();
+                    chart1.Series[0].Points.AddXY(0, 0);
+                    chart1.Series[1].Points.AddXY(0, 0);
+                    chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
                 }
                 Ticks = Convert.ToInt32(textBox2.Text);//設定Ticks為延遲方塊內的字串轉換
                 timeout = Convert.ToInt32(textBox5.Text);//設定TimeOut為延遲方塊內的字串轉換
@@ -511,6 +547,7 @@ namespace NewPingTool
         {
             ReNewTimer.Stop();
             RunTimer.Stop();
+            SetRunTimer.Stop();
         }
 
         private void button3_Click(object sender, EventArgs e)//停止按鈕
@@ -525,6 +562,7 @@ namespace NewPingTool
                 PingRun = 0;
                 ReNewTimer.Stop();
                 RunTimer.Stop();
+                SetRunTimer.Stop();
             }
             else
             {
@@ -541,11 +579,15 @@ namespace NewPingTool
         private void button2_Click(object sender, EventArgs e)//清除紀錄按鈕
         {
             ReNewTimer.Stop();//先停止在清除
+            RunTimer.Stop();//先停止在清除
+            SetRunTimer.Stop();//先停止在清除
             ms_X = 0; //x軸計數器歸0
             Run_Counter = 0; //執行計數器歸0
+            TimerRunSec = -1; //執行秒數歸0
             AvgMS = 0;
             PingFail = 0;
             PingRun = 0;
+            TimerRunSec = 0;
             listBox1.Items.Clear();
             textBox4.Text = "0";
             textBox6.Text = "N/A";
@@ -554,6 +596,11 @@ namespace NewPingTool
             textBox9.Text = "N/A";
             textBox10.Text = "N/A";
             textBox12.Text = "N/A";
+            RunTimerBox.Text = "N/A";
+            Timer_s = 0;
+            Timer_m = 0;
+            Timer_h = 0;
+            Timer_d = 0;
             MinMs = 0;
             MaxMs = 0;
             NowMs = 0;
@@ -567,13 +614,15 @@ namespace NewPingTool
         private void textBox1_TextChanged(object sender, EventArgs e)//如果在執行時修改目標位置會執行動作
         {
             ReNewTimer.Stop();
+            RunTimer.Stop();
+            SetRunTimer.Stop();
             //判斷是不是網址(標頭檢查)
-            if (textBox1.Text.StartsWith("https://") == true)
+            if (textBox1.Text.StartsWith("https://") == true)//有加密
             {
                 textBox1.Text = textBox1.Text.Replace("https://", "");//把標頭處理掉
                 textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/")); //把資料處理掉
             }
-            else if (textBox1.Text.StartsWith("http://") == true)
+            else if (textBox1.Text.StartsWith("http://") == true)//沒有加密
             {
                 textBox1.Text = textBox1.Text.Replace("http://", "");//把標頭處理掉
                 textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/")); //把資料處理掉
@@ -587,6 +636,7 @@ namespace NewPingTool
             {
                 ReNewTimer.Stop();
                 RunTimer.Stop();
+                SetRunTimer.Stop();
                 return;
             }
             else
@@ -606,6 +656,7 @@ namespace NewPingTool
                 textBox11.Text = "128";
                 ReNewTimer.Stop();
                 RunTimer.Stop();
+                SetRunTimer.Stop();
                 return;
             }
             else
@@ -923,12 +974,12 @@ namespace NewPingTool
         private void RunTimer_Tick(object sender, EventArgs e)
         {
             Timer_s++;
-            if(Timer_s == 59)
+            if(Timer_s == 60)
             {
                 Timer_s = 0;
                 Timer_m++;
             }
-            if(Timer_m == 59)
+            if(Timer_m == 60)
             {
                 Timer_m = 0;
                 Timer_h++;
@@ -945,54 +996,51 @@ namespace NewPingTool
         {
             if(Set_Menu_Cfg_RunMethod_Timer.Checked == true) //如果點擊時是開著的
             {
-                Set_Menu_Cfg_RunMethod_Timer.Checked = false;
-                SetRunTimerBox.ReadOnly = true;
-                SetRunTimerBox.Text = "";
-                UseTimer = false;
+                //繼續開著
             }
             else//如果點擊時是關著的
             {
-                if (Set_Menu_Cfg_RunMethod_Counter.Checked == true) //如果點擊時另一個選項是開著的
+                if (Set_Menu_Cfg_RunMethod_Counter.Checked == true) //當下另一個選項是開著的
                 {
-                    Set_Menu_Cfg_RunMethod_Timer.Checked = false;
-                    SetRunTimerBox.ReadOnly = true;
-                    SetRunTimerBox.Text = "";
-                    UseTimer = false;
+                    Set_Menu_Cfg_RunMethod_Counter.Checked = false;
                 }
                 Set_Menu_Cfg_RunMethod_Timer.Checked = true;
                 SetRunTimerBox.ReadOnly = false;
+                SetRunTimerBox.Text = "填入時間...";
                 textBox3.ReadOnly = true;
                 UseTimer = true;
             }
         }
         private void Set_Menu_Cfg_RunMethod_Counter_Click(object sender, EventArgs e)
         {
-            if (Set_Menu_Cfg_RunMethod_Counter.Checked == true)
+            if (Set_Menu_Cfg_RunMethod_Counter.Checked == true)//如果點擊時是開著的
             {
-                Set_Menu_Cfg_RunMethod_Counter.Checked = false;
-                SetRunTimerBox.ReadOnly = true;
-                SetRunTimerBox.Text = "";
-                UseTimer = false;
+                //繼續開著
             }
             else//如果點擊時是關著的
             {
-                if (Set_Menu_Cfg_RunMethod_Timer.Checked == true) //如果點擊時另一個選項是開著的
+                if (Set_Menu_Cfg_RunMethod_Timer.Checked == true) //當下另一個選項是開著的
                 {
                     Set_Menu_Cfg_RunMethod_Timer.Checked = false;
-                    SetRunTimerBox.ReadOnly = true;
-                    SetRunTimerBox.Text = "";
-                    UseTimer = false;
                 }
                 Set_Menu_Cfg_RunMethod_Counter.Checked = true;
-                SetRunTimerBox.ReadOnly = false;
-                textBox3.ReadOnly = true;
+                SetRunTimerBox.ReadOnly = true;
+                textBox3.ReadOnly = false;
+                SetRunTimerBox.Text = "目前以計數執行";
                 UseTimer = false;
             }
         }
 
         private void SetRunTimer_Tick(object sender, EventArgs e)
         {
-
+            int RunTicks = Convert.ToInt32(SetRunTimerBox.Text);
+            TimerRunSec++;
+            if (TimerRunSec >= RunTicks)
+            {
+                ReNewTimer.Stop();
+                RunTimer.Stop();
+                SetRunTimer.Stop();
+            }
         }
 
         private void SetRunTimerBox_TextChanged(object sender, EventArgs e)
@@ -1000,6 +1048,20 @@ namespace NewPingTool
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
+        }
+
+        private void Set_Menu_Cfg_AutoClear_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_AutoClear.Checked == true)
+            {
+                Set_Menu_Cfg_AutoClear.Checked = false;
+                AutoClear = false;
+            }
+            else
+            {
+                Set_Menu_Cfg_AutoClear.Checked = true;
+                AutoClear = true;
+            }
         }
     }
 }

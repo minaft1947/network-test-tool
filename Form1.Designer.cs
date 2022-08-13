@@ -39,6 +39,10 @@ namespace NewPingTool
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.SetRunTimerBox = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.RunTimerBox = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
             this.button5 = new System.Windows.Forms.Button();
             this.textBox12 = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
@@ -85,24 +89,21 @@ namespace NewPingTool
             this.Set_Menu_Cfg_RegularDelay_50 = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_RegularDelay_OnlySet = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_RegularDelay_StopRegular = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_TTL = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_ForceV4 = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_ForceV6 = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_CanUnAsync = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_RunMethod = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_RunMethod_Timer = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_RunMethod_Counter = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_GetLocateIP = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLogs = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_txt = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_csv = new System.Windows.Forms.ToolStripMenuItem();
-            this.Set_Menu_Cfg_TTL = new System.Windows.Forms.ToolStripMenuItem();
-            this.Set_Menu_Cfg_ForceV4 = new System.Windows.Forms.ToolStripMenuItem();
-            this.Set_Menu_Cfg_ForceV6 = new System.Windows.Forms.ToolStripMenuItem();
-            this.Set_Menu_Cfg_CanUnAsync = new System.Windows.Forms.ToolStripMenuItem();
-            this.label11 = new System.Windows.Forms.Label();
-            this.RunTimerBox = new System.Windows.Forms.TextBox();
             this.RunTimer = new System.Windows.Forms.Timer(this.components);
             this.SetRunTimer = new System.Windows.Forms.Timer(this.components);
-            this.label12 = new System.Windows.Forms.Label();
-            this.SetRunTimerBox = new System.Windows.Forms.TextBox();
-            this.Set_Menu_Cfg_RunMethod = new System.Windows.Forms.ToolStripMenuItem();
-            this.Set_Menu_Cfg_RunMethod_Timer = new System.Windows.Forms.ToolStripMenuItem();
-            this.Set_Menu_Cfg_RunMethod_Counter = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_AutoClear = new System.Windows.Forms.ToolStripMenuItem();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -138,12 +139,16 @@ namespace NewPingTool
             // chart1
             // 
             this.chart1.AntiAliasing = System.Windows.Forms.DataVisualization.Charting.AntiAliasingStyles.Text;
+            this.chart1.BackImageTransparentColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.chart1.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Dash;
+            this.chart1.BorderlineWidth = 0;
             chartArea1.AxisX.InterlacedColor = System.Drawing.Color.White;
             chartArea1.AxisX.LineColor = System.Drawing.Color.DimGray;
             chartArea1.AxisX.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
             chartArea1.AxisY.LineColor = System.Drawing.Color.DimGray;
             chartArea1.AxisY.MajorGrid.LineColor = System.Drawing.Color.DarkGray;
             chartArea1.BackImageTransparentColor = System.Drawing.Color.White;
+            chartArea1.BorderColor = System.Drawing.Color.White;
             chartArea1.Name = "ChartArea1";
             this.chart1.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
@@ -168,6 +173,7 @@ namespace NewPingTool
             series2.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
             series2.Legend = "Legend1";
             series2.LegendText = "平均延遲";
+            series2.MarkerSize = 10;
             series2.Name = "MsAvg_Series";
             this.chart1.Series.Add(series1);
             this.chart1.Series.Add(series2);
@@ -217,6 +223,48 @@ namespace NewPingTool
             this.groupBox1.TabIndex = 9;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "設置與輸出控制與回傳值";
+            // 
+            // SetRunTimerBox
+            // 
+            this.SetRunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
+            this.SetRunTimerBox.Location = new System.Drawing.Point(552, 54);
+            this.SetRunTimerBox.Name = "SetRunTimerBox";
+            this.SetRunTimerBox.ReadOnly = true;
+            this.SetRunTimerBox.Size = new System.Drawing.Size(133, 27);
+            this.SetRunTimerBox.TabIndex = 39;
+            this.SetRunTimerBox.Text = "以計數器執行...";
+            this.SetRunTimerBox.TextChanged += new System.EventHandler(this.SetRunTimerBox_TextChanged);
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label12.Location = new System.Drawing.Point(454, 58);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(96, 15);
+            this.label12.TabIndex = 38;
+            this.label12.Text = "持續執行(秒):";
+            // 
+            // RunTimerBox
+            // 
+            this.RunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
+            this.RunTimerBox.Location = new System.Drawing.Point(527, 21);
+            this.RunTimerBox.Name = "RunTimerBox";
+            this.RunTimerBox.ReadOnly = true;
+            this.RunTimerBox.Size = new System.Drawing.Size(158, 27);
+            this.RunTimerBox.TabIndex = 37;
+            this.RunTimerBox.Text = "N/A";
+            this.RunTimerBox.TextChanged += new System.EventHandler(this.RunTimerBox_TextChanged);
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label11.Location = new System.Drawing.Point(454, 25);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(71, 15);
+            this.label11.TabIndex = 36;
+            this.label11.Text = "經過時間:";
             // 
             // button5
             // 
@@ -536,7 +584,7 @@ namespace NewPingTool
             this.groupBox2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.groupBox2.Location = new System.Drawing.Point(-9, 16);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(6, 5);
+            this.groupBox2.Size = new System.Drawing.Size(6, 21);
             this.groupBox2.TabIndex = 10;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "圖表";
@@ -561,7 +609,8 @@ namespace NewPingTool
             this.Set_Menu_Cfg_ForceV4,
             this.Set_Menu_Cfg_ForceV6,
             this.Set_Menu_Cfg_CanUnAsync,
-            this.Set_Menu_Cfg_RunMethod});
+            this.Set_Menu_Cfg_RunMethod,
+            this.Set_Menu_Cfg_AutoClear});
             this.Set_Menu.Name = "Set_Menu";
             this.Set_Menu.Size = new System.Drawing.Size(43, 20);
             this.Set_Menu.Text = "設定";
@@ -572,20 +621,20 @@ namespace NewPingTool
             this.Set_Menu_OutputCfg,
             this.Set_Menu_IntputCfg});
             this.Set_Menu_Cfg.Name = "Set_Menu_Cfg";
-            this.Set_Menu_Cfg.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg.Size = new System.Drawing.Size(194, 22);
             this.Set_Menu_Cfg.Text = "設定檔";
             // 
             // Set_Menu_OutputCfg
             // 
             this.Set_Menu_OutputCfg.Name = "Set_Menu_OutputCfg";
-            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(134, 22);
             this.Set_Menu_OutputCfg.Text = "輸出設定檔";
             this.Set_Menu_OutputCfg.Click += new System.EventHandler(this.Set_Menu_OutputCfg_Click);
             // 
             // Set_Menu_IntputCfg
             // 
             this.Set_Menu_IntputCfg.Name = "Set_Menu_IntputCfg";
-            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(134, 22);
             this.Set_Menu_IntputCfg.Text = "使用設定檔";
             // 
             // Set_Menu_Cfg_RegularDelay
@@ -601,71 +650,124 @@ namespace NewPingTool
             this.Set_Menu_Cfg_RegularDelay_OnlySet,
             this.Set_Menu_Cfg_RegularDelay_StopRegular});
             this.Set_Menu_Cfg_RegularDelay.Name = "Set_Menu_Cfg_RegularDelay";
-            this.Set_Menu_Cfg_RegularDelay.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay.Size = new System.Drawing.Size(194, 22);
             this.Set_Menu_Cfg_RegularDelay.Text = "固定延遲";
             // 
             // Set_Menu_Cfg_RegularDelay_5000
             // 
             this.Set_Menu_Cfg_RegularDelay_5000.Name = "Set_Menu_Cfg_RegularDelay_5000";
-            this.Set_Menu_Cfg_RegularDelay_5000.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_5000.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_5000.Text = "5000 ms";
             this.Set_Menu_Cfg_RegularDelay_5000.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_5000_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_1000
             // 
             this.Set_Menu_Cfg_RegularDelay_1000.Name = "Set_Menu_Cfg_RegularDelay_1000";
-            this.Set_Menu_Cfg_RegularDelay_1000.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_1000.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_1000.Text = "1000 ms";
             this.Set_Menu_Cfg_RegularDelay_1000.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_1000_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_500
             // 
             this.Set_Menu_Cfg_RegularDelay_500.Name = "Set_Menu_Cfg_RegularDelay_500";
-            this.Set_Menu_Cfg_RegularDelay_500.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_500.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_500.Text = "500 ms";
             this.Set_Menu_Cfg_RegularDelay_500.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_500_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_300
             // 
             this.Set_Menu_Cfg_RegularDelay_300.Name = "Set_Menu_Cfg_RegularDelay_300";
-            this.Set_Menu_Cfg_RegularDelay_300.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_300.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_300.Text = " 300 ms";
             this.Set_Menu_Cfg_RegularDelay_300.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_300_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_200
             // 
             this.Set_Menu_Cfg_RegularDelay_200.Name = "Set_Menu_Cfg_RegularDelay_200";
-            this.Set_Menu_Cfg_RegularDelay_200.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_200.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_200.Text = "200 ms";
             this.Set_Menu_Cfg_RegularDelay_200.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_200_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_100
             // 
             this.Set_Menu_Cfg_RegularDelay_100.Name = "Set_Menu_Cfg_RegularDelay_100";
-            this.Set_Menu_Cfg_RegularDelay_100.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_100.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_100.Text = "100 ms";
             this.Set_Menu_Cfg_RegularDelay_100.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_100_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_50
             // 
             this.Set_Menu_Cfg_RegularDelay_50.Name = "Set_Menu_Cfg_RegularDelay_50";
-            this.Set_Menu_Cfg_RegularDelay_50.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_50.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_50.Text = "50 ms";
             this.Set_Menu_Cfg_RegularDelay_50.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_50_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_OnlySet
             // 
             this.Set_Menu_Cfg_RegularDelay_OnlySet.Name = "Set_Menu_Cfg_RegularDelay_OnlySet";
-            this.Set_Menu_Cfg_RegularDelay_OnlySet.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_OnlySet.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_OnlySet.Text = "僅固定";
             this.Set_Menu_Cfg_RegularDelay_OnlySet.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_OnlySet_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_StopRegular
             // 
             this.Set_Menu_Cfg_RegularDelay_StopRegular.Name = "Set_Menu_Cfg_RegularDelay_StopRegular";
-            this.Set_Menu_Cfg_RegularDelay_StopRegular.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RegularDelay_StopRegular.Size = new System.Drawing.Size(122, 22);
             this.Set_Menu_Cfg_RegularDelay_StopRegular.Text = "解除固定";
             this.Set_Menu_Cfg_RegularDelay_StopRegular.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_StopRegular_Click);
+            // 
+            // Set_Menu_Cfg_TTL
+            // 
+            this.Set_Menu_Cfg_TTL.Name = "Set_Menu_Cfg_TTL";
+            this.Set_Menu_Cfg_TTL.Size = new System.Drawing.Size(194, 22);
+            this.Set_Menu_Cfg_TTL.Text = "固定TTL";
+            this.Set_Menu_Cfg_TTL.Click += new System.EventHandler(this.Set_Menu_Cfg_TTL_Click);
+            // 
+            // Set_Menu_Cfg_ForceV4
+            // 
+            this.Set_Menu_Cfg_ForceV4.Name = "Set_Menu_Cfg_ForceV4";
+            this.Set_Menu_Cfg_ForceV4.Size = new System.Drawing.Size(194, 22);
+            this.Set_Menu_Cfg_ForceV4.Text = "強制以IPV4輸出";
+            this.Set_Menu_Cfg_ForceV4.Click += new System.EventHandler(this.Set_Menu_Cfg_ForceV4_Click);
+            // 
+            // Set_Menu_Cfg_ForceV6
+            // 
+            this.Set_Menu_Cfg_ForceV6.Name = "Set_Menu_Cfg_ForceV6";
+            this.Set_Menu_Cfg_ForceV6.Size = new System.Drawing.Size(194, 22);
+            this.Set_Menu_Cfg_ForceV6.Text = "強制以IPV6輸出";
+            this.Set_Menu_Cfg_ForceV6.Click += new System.EventHandler(this.Set_Menu_Cfg_ForceV6_Click);
+            // 
+            // Set_Menu_Cfg_CanUnAsync
+            // 
+            this.Set_Menu_Cfg_CanUnAsync.Name = "Set_Menu_Cfg_CanUnAsync";
+            this.Set_Menu_Cfg_CanUnAsync.Size = new System.Drawing.Size(194, 22);
+            this.Set_Menu_Cfg_CanUnAsync.Text = "允許封包分割傳送";
+            this.Set_Menu_Cfg_CanUnAsync.Click += new System.EventHandler(this.Set_Menu_Cfg_CanUnAsync_Click);
+            // 
+            // Set_Menu_Cfg_RunMethod
+            // 
+            this.Set_Menu_Cfg_RunMethod.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_RunMethod_Timer,
+            this.Set_Menu_Cfg_RunMethod_Counter});
+            this.Set_Menu_Cfg_RunMethod.Name = "Set_Menu_Cfg_RunMethod";
+            this.Set_Menu_Cfg_RunMethod.Size = new System.Drawing.Size(194, 22);
+            this.Set_Menu_Cfg_RunMethod.Text = "執行方式";
+            // 
+            // Set_Menu_Cfg_RunMethod_Timer
+            // 
+            this.Set_Menu_Cfg_RunMethod_Timer.Name = "Set_Menu_Cfg_RunMethod_Timer";
+            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RunMethod_Timer.Text = "時間";
+            this.Set_Menu_Cfg_RunMethod_Timer.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Timer_Click);
+            // 
+            // Set_Menu_Cfg_RunMethod_Counter
+            // 
+            this.Set_Menu_Cfg_RunMethod_Counter.Checked = true;
+            this.Set_Menu_Cfg_RunMethod_Counter.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.Set_Menu_Cfg_RunMethod_Counter.Name = "Set_Menu_Cfg_RunMethod_Counter";
+            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RunMethod_Counter.Text = "次數";
+            this.Set_Menu_Cfg_RunMethod_Counter.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Counter_Click);
             // 
             // Tool_Menu
             // 
@@ -679,7 +781,7 @@ namespace NewPingTool
             // Tool_Menu_GetLocateIP
             // 
             this.Tool_Menu_GetLocateIP.Name = "Tool_Menu_GetLocateIP";
-            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(146, 22);
+            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(180, 22);
             this.Tool_Menu_GetLocateIP.Text = "取得本機位置";
             this.Tool_Menu_GetLocateIP.Click += new System.EventHandler(this.Tool_Menu_GetLocateIP_Click);
             // 
@@ -689,7 +791,7 @@ namespace NewPingTool
             this.Tool_Menu_OutputLog_txt,
             this.Tool_Menu_OutputLog_csv});
             this.Tool_Menu_OutputLogs.Name = "Tool_Menu_OutputLogs";
-            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(146, 22);
+            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(180, 22);
             this.Tool_Menu_OutputLogs.Text = "匯出記錄檔";
             // 
             // Tool_Menu_OutputLog_txt
@@ -706,55 +808,6 @@ namespace NewPingTool
             this.Tool_Menu_OutputLog_csv.Text = "匯出成 .csv";
             this.Tool_Menu_OutputLog_csv.Click += new System.EventHandler(this.Tool_Menu_OutputLog_csv_Click);
             // 
-            // Set_Menu_Cfg_TTL
-            // 
-            this.Set_Menu_Cfg_TTL.Name = "Set_Menu_Cfg_TTL";
-            this.Set_Menu_Cfg_TTL.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_TTL.Text = "固定TTL";
-            this.Set_Menu_Cfg_TTL.Click += new System.EventHandler(this.Set_Menu_Cfg_TTL_Click);
-            // 
-            // Set_Menu_Cfg_ForceV4
-            // 
-            this.Set_Menu_Cfg_ForceV4.Name = "Set_Menu_Cfg_ForceV4";
-            this.Set_Menu_Cfg_ForceV4.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_ForceV4.Text = "強制以IPV4輸出";
-            this.Set_Menu_Cfg_ForceV4.Click += new System.EventHandler(this.Set_Menu_Cfg_ForceV4_Click);
-            // 
-            // Set_Menu_Cfg_ForceV6
-            // 
-            this.Set_Menu_Cfg_ForceV6.Name = "Set_Menu_Cfg_ForceV6";
-            this.Set_Menu_Cfg_ForceV6.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_ForceV6.Text = "強制以IPV6輸出";
-            this.Set_Menu_Cfg_ForceV6.Click += new System.EventHandler(this.Set_Menu_Cfg_ForceV6_Click);
-            // 
-            // Set_Menu_Cfg_CanUnAsync
-            // 
-            this.Set_Menu_Cfg_CanUnAsync.Name = "Set_Menu_Cfg_CanUnAsync";
-            this.Set_Menu_Cfg_CanUnAsync.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_CanUnAsync.Text = "允許封包分割傳送";
-            this.Set_Menu_Cfg_CanUnAsync.Click += new System.EventHandler(this.Set_Menu_Cfg_CanUnAsync_Click);
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label11.Location = new System.Drawing.Point(454, 25);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(71, 15);
-            this.label11.TabIndex = 36;
-            this.label11.Text = "經過時間:";
-            // 
-            // RunTimerBox
-            // 
-            this.RunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.RunTimerBox.Location = new System.Drawing.Point(527, 21);
-            this.RunTimerBox.Name = "RunTimerBox";
-            this.RunTimerBox.ReadOnly = true;
-            this.RunTimerBox.Size = new System.Drawing.Size(158, 27);
-            this.RunTimerBox.TabIndex = 37;
-            this.RunTimerBox.Text = "N/A";
-            this.RunTimerBox.TextChanged += new System.EventHandler(this.RunTimerBox_TextChanged);
-            // 
             // RunTimer
             // 
             this.RunTimer.Interval = 1000;
@@ -765,49 +818,12 @@ namespace NewPingTool
             this.SetRunTimer.Interval = 1000;
             this.SetRunTimer.Tick += new System.EventHandler(this.SetRunTimer_Tick);
             // 
-            // label12
+            // Set_Menu_Cfg_AutoClear
             // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label12.Location = new System.Drawing.Point(454, 58);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(96, 15);
-            this.label12.TabIndex = 38;
-            this.label12.Text = "持續執行(秒):";
-            // 
-            // SetRunTimerBox
-            // 
-            this.SetRunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.SetRunTimerBox.Location = new System.Drawing.Point(552, 54);
-            this.SetRunTimerBox.Name = "SetRunTimerBox";
-            this.SetRunTimerBox.ReadOnly = true;
-            this.SetRunTimerBox.Size = new System.Drawing.Size(133, 27);
-            this.SetRunTimerBox.TabIndex = 39;
-            this.SetRunTimerBox.Text = "N/A";
-            this.SetRunTimerBox.TextChanged += new System.EventHandler(this.SetRunTimerBox_TextChanged);
-            // 
-            // Set_Menu_Cfg_RunMethod
-            // 
-            this.Set_Menu_Cfg_RunMethod.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg_RunMethod_Timer,
-            this.Set_Menu_Cfg_RunMethod_Counter});
-            this.Set_Menu_Cfg_RunMethod.Name = "Set_Menu_Cfg_RunMethod";
-            this.Set_Menu_Cfg_RunMethod.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_RunMethod.Text = "執行方式";
-            // 
-            // Set_Menu_Cfg_RunMethod_Timer
-            // 
-            this.Set_Menu_Cfg_RunMethod_Timer.Name = "Set_Menu_Cfg_RunMethod_Timer";
-            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_RunMethod_Timer.Text = "時間";
-            this.Set_Menu_Cfg_RunMethod_Timer.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Timer_Click);
-            // 
-            // Set_Menu_Cfg_RunMethod_Counter
-            // 
-            this.Set_Menu_Cfg_RunMethod_Counter.Name = "Set_Menu_Cfg_RunMethod_Counter";
-            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_RunMethod_Counter.Text = "次數";
-            this.Set_Menu_Cfg_RunMethod_Counter.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Counter_Click);
+            this.Set_Menu_Cfg_AutoClear.Name = "Set_Menu_Cfg_AutoClear";
+            this.Set_Menu_Cfg_AutoClear.Size = new System.Drawing.Size(194, 22);
+            this.Set_Menu_Cfg_AutoClear.Text = "每次執行時都自動清除";
+            this.Set_Menu_Cfg_AutoClear.Click += new System.EventHandler(this.Set_Menu_Cfg_AutoClear_Click);
             // 
             // Form1
             // 
@@ -906,6 +922,7 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_RunMethod;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_RunMethod_Timer;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_RunMethod_Counter;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_AutoClear;
     }
 }
 
