@@ -6,10 +6,10 @@ using System.Text;
 using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
-using System.Net.Security;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Linq;
+using System.Drawing;
 
 namespace NewPingTool
 {
@@ -17,6 +17,7 @@ namespace NewPingTool
     {
         //全域變數與設定
         int TimerRunSec = -1;
+        int RunIngTimer = -1;
         int Timer_s = 0; //計時器-秒
         int Timer_m = 0; //計時器-分鐘
         int Timer_h = 0; //計時器-小時
@@ -29,6 +30,8 @@ namespace NewPingTool
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//成功次數計數器
         int TTL = 128; //存活時間
+        int ScaleView_X = 8; //圖表 X軸 一次應該顯示幾個點
+        int ScaleView_Y = 100; //圖表 Y軸 一次應該顯示幾個點
         long MaxMs = 0; //最大延遲
         long MinMs = 0; //最小延遲
         long NowMs = 0; //現在延遲
@@ -44,6 +47,7 @@ namespace NewPingTool
         bool DF = false; //是否允許分割封包
         bool UseTimer = false; //是否以計時模式進行
         bool AutoClear = false;
+        bool AutoResetTime = false;
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
@@ -54,17 +58,27 @@ namespace NewPingTool
             ChartArea chartArea = new ChartArea();
             chartArea.AxisX.Minimum = 0; //X軸數顯示值從0開始
             chartArea.AxisY.Minimum = -1; //Y軸數值顯示從-1開始
-            chartArea.AxisX.ScaleView.Size = 10; //設定X軸範圍內一開始顯示多少點
-            chartArea.AxisY.ScaleView.Size = 100; //設定X軸範圍內一開始顯示多少點
+            chartArea.AxisX.ScaleView.Size = ScaleView_X; //設定X軸範圍內一開始顯示多少點
+            chartArea.AxisY.ScaleView.Size = ScaleView_Y; //設定Y軸範圍內一開始顯示多少點
             chartArea.AxisX.Interval = 1;
             chartArea.AxisX.IntervalAutoMode = IntervalAutoMode.VariableCount;
-            chartArea.AxisY.IntervalAutoMode = IntervalAutoMode.FixedCount;
+            chartArea.AxisY.IntervalAutoMode = IntervalAutoMode.VariableCount;
             chartArea.AxisX.ScrollBar.ButtonStyle = ScrollBarButtonStyles.None; //設定scrollbar
             chartArea.AxisY.ScrollBar.ButtonStyle = ScrollBarButtonStyles.None; //設定scrollbar
             chart1.ChartAreas[0] = chartArea; // chart new 出來時就有內建第一個chartarea
             listBox1.HorizontalScrollbar = true;//使listbox顯示出水平卷軸
-            listBox1.HorizontalExtent = 150;//可以水平捲動150像素
-
+            listBox1.HorizontalExtent = 1500;//可以水平捲動150像素
+            //設置X軸和Y軸線條的顏色和寬度
+            chartArea.AxisX.LineColor = Color.FromArgb(64, 64, 64, 64);
+            chartArea.AxisX.LineWidth = 1;
+            chartArea.AxisY.LineColor = Color.FromArgb(64, 64, 64, 64);
+            chartArea.AxisY.LineWidth = 1;
+            //設置圖表區網格橫縱線條的顏色和寬度
+            chartArea.AxisX.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
+            chartArea.AxisX.MajorGrid.LineWidth = 1;
+            chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
+            chartArea.AxisY.MajorGrid.LineWidth = 1;
+            
 
             //當游標停滯在某個控制項時，就會跳出一個小視窗
             ToolTip toolTip1 = new ToolTip();
@@ -240,12 +254,11 @@ namespace NewPingTool
                     //輸出到listbox的內容並且在從中額外執行新的作業
                     if (r.Status == IPStatus.Success)//完全成功時做
                     {
+                        //定義行為
                         string IPv4 = Convert.ToString(r.Address.MapToIPv4());
                         string IPv6 = Convert.ToString(r.Address.MapToIPv6());
                         string IPvAll = r.Address.ToString();
-                        //#####################################
-                        //#        針對選取的值修改ip輸出     #
-                        //#####################################
+                        //針對選取的值修改ip輸出
                         if (Set_Menu_Cfg_ForceV4.Checked == true) //如果v4打勾
                         {
                             IPAddress = IPv4;
@@ -276,15 +289,15 @@ namespace NewPingTool
                                          + " ,延遲: " + UseTime + "ms"
                                          + " ," + TtlDis
                                          + " ," + DfDis);
-                        //執行次數+1
+                        //執行次數+1 並更新文字框內資訊
                         PingRun++;
                         textBox9.Text = Convert.ToString(PingRun);
                         //刷新延遲圖表
                         A1 = Convert.ToInt32(UseTime); //字串值轉換
                         chart1.Series[0].Points.AddXY(ms_X, A1); //X點以定義為0 Y點定義為延遲值
-                        if (ms_X > 10)
+                        if (ms_X > ScaleView_X)
                         {
-                            chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - 10; //將x軸焦點維持在最新的點那邊
+                            chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - ScaleView_X; //將x軸焦點維持在最新的點那邊
                         }
                         ms_X++;
                         //刷新平均延遲
@@ -451,6 +464,7 @@ namespace NewPingTool
                         textBox4.Text = Run_Counter.ToString();
                     }
                 }
+                RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
             }
             catch (Exception ex)
             {
@@ -503,34 +517,12 @@ namespace NewPingTool
                 }
                 if(AutoClear == true)
                 {
-                    ms_X = 0; //x軸計數器歸0
-                    Run_Counter = 0; //執行計數器歸0
-                    TimerRunSec = -1; //執行秒數歸0
-                    AvgMS = 0;
-                    PingFail = 0;
-                    PingRun = 0;
-                    TimerRunSec = 0;
-                    listBox1.Items.Clear();
-                    textBox4.Text = "0";
-                    textBox6.Text = "N/A";
-                    textBox7.Text = "N/A";
-                    textBox8.Text = "N/A";
-                    textBox9.Text = "N/A";
-                    textBox10.Text = "N/A";
-                    textBox12.Text = "N/A";
-                    RunTimerBox.Text = "N/A";
-                    Timer_s = 0;
-                    Timer_m = 0;
-                    Timer_h = 0;
-                    Timer_d = 0;
-                    MinMs = 0;
-                    MaxMs = 0;
-                    NowMs = 0;
-                    chart1.Series[0].Points.Clear();
-                    chart1.Series[1].Points.Clear();
-                    chart1.Series[0].Points.AddXY(0, 0);
-                    chart1.Series[1].Points.AddXY(0, 0);
-                    chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
+                    //ClearALLDatas();
+                    button2_Click(e, e);
+                }
+                if (AutoResetTime == true)
+                {
+                    TimerRunSec = -1;
                 }
                 Ticks = Convert.ToInt32(textBox2.Text);//設定Ticks為延遲方塊內的字串轉換
                 timeout = Convert.ToInt32(textBox5.Text);//設定TimeOut為延遲方塊內的字串轉換
@@ -731,18 +723,26 @@ namespace NewPingTool
         }
         private string GetExtranetIPAddress()// 取得外網 IP Address
         {
-            HttpWebRequest request = WebRequest.Create("https://www.rus.net.tw/myip.php") as HttpWebRequest; //通過外部網站傳遞資訊過濾
-            request.Method = "GET";
-            request.ContentType = "application/x-www-form-urlencoded";
-            string ip = string.Empty;
-            WebResponse response = request.GetResponse();
-            using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+            try
             {
-                string result = reader.ReadToEnd();
-                string pattern = @"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}";
-                ip = Regex.Match(result, pattern).ToString();
+                HttpWebRequest request = WebRequest.Create("https://www.rus.net.tw/myip.php") as HttpWebRequest; //通過外部網站傳遞資訊過濾
+                request.Method = "GET";
+                request.ContentType = "application/x-www-form-urlencoded";
+                string ip = string.Empty;
+                WebResponse response = request.GetResponse();
+                using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                {
+                    string result = reader.ReadToEnd();
+                    string pattern = @"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}";
+                    ip = Regex.Match(result, pattern).ToString();
+                }
+                return ip; // result: 210.125.21.xxx
             }
-            return ip; // result: 210.125.21.xxx
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\n白話翻譯: 測試IP的伺服器炸掉了!", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return "ServerError";
+            }
         }
         private void Tool_Menu_OutputLog_txt_Click(object sender, EventArgs e)
         {
@@ -1033,14 +1033,16 @@ namespace NewPingTool
 
         private void SetRunTimer_Tick(object sender, EventArgs e)
         {
-            int RunTicks = Convert.ToInt32(SetRunTimerBox.Text);
             TimerRunSec++;
-            if (TimerRunSec >= RunTicks)
+            RunIngTimer++;
+            int RunTicks = Convert.ToInt32(SetRunTimerBox.Text);
+            if (RunIngTimer >= RunTicks)
             {
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
             }
+            RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
         }
 
         private void SetRunTimerBox_TextChanged(object sender, EventArgs e)
@@ -1052,16 +1054,70 @@ namespace NewPingTool
 
         private void Set_Menu_Cfg_AutoClear_Click(object sender, EventArgs e)
         {
-            if (Set_Menu_Cfg_AutoClear.Checked == true)
+            if (Set_Menu_Cfg_InStart_AutoClear.Checked == true)
             {
-                Set_Menu_Cfg_AutoClear.Checked = false;
+                Set_Menu_Cfg_InStart_AutoClear.Checked = false;
                 AutoClear = false;
             }
             else
             {
-                Set_Menu_Cfg_AutoClear.Checked = true;
+                Set_Menu_Cfg_InStart_AutoClear.Checked = true;
                 AutoClear = true;
             }
+        }
+
+        private void Set_Menu_Cfg_InStart_AutoResetTime_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_InStart_AutoResetTime.Checked == true)
+            {
+                Set_Menu_Cfg_InStart_AutoResetTime.Checked = false;
+                AutoResetTime = false;
+            }
+            else
+            {
+                Set_Menu_Cfg_InStart_AutoResetTime.Checked = true;
+                AutoResetTime = true;
+            }
+        }
+        private void Cfg_SetXPointsBox_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(Cfg_SetXPointsBox.Text) == true || Cfg_SetXPointsBox.Text.All(char.IsDigit) == false || Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 0)
+            {
+                MessageBox.Show("執行時間不可留空或者非數字或者小於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Cfg_SetXPointsBox.Text = "8";
+                return;
+            }
+            else if (Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 3)
+            {
+                MessageBox.Show("我不建議將圖表x軸數列設定為只有3個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+
+            ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+        }
+
+        private void Cfg_SetYPointsBox_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) == true || Cfg_SetYPointsBox.Text.All(char.IsDigit) == false || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
+            {
+                MessageBox.Show("執行時間不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Cfg_SetYPointsBox.Text = "100";
+                return;
+            }
+            else if (Convert.ToInt32(Cfg_SetYPointsBox.Text) > 1000)
+            {
+                MessageBox.Show("不建議將圖表Y軸數列設定為大於1000個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+
+            ScaleView_Y = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+        }
+
+        private void Set_Menu_Cfg_Chart_AllReset_Click(object sender, EventArgs e)
+        {
+            Cfg_SetXPointsBox.Text = "8";
+            ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            Cfg_SetYPointsBox.Text = "100";
+            ScaleView_Y = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
