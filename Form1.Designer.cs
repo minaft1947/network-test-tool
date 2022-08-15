@@ -97,13 +97,26 @@ namespace NewPingTool
             this.Set_Menu_Cfg_RunMethod_Timer = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_RunMethod_Counter = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_InStart = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_InStart_AutoClear = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_InStart_AutoResetTime = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_Chart_SetXThickness = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
+            this.SetXThicknessBox = new System.Windows.Forms.ToolStripTextBox();
+            this.Set_Menu_Cfg_Chart_SetYThickness = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
+            this.SetYThicknessBox = new System.Windows.Forms.ToolStripTextBox();
             this.Set_Menu_Cfg_Chart_SetXPoints = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_SetXPoints_Tip = new System.Windows.Forms.ToolStripMenuItem();
             this.Cfg_SetXPointsBox = new System.Windows.Forms.ToolStripTextBox();
             this.Set_Menu_Cfg_Chart_SetYPoints = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_SetYPoints_Tip = new System.Windows.Forms.ToolStripMenuItem();
             this.Cfg_SetYPointsBox = new System.Windows.Forms.ToolStripTextBox();
+            this.Set_Menu_Cfg_Chart_LineSetting = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_AllReset = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_GetLocateIP = new System.Windows.Forms.ToolStripMenuItem();
@@ -112,8 +125,9 @@ namespace NewPingTool
             this.Tool_Menu_OutputLog_csv = new System.Windows.Forms.ToolStripMenuItem();
             this.RunTimer = new System.Windows.Forms.Timer(this.components);
             this.SetRunTimer = new System.Windows.Forms.Timer(this.components);
-            this.Set_Menu_Cfg_InStart_AutoClear = new System.Windows.Forms.ToolStripMenuItem();
-            this.Set_Menu_Cfg_InStart_AutoResetTime = new System.Windows.Forms.ToolStripMenuItem();
+            this.colorDialog1 = new System.Windows.Forms.ColorDialog();
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine = new System.Windows.Forms.ToolStripMenuItem();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -597,7 +611,7 @@ namespace NewPingTool
             this.groupBox2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.groupBox2.Location = new System.Drawing.Point(-9, 16);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(6, 5);
+            this.groupBox2.Size = new System.Drawing.Size(6, 21);
             this.groupBox2.TabIndex = 10;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "圖表";
@@ -792,15 +806,80 @@ namespace NewPingTool
             this.Set_Menu_Cfg_InStart.Size = new System.Drawing.Size(194, 22);
             this.Set_Menu_Cfg_InStart.Text = "每次執行時的附加動作";
             // 
+            // Set_Menu_Cfg_InStart_AutoClear
+            // 
+            this.Set_Menu_Cfg_InStart_AutoClear.Name = "Set_Menu_Cfg_InStart_AutoClear";
+            this.Set_Menu_Cfg_InStart_AutoClear.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_InStart_AutoClear.Text = "自動清除所有資料";
+            this.Set_Menu_Cfg_InStart_AutoClear.Click += new System.EventHandler(this.Set_Menu_Cfg_AutoClear_Click);
+            // 
+            // Set_Menu_Cfg_InStart_AutoResetTime
+            // 
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Name = "Set_Menu_Cfg_InStart_AutoResetTime";
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Text = "自動重製經過時間";
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetTime_Click);
+            // 
             // Set_Menu_Cfg_Chart
             // 
             this.Set_Menu_Cfg_Chart.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_Chart_SetXThickness,
+            this.Set_Menu_Cfg_Chart_SetYThickness,
             this.Set_Menu_Cfg_Chart_SetXPoints,
             this.Set_Menu_Cfg_Chart_SetYPoints,
+            this.Set_Menu_Cfg_Chart_LineSetting,
             this.Set_Menu_Cfg_Chart_AllReset});
             this.Set_Menu_Cfg_Chart.Name = "Set_Menu_Cfg_Chart";
             this.Set_Menu_Cfg_Chart.Size = new System.Drawing.Size(194, 22);
             this.Set_Menu_Cfg_Chart.Text = "圖表";
+            // 
+            // Set_Menu_Cfg_Chart_SetXThickness
+            // 
+            this.Set_Menu_Cfg_Chart_SetXThickness.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem2,
+            this.SetXThicknessBox});
+            this.Set_Menu_Cfg_Chart_SetXThickness.Name = "Set_Menu_Cfg_Chart_SetXThickness";
+            this.Set_Menu_Cfg_Chart_SetXThickness.Size = new System.Drawing.Size(182, 22);
+            this.Set_Menu_Cfg_Chart_SetXThickness.Text = "豎軸的線體粗細";
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.Enabled = false;
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(242, 22);
+            this.toolStripMenuItem2.Text = "於下方空格填入數字(像素)";
+            // 
+            // SetXThicknessBox
+            // 
+            this.SetXThicknessBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
+            this.SetXThicknessBox.Name = "SetXThicknessBox";
+            this.SetXThicknessBox.Size = new System.Drawing.Size(182, 23);
+            this.SetXThicknessBox.Text = "1";
+            this.SetXThicknessBox.MouseLeave += new System.EventHandler(this.SetXThicknessBox_MouseLeave);
+            // 
+            // Set_Menu_Cfg_Chart_SetYThickness
+            // 
+            this.Set_Menu_Cfg_Chart_SetYThickness.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem3,
+            this.SetYThicknessBox});
+            this.Set_Menu_Cfg_Chart_SetYThickness.Name = "Set_Menu_Cfg_Chart_SetYThickness";
+            this.Set_Menu_Cfg_Chart_SetYThickness.Size = new System.Drawing.Size(182, 22);
+            this.Set_Menu_Cfg_Chart_SetYThickness.Text = "橫軸的線體粗細";
+            // 
+            // toolStripMenuItem3
+            // 
+            this.toolStripMenuItem3.Enabled = false;
+            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
+            this.toolStripMenuItem3.Size = new System.Drawing.Size(242, 22);
+            this.toolStripMenuItem3.Text = "於下方空格填入數字(像素)";
+            // 
+            // SetYThicknessBox
+            // 
+            this.SetYThicknessBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
+            this.SetYThicknessBox.Name = "SetYThicknessBox";
+            this.SetYThicknessBox.Size = new System.Drawing.Size(182, 23);
+            this.SetYThicknessBox.Text = "1";
+            this.SetYThicknessBox.MouseLeave += new System.EventHandler(this.SetYThicknessBox_MouseLeave);
             // 
             // Set_Menu_Cfg_Chart_SetXPoints
             // 
@@ -808,15 +887,15 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart_SetXPoints_Tip,
             this.Cfg_SetXPointsBox});
             this.Set_Menu_Cfg_Chart_SetXPoints.Name = "Set_Menu_Cfg_Chart_SetXPoints";
-            this.Set_Menu_Cfg_Chart_SetXPoints.Size = new System.Drawing.Size(184, 22);
-            this.Set_Menu_Cfg_Chart_SetXPoints.Text = "橫軸(x軸)的起始點數";
+            this.Set_Menu_Cfg_Chart_SetXPoints.Size = new System.Drawing.Size(182, 22);
+            this.Set_Menu_Cfg_Chart_SetXPoints.Text = "資料豎軸的起始點數";
             // 
             // Set_Menu_Cfg_Chart_SetXPoints_Tip
             // 
             this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Enabled = false;
             this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Name = "Set_Menu_Cfg_Chart_SetXPoints_Tip";
-            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Text = "於下方空格填入數字";
+            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Size = new System.Drawing.Size(262, 22);
+            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Text = "於下方空格填入數字(僅開始前有用)";
             // 
             // Cfg_SetXPointsBox
             // 
@@ -824,7 +903,7 @@ namespace NewPingTool
             this.Cfg_SetXPointsBox.Name = "Cfg_SetXPointsBox";
             this.Cfg_SetXPointsBox.Size = new System.Drawing.Size(100, 23);
             this.Cfg_SetXPointsBox.Text = "8";
-            this.Cfg_SetXPointsBox.TextChanged += new System.EventHandler(this.Cfg_SetXPointsBox_TextChanged);
+            this.Cfg_SetXPointsBox.MouseLeave += new System.EventHandler(this.Cfg_SetXPointsBox_MouseLeave);
             // 
             // Set_Menu_Cfg_Chart_SetYPoints
             // 
@@ -832,15 +911,15 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart_SetYPoints_Tip,
             this.Cfg_SetYPointsBox});
             this.Set_Menu_Cfg_Chart_SetYPoints.Name = "Set_Menu_Cfg_Chart_SetYPoints";
-            this.Set_Menu_Cfg_Chart_SetYPoints.Size = new System.Drawing.Size(184, 22);
-            this.Set_Menu_Cfg_Chart_SetYPoints.Text = "豎軸(y軸)的起始點數";
+            this.Set_Menu_Cfg_Chart_SetYPoints.Size = new System.Drawing.Size(182, 22);
+            this.Set_Menu_Cfg_Chart_SetYPoints.Text = "資料橫軸的起始點數";
             // 
             // Set_Menu_Cfg_Chart_SetYPoints_Tip
             // 
             this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Enabled = false;
             this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Name = "Set_Menu_Cfg_Chart_SetYPoints_Tip";
-            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Size = new System.Drawing.Size(240, 22);
-            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Text = "於下方空格填入數字";
+            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Size = new System.Drawing.Size(262, 22);
+            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Text = "於下方空格填入數字(僅開始前有用)";
             // 
             // Cfg_SetYPointsBox
             // 
@@ -848,12 +927,53 @@ namespace NewPingTool
             this.Cfg_SetYPointsBox.Name = "Cfg_SetYPointsBox";
             this.Cfg_SetYPointsBox.Size = new System.Drawing.Size(180, 23);
             this.Cfg_SetYPointsBox.Text = "100";
-            this.Cfg_SetYPointsBox.TextChanged += new System.EventHandler(this.Cfg_SetYPointsBox_TextChanged);
+            this.Cfg_SetYPointsBox.MouseLeave += new System.EventHandler(this.Cfg_SetYPointsBox_MouseLeave);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay,
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay,
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine,
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine,
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine,
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine});
+            this.Set_Menu_Cfg_Chart_LineSetting.Name = "Set_Menu_Cfg_Chart_LineSetting";
+            this.Set_Menu_Cfg_Chart_LineSetting.Size = new System.Drawing.Size(182, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting.Text = "線條顏色";
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_Delay
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Name = "Set_Menu_Cfg_Chart_LineSetting_Delay";
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Text = "延遲線顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_Delay_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_AvgDelay
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Name = "Set_Menu_Cfg_Chart_LineSetting_AvgDelay";
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Text = "平均延遲線顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_XLine
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Name = "Set_Menu_Cfg_Chart_LineSetting_XLine";
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Text = "網格豎軸顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_XLine_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_YLine
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Name = "Set_Menu_Cfg_Chart_LineSetting_YLine";
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Text = "網格橫軸顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_YLine_Click);
             // 
             // Set_Menu_Cfg_Chart_AllReset
             // 
             this.Set_Menu_Cfg_Chart_AllReset.Name = "Set_Menu_Cfg_Chart_AllReset";
-            this.Set_Menu_Cfg_Chart_AllReset.Size = new System.Drawing.Size(184, 22);
+            this.Set_Menu_Cfg_Chart_AllReset.Size = new System.Drawing.Size(182, 22);
             this.Set_Menu_Cfg_Chart_AllReset.Text = "恢復預設值";
             this.Set_Menu_Cfg_Chart_AllReset.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_AllReset_Click);
             // 
@@ -906,19 +1026,23 @@ namespace NewPingTool
             this.SetRunTimer.Interval = 1000;
             this.SetRunTimer.Tick += new System.EventHandler(this.SetRunTimer_Tick);
             // 
-            // Set_Menu_Cfg_InStart_AutoClear
+            // colorDialog1
             // 
-            this.Set_Menu_Cfg_InStart_AutoClear.Name = "Set_Menu_Cfg_InStart_AutoClear";
-            this.Set_Menu_Cfg_InStart_AutoClear.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_InStart_AutoClear.Text = "自動清除所有資料";
-            this.Set_Menu_Cfg_InStart_AutoClear.Click += new System.EventHandler(this.Set_Menu_Cfg_AutoClear_Click);
+            this.colorDialog1.AnyColor = true;
             // 
-            // Set_Menu_Cfg_InStart_AutoResetTime
+            // Set_Menu_Cfg_Chart_LineSetting_DataXLine
             // 
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Name = "Set_Menu_Cfg_InStart_AutoResetTime";
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Size = new System.Drawing.Size(180, 22);
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Text = "自動重製經過時間";
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetTime_Click);
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Name = "Set_Menu_Cfg_Chart_LineSetting_DataXLine";
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Text = "資料豎軸顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_DataXLine_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_DataYLine
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Name = "Set_Menu_Cfg_Chart_LineSetting_DataYLine";
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Text = "資料橫軸顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_DataYLine_Click);
             // 
             // Form1
             // 
@@ -1028,6 +1152,20 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_SetYPoints_Tip;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_InStart_AutoClear;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_InStart_AutoResetTime;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_Delay;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_AvgDelay;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_XLine;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_YLine;
+        private System.Windows.Forms.ColorDialog colorDialog1;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_SetYThickness;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem3;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_SetXThickness;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem2;
+        private System.Windows.Forms.ToolStripTextBox SetXThicknessBox;
+        private System.Windows.Forms.ToolStripTextBox SetYThicknessBox;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_DataXLine;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_DataYLine;
     }
 }
 

@@ -725,7 +725,7 @@ namespace NewPingTool
         {
             try
             {
-                HttpWebRequest request = WebRequest.Create("https://www.rus.net.tw/myip.php") as HttpWebRequest; //通過外部網站傳遞資訊過濾
+                HttpWebRequest request = WebRequest.Create("https://myip.com.tw/") as HttpWebRequest; //通過外部網站傳遞資訊過濾
                 request.Method = "GET";
                 request.ContentType = "application/x-www-form-urlencoded";
                 string ip = string.Empty;
@@ -1079,23 +1079,78 @@ namespace NewPingTool
                 AutoResetTime = true;
             }
         }
-        private void Cfg_SetXPointsBox_TextChanged(object sender, EventArgs e)
+
+        private void Set_Menu_Cfg_Chart_AllReset_Click(object sender, EventArgs e)
+        {
+            //設置X軸和Y軸線條的顏色和寬度
+            chart1.ChartAreas[0].AxisX.LineColor = Color.FromArgb(64, 64, 64, 64);
+            chart1.ChartAreas[0].AxisY.LineColor = Color.FromArgb(64, 64, 64, 64);
+            chart1.Series[0].Color = Color.FromArgb(255, 136, 236, 247);
+            chart1.Series[1].Color = Color.FromArgb(255, 255, 192, 128);
+            chart1.ChartAreas[0].AxisX.LineWidth = 1;
+            chart1.ChartAreas[0].AxisY.LineWidth = 1;
+            //設置圖表區網格橫縱線條的顏色和寬度
+            chart1.ChartAreas[0].AxisX.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
+            chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
+            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
+            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = 1;
+            Cfg_SetXPointsBox.Text = "8";
+            ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            Cfg_SetYPointsBox.Text = "100";
+            ScaleView_Y = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void Set_Menu_Cfg_Chart_LineSetting_Delay_Click(object sender, EventArgs e)
+        {
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                chart1.Series[0].Color = colorDialog1.Color;
+            }
+        }
+        private void Set_Menu_Cfg_Chart_LineSetting_AvgDelay_Click(object sender, EventArgs e)
+        {
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                chart1.Series[1].Color = colorDialog1.Color;
+            }
+        }
+
+        private void Set_Menu_Cfg_Chart_LineSetting_XLine_Click(object sender, EventArgs e)
+        {
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                chart1.ChartAreas[0].AxisX.LineColor = colorDialog1.Color;
+                //chart1.ChartAreas[0].AxisX.MajorGrid.LineColor = colorDialog1.Color;
+            }
+        }
+
+        private void Set_Menu_Cfg_Chart_LineSetting_YLine_Click(object sender, EventArgs e)
+        {
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                chart1.ChartAreas[0].AxisY.LineColor = colorDialog1.Color;
+                //chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = colorDialog1.Color;
+            }
+        }
+
+        private void Cfg_SetXPointsBox_MouseLeave(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(Cfg_SetXPointsBox.Text) == true || Cfg_SetXPointsBox.Text.All(char.IsDigit) == false || Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 0)
             {
-                MessageBox.Show("執行時間不可留空或者非數字或者小於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Cfg_SetXPointsBox.Text = "8";
+                MessageBox.Show("執行時間不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Cfg_SetXPointsBox.Text = "100";
                 return;
             }
-            else if (Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 3)
+            else if (Convert.ToInt32(Cfg_SetXPointsBox.Text) > 1000)
             {
-                MessageBox.Show("我不建議將圖表x軸數列設定為只有3個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                MessageBox.Show("不建議將圖表Y軸數列設定為大於1000個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
 
             ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
         }
 
-        private void Cfg_SetYPointsBox_TextChanged(object sender, EventArgs e)
+        private void Cfg_SetYPointsBox_MouseLeave(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) == true || Cfg_SetYPointsBox.Text.All(char.IsDigit) == false || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
             {
@@ -1111,13 +1166,54 @@ namespace NewPingTool
             ScaleView_Y = Convert.ToInt32(Cfg_SetYPointsBox.Text);
         }
 
-        private void Set_Menu_Cfg_Chart_AllReset_Click(object sender, EventArgs e)
+        private void SetYThicknessBox_MouseLeave(object sender, EventArgs e)
         {
-            Cfg_SetXPointsBox.Text = "8";
-            ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
-            Cfg_SetYPointsBox.Text = "100";
-            ScaleView_Y = Convert.ToInt32(Cfg_SetYPointsBox.Text);
-            MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (string.IsNullOrWhiteSpace(SetYThicknessBox.Text) == true || SetYThicknessBox.Text.All(char.IsDigit) == false || Convert.ToInt32(SetYThicknessBox.Text) <= 0)
+            {
+                MessageBox.Show("執行時間不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SetYThicknessBox.Text = "1";
+                return;
+            }
+            else if (Convert.ToInt32(SetYThicknessBox.Text) > 5)
+            {
+                MessageBox.Show("不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+
+            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
+        }
+
+        private void SetXThicknessBox_MouseLeave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(SetXThicknessBox.Text) == true || SetXThicknessBox.Text.All(char.IsDigit) == false || Convert.ToInt32(SetXThicknessBox.Text) <= 0)
+            {
+                MessageBox.Show("執行時間不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SetXThicknessBox.Text = "1";
+                return;
+            }
+            else if (Convert.ToInt32(SetXThicknessBox.Text) > 5)
+            {
+                MessageBox.Show("不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+
+            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
+        }
+
+        private void Set_Menu_Cfg_Chart_LineSetting_DataXLine_Click(object sender, EventArgs e)
+        {
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                //chart1.ChartAreas[0].AxisY.LineColor = colorDialog1.Color;
+                chart1.ChartAreas[0].AxisX.MajorGrid.LineColor = colorDialog1.Color;
+            }
+        }
+
+        private void Set_Menu_Cfg_Chart_LineSetting_DataYLine_Click(object sender, EventArgs e)
+        {
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                //chart1.ChartAreas[0].AxisY.LineColor = colorDialog1.Color;
+                chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = colorDialog1.Color;
+            }
         }
     }
 }
