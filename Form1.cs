@@ -78,7 +78,7 @@ namespace NewPingTool
             chartArea.AxisX.MajorGrid.LineWidth = 1;
             chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chartArea.AxisY.MajorGrid.LineWidth = 1;
-            
+
 
             //當游標停滯在某個控制項時，就會跳出一個小視窗
             ToolTip toolTip1 = new ToolTip();
@@ -437,7 +437,7 @@ namespace NewPingTool
                         return;
                     }
                     //記錄區自動捲動
-                    listBox1.SelectedIndex = listBox1.Items.Count -1;
+                    listBox1.SelectedIndex = listBox1.Items.Count - 1;
                     listBox1.SelectedIndex = -1;
                 }
                 //處理計數器
@@ -484,7 +484,7 @@ namespace NewPingTool
 
         private void button1_Click(object sender, EventArgs e) //開始按鈕
         {
-            if (string.IsNullOrWhiteSpace(textBox2.Text) == true || textBox2.Text.All(char.IsDigit) == false || Convert.ToInt32(textBox2.Text) <= 0 ) //如果延遲方格內未填入字串或嘗試轉換回傳失敗則執行
+            if (string.IsNullOrWhiteSpace(textBox2.Text) == true || textBox2.Text.All(char.IsDigit) == false || Convert.ToInt32(textBox2.Text) <= 0) //如果延遲方格內未填入字串或嘗試轉換回傳失敗則執行
             {
                 MessageBox.Show("間格不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -497,7 +497,7 @@ namespace NewPingTool
             }
             else
             {
-                if(UseTimer == true)
+                if (UseTimer == true)
                 {
                     if (string.IsNullOrWhiteSpace(SetRunTimerBox.Text) == true || SetRunTimerBox.Text.All(char.IsDigit) == false || Convert.ToInt32(SetRunTimerBox.Text) <= 0)
                     {
@@ -515,7 +515,7 @@ namespace NewPingTool
                     RunTimer.Start();
                     SetRunTimer.Start();
                 }
-                if(AutoClear == true)
+                if (AutoClear == true)
                 {
                     //ClearALLDatas();
                     button2_Click(e, e);
@@ -746,7 +746,7 @@ namespace NewPingTool
         }
         private void Tool_Menu_OutputLog_txt_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!","功能未開放:",MessageBoxButtons.OK,MessageBoxIcon.Information);
+            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未開放:", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void Tool_Menu_OutputLog_csv_Click(object sender, EventArgs e)
@@ -767,7 +767,7 @@ namespace NewPingTool
                 textBox5.Text = "5000";
                 textBox5.ReadOnly = true;
             }
-            else if(textBox5.Text != "5000")
+            else if (textBox5.Text != "5000")
             {
                 textBox5.Text = "5000";
             }
@@ -893,8 +893,8 @@ namespace NewPingTool
 
         private void Set_Menu_Cfg_RegularDelay_OnlySet_Click(object sender, EventArgs e)
         {
-                Set_Menu_Cfg_RegularDelay.Checked = true;
-                textBox5.ReadOnly = true;
+            Set_Menu_Cfg_RegularDelay.Checked = true;
+            textBox5.ReadOnly = true;
         }
 
         private void Set_Menu_Cfg_RegularDelay_StopRegular_Click(object sender, EventArgs e)
@@ -920,13 +920,13 @@ namespace NewPingTool
 
         private void Set_Menu_Cfg_ForceV4_Click(object sender, EventArgs e)
         {
-            if(Set_Menu_Cfg_ForceV4.Checked == true)
+            if (Set_Menu_Cfg_ForceV4.Checked == true)
             {
                 Set_Menu_Cfg_ForceV4.Checked = false;
             }
             else
             {
-                if(Set_Menu_Cfg_ForceV6.Checked == true)
+                if (Set_Menu_Cfg_ForceV6.Checked == true)
                 {
                     Set_Menu_Cfg_ForceV6.Checked = false;
                 }
@@ -974,17 +974,17 @@ namespace NewPingTool
         private void RunTimer_Tick(object sender, EventArgs e)
         {
             Timer_s++;
-            if(Timer_s == 60)
+            if (Timer_s == 60)
             {
                 Timer_s = 0;
                 Timer_m++;
             }
-            if(Timer_m == 60)
+            if (Timer_m == 60)
             {
                 Timer_m = 0;
                 Timer_h++;
             }
-            if(Timer_h == 24)
+            if (Timer_h == 24)
             {
                 Timer_h = 0;
                 Timer_d++;
@@ -994,7 +994,7 @@ namespace NewPingTool
 
         private void Set_Menu_Cfg_RunMethod_Timer_Click(object sender, EventArgs e)
         {
-            if(Set_Menu_Cfg_RunMethod_Timer.Checked == true) //如果點擊時是開著的
+            if (Set_Menu_Cfg_RunMethod_Timer.Checked == true) //如果點擊時是開著的
             {
                 //繼續開著
             }
@@ -1138,13 +1138,13 @@ namespace NewPingTool
         {
             if (string.IsNullOrWhiteSpace(Cfg_SetXPointsBox.Text) == true || Cfg_SetXPointsBox.Text.All(char.IsDigit) == false || Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 0)
             {
-                MessageBox.Show("執行時間不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("圖表X軸數列值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Cfg_SetXPointsBox.Text = "100";
                 return;
             }
             else if (Convert.ToInt32(Cfg_SetXPointsBox.Text) > 1000)
             {
-                MessageBox.Show("不建議將圖表Y軸數列設定為大於1000個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                MessageBox.Show("不建議將圖表X軸數列設定為大於1000個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
 
             ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
@@ -1154,7 +1154,7 @@ namespace NewPingTool
         {
             if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) == true || Cfg_SetYPointsBox.Text.All(char.IsDigit) == false || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
             {
-                MessageBox.Show("執行時間不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("圖表Y軸數列值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Cfg_SetYPointsBox.Text = "100";
                 return;
             }
@@ -1170,7 +1170,7 @@ namespace NewPingTool
         {
             if (string.IsNullOrWhiteSpace(SetYThicknessBox.Text) == true || SetYThicknessBox.Text.All(char.IsDigit) == false || Convert.ToInt32(SetYThicknessBox.Text) <= 0)
             {
-                MessageBox.Show("執行時間不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("圖表Y軸數列粗細不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 SetYThicknessBox.Text = "1";
                 return;
             }
@@ -1186,13 +1186,13 @@ namespace NewPingTool
         {
             if (string.IsNullOrWhiteSpace(SetXThicknessBox.Text) == true || SetXThicknessBox.Text.All(char.IsDigit) == false || Convert.ToInt32(SetXThicknessBox.Text) <= 0)
             {
-                MessageBox.Show("執行時間不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("圖表X軸數列粗細設定不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 SetXThicknessBox.Text = "1";
                 return;
             }
             else if (Convert.ToInt32(SetXThicknessBox.Text) > 5)
             {
-                MessageBox.Show("不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                MessageBox.Show("不建議將圖表X軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
 
             chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
