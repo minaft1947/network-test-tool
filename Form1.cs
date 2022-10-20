@@ -439,11 +439,6 @@ namespace NewPingTool
                     //記錄區自動捲動
                     listBox1.SelectedIndex = listBox1.Items.Count - 1;
                     listBox1.SelectedIndex = -1;
-                    //自動跟隨延遲最大值
-                    if (MaxMs > chart1.ChartAreas[0].AxisY.ScaleView.Size)
-                    {
-                        chart1.ChartAreas[0].AxisY.ScaleView.Size = MaxMs;
-                    }
                 }
                 //處理計數器
                 int Set_Counter;
@@ -606,7 +601,6 @@ namespace NewPingTool
             chart1.Series[0].Points.AddXY(0, 0);
             chart1.Series[1].Points.AddXY(0, 0);
             chart1.ChartAreas[0].AxisX.ScaleView.Position = 0;
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = 100;
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)//如果在執行時修改目標位置會執行動作
@@ -1100,10 +1094,10 @@ namespace NewPingTool
             chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
             chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = 1;
-            Cfg_SetXPointsBox.Text = "10";
-            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            Cfg_SetXPointsBox.Text = "8";
+            ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
             Cfg_SetYPointsBox.Text = "100";
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            ScaleView_Y = Convert.ToInt32(Cfg_SetYPointsBox.Text);
             MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
@@ -1145,14 +1139,15 @@ namespace NewPingTool
             if (string.IsNullOrWhiteSpace(Cfg_SetXPointsBox.Text) == true || Cfg_SetXPointsBox.Text.All(char.IsDigit) == false || Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 0)
             {
                 MessageBox.Show("圖表X軸數列值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Cfg_SetXPointsBox.Text = "100";
                 return;
             }
-            else if (Convert.ToInt32(Cfg_SetXPointsBox.Text) > 20)
+            else if (Convert.ToInt32(Cfg_SetXPointsBox.Text) > 1000)
             {
-                MessageBox.Show("不建議將圖表X軸數列設定為大於20個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                MessageBox.Show("不建議將圖表X軸數列設定為大於1000個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
 
-            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
         }
 
         private void Cfg_SetYPointsBox_MouseLeave(object sender, EventArgs e)
@@ -1160,6 +1155,7 @@ namespace NewPingTool
             if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) == true || Cfg_SetYPointsBox.Text.All(char.IsDigit) == false || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
             {
                 MessageBox.Show("圖表Y軸數列值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Cfg_SetYPointsBox.Text = "100";
                 return;
             }
             else if (Convert.ToInt32(Cfg_SetYPointsBox.Text) > 1000)
@@ -1167,7 +1163,7 @@ namespace NewPingTool
                 MessageBox.Show("不建議將圖表Y軸數列設定為大於1000個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
 
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            ScaleView_Y = Convert.ToInt32(Cfg_SetYPointsBox.Text);
         }
 
         private void SetYThicknessBox_MouseLeave(object sender, EventArgs e)
