@@ -524,6 +524,15 @@ namespace NewPingTool
                 {
                     TimerRunSec = -1;
                 }
+                if (Set_Menu_Cfg_InStart_AutoResetDelayMs.Checked == true)
+                {
+                    MinMs = 0;
+                    MaxMs = 0;
+                    NowMs = 0;
+                    textBox6.Text = MaxMs.ToString();
+                    textBox7.Text = NowMs.ToString();
+                    textBox8.Text = MinMs.ToString();
+                }
                 Ticks = Convert.ToInt32(textBox2.Text);//設定Ticks為延遲方塊內的字串轉換
                 timeout = Convert.ToInt32(textBox5.Text);//設定TimeOut為延遲方塊內的字串轉換
                 ReNewTimer.Enabled = true;
@@ -740,7 +749,7 @@ namespace NewPingTool
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\n白話翻譯: 測試IP的伺服器炸掉了!", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(ex.Message + "\n外部測試IP的回應伺服器已停止運作或發生錯誤!", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return "ServerError";
             }
         }
@@ -1214,6 +1223,27 @@ namespace NewPingTool
                 //chart1.ChartAreas[0].AxisY.LineColor = colorDialog1.Color;
                 chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = colorDialog1.Color;
             }
+        }
+
+        private void Set_Menu_Cfg_InStart_AutoResetDelayMs_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_InStart_AutoResetDelayMs.Checked == false)
+            {
+                Set_Menu_Cfg_InStart_AutoResetDelayMs.Checked = true;
+            }
+            else
+            {
+                Set_Menu_Cfg_InStart_AutoResetDelayMs.Checked = false;
+            }
+        }
+        private void FunctionNoComplete()
+        {
+            MessageBox.Show("該功能目前未設計完成!"+ "\n將在而後更新提供!","提示",MessageBoxButtons.OK,MessageBoxIcon.Information);
+        }
+
+        private void Tool_Menu_GetInternet_Click(object sender, EventArgs e) //功能未完成時
+        {
+            FunctionNoComplete();
         }
     }
 }

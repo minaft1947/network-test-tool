@@ -128,6 +128,8 @@ namespace NewPingTool
             this.RunTimer = new System.Windows.Forms.Timer(this.components);
             this.SetRunTimer = new System.Windows.Forms.Timer(this.components);
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs = new System.Windows.Forms.ToolStripMenuItem();
+            this.Tool_Menu_GetInternet = new System.Windows.Forms.ToolStripMenuItem();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -784,7 +786,7 @@ namespace NewPingTool
             // Set_Menu_Cfg_RunMethod_Timer
             // 
             this.Set_Menu_Cfg_RunMethod_Timer.Name = "Set_Menu_Cfg_RunMethod_Timer";
-            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(98, 22);
+            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_Cfg_RunMethod_Timer.Text = "時間";
             this.Set_Menu_Cfg_RunMethod_Timer.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Timer_Click);
             // 
@@ -793,7 +795,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_RunMethod_Counter.Checked = true;
             this.Set_Menu_Cfg_RunMethod_Counter.CheckState = System.Windows.Forms.CheckState.Checked;
             this.Set_Menu_Cfg_RunMethod_Counter.Name = "Set_Menu_Cfg_RunMethod_Counter";
-            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(98, 22);
+            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_Cfg_RunMethod_Counter.Text = "次數";
             this.Set_Menu_Cfg_RunMethod_Counter.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Counter_Click);
             // 
@@ -801,7 +803,8 @@ namespace NewPingTool
             // 
             this.Set_Menu_Cfg_InStart.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.Set_Menu_Cfg_InStart_AutoClear,
-            this.Set_Menu_Cfg_InStart_AutoResetTime});
+            this.Set_Menu_Cfg_InStart_AutoResetTime,
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs});
             this.Set_Menu_Cfg_InStart.Name = "Set_Menu_Cfg_InStart";
             this.Set_Menu_Cfg_InStart.Size = new System.Drawing.Size(194, 22);
             this.Set_Menu_Cfg_InStart.Text = "每次執行時的附加動作";
@@ -809,15 +812,15 @@ namespace NewPingTool
             // Set_Menu_Cfg_InStart_AutoClear
             // 
             this.Set_Menu_Cfg_InStart_AutoClear.Name = "Set_Menu_Cfg_InStart_AutoClear";
-            this.Set_Menu_Cfg_InStart_AutoClear.Size = new System.Drawing.Size(170, 22);
-            this.Set_Menu_Cfg_InStart_AutoClear.Text = "自動清除所有資料";
+            this.Set_Menu_Cfg_InStart_AutoClear.Size = new System.Drawing.Size(182, 22);
+            this.Set_Menu_Cfg_InStart_AutoClear.Text = "清除所有資料";
             this.Set_Menu_Cfg_InStart_AutoClear.Click += new System.EventHandler(this.Set_Menu_Cfg_AutoClear_Click);
             // 
             // Set_Menu_Cfg_InStart_AutoResetTime
             // 
             this.Set_Menu_Cfg_InStart_AutoResetTime.Name = "Set_Menu_Cfg_InStart_AutoResetTime";
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Size = new System.Drawing.Size(170, 22);
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Text = "自動重製經過時間";
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Size = new System.Drawing.Size(182, 22);
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Text = "重製經過時間";
             this.Set_Menu_Cfg_InStart_AutoResetTime.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetTime_Click);
             // 
             // Set_Menu_Cfg_Chart
@@ -994,6 +997,7 @@ namespace NewPingTool
             // Tool_Menu
             // 
             this.Tool_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Tool_Menu_GetInternet,
             this.Tool_Menu_GetLocateIP,
             this.Tool_Menu_OutputLogs});
             this.Tool_Menu.Name = "Tool_Menu";
@@ -1043,6 +1047,20 @@ namespace NewPingTool
             // colorDialog1
             // 
             this.colorDialog1.AnyColor = true;
+            // 
+            // Set_Menu_Cfg_InStart_AutoResetDelayMs
+            // 
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Name = "Set_Menu_Cfg_InStart_AutoResetDelayMs";
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Size = new System.Drawing.Size(182, 22);
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Text = "重製最高與最低延遲";
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetDelayMs_Click);
+            // 
+            // Tool_Menu_GetInternet
+            // 
+            this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
+            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(180, 22);
+            this.Tool_Menu_GetInternet.Text = "網路卡資訊";
+            this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
             // 
             // Form1
             // 
@@ -1166,6 +1184,8 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripTextBox SetYThicknessBox;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_DataXLine;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_DataYLine;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_InStart_AutoResetDelayMs;
+        private System.Windows.Forms.ToolStripMenuItem Tool_Menu_GetInternet;
     }
 }
 
