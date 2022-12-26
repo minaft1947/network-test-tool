@@ -35,6 +35,7 @@ namespace NewPingTool
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
@@ -99,6 +100,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_InStart = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_InStart_AutoClear = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_InStart_AutoResetTime = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_SetXThickness = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
@@ -121,6 +123,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart_LineSetting_DataYLine = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_AllReset = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu = new System.Windows.Forms.ToolStripMenuItem();
+            this.Tool_Menu_GetInternet = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_GetLocateIP = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLogs = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_txt = new System.Windows.Forms.ToolStripMenuItem();
@@ -128,8 +131,7 @@ namespace NewPingTool
             this.RunTimer = new System.Windows.Forms.Timer(this.components);
             this.SetRunTimer = new System.Windows.Forms.Timer(this.components);
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs = new System.Windows.Forms.ToolStripMenuItem();
-            this.Tool_Menu_GetInternet = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_Chart_PointSummery = new System.Windows.Forms.ToolStripMenuItem();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -147,7 +149,7 @@ namespace NewPingTool
             flowLayoutPanel1.Controls.Add(this.groupBox3);
             flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             flowLayoutPanel1.Location = new System.Drawing.Point(15, 35);
-            flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(4);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new System.Drawing.Size(1895, 881);
             flowLayoutPanel1.TabIndex = 13;
@@ -157,9 +159,9 @@ namespace NewPingTool
             this.groupBox4.AutoSize = true;
             this.groupBox4.Controls.Add(this.chart1);
             this.groupBox4.Location = new System.Drawing.Point(4, 4);
-            this.groupBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox4.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox4.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox4.Size = new System.Drawing.Size(872, 556);
             this.groupBox4.TabIndex = 12;
             this.groupBox4.TabStop = false;
@@ -186,7 +188,7 @@ namespace NewPingTool
             legend1.Name = "Legend1";
             this.chart1.Legends.Add(legend1);
             this.chart1.Location = new System.Drawing.Point(8, 26);
-            this.chart1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chart1.Margin = new System.Windows.Forms.Padding(4);
             this.chart1.Name = "chart1";
             this.chart1.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
             series1.BackImageTransparentColor = System.Drawing.Color.White;
@@ -208,8 +210,15 @@ namespace NewPingTool
             series2.LegendText = "平均延遲";
             series2.MarkerSize = 10;
             series2.Name = "MsAvg_Series";
+            series3.ChartArea = "ChartArea1";
+            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Point;
+            series3.Legend = "Legend1";
+            series3.LegendText = "ping失敗";
+            series3.MarkerColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            series3.Name = "PingFail_Series";
             this.chart1.Series.Add(series1);
             this.chart1.Series.Add(series2);
+            this.chart1.Series.Add(series3);
             this.chart1.Size = new System.Drawing.Size(856, 504);
             this.chart1.TabIndex = 1;
             this.chart1.Text = "chart1";
@@ -251,9 +260,9 @@ namespace NewPingTool
             this.groupBox1.Controls.Add(this.textBox2);
             this.groupBox1.Controls.Add(this.textBox1);
             this.groupBox1.Location = new System.Drawing.Point(4, 568);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox1.Size = new System.Drawing.Size(864, 306);
             this.groupBox1.TabIndex = 9;
             this.groupBox1.TabStop = false;
@@ -263,7 +272,7 @@ namespace NewPingTool
             // 
             this.SetRunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
             this.SetRunTimerBox.Location = new System.Drawing.Point(690, 68);
-            this.SetRunTimerBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.SetRunTimerBox.Margin = new System.Windows.Forms.Padding(4);
             this.SetRunTimerBox.Name = "SetRunTimerBox";
             this.SetRunTimerBox.ReadOnly = true;
             this.SetRunTimerBox.Size = new System.Drawing.Size(165, 31);
@@ -286,7 +295,7 @@ namespace NewPingTool
             // 
             this.RunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
             this.RunTimerBox.Location = new System.Drawing.Point(659, 26);
-            this.RunTimerBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.RunTimerBox.Margin = new System.Windows.Forms.Padding(4);
             this.RunTimerBox.Name = "RunTimerBox";
             this.RunTimerBox.ReadOnly = true;
             this.RunTimerBox.Size = new System.Drawing.Size(196, 31);
@@ -309,7 +318,7 @@ namespace NewPingTool
             // 
             this.button5.Font = new System.Drawing.Font("新細明體", 11F);
             this.button5.Location = new System.Drawing.Point(755, 230);
-            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button5.Margin = new System.Windows.Forms.Padding(4);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(101, 50);
             this.button5.TabIndex = 35;
@@ -321,7 +330,7 @@ namespace NewPingTool
             // 
             this.textBox12.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox12.Location = new System.Drawing.Point(431, 186);
-            this.textBox12.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox12.Margin = new System.Windows.Forms.Padding(4);
             this.textBox12.Multiline = true;
             this.textBox12.Name = "textBox12";
             this.textBox12.ReadOnly = true;
@@ -355,7 +364,7 @@ namespace NewPingTool
             // 
             this.button1.Font = new System.Drawing.Font("新細明體", 11F);
             this.button1.Location = new System.Drawing.Point(4, 230);
-            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button1.Margin = new System.Windows.Forms.Padding(4);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(180, 50);
             this.button1.TabIndex = 1;
@@ -367,7 +376,7 @@ namespace NewPingTool
             // 
             this.textBox11.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox11.Location = new System.Drawing.Point(136, 189);
-            this.textBox11.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox11.Margin = new System.Windows.Forms.Padding(4);
             this.textBox11.Name = "textBox11";
             this.textBox11.Size = new System.Drawing.Size(153, 31);
             this.textBox11.TabIndex = 29;
@@ -378,7 +387,7 @@ namespace NewPingTool
             // 
             this.textBox10.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox10.Location = new System.Drawing.Point(469, 145);
-            this.textBox10.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox10.Margin = new System.Windows.Forms.Padding(4);
             this.textBox10.Name = "textBox10";
             this.textBox10.ReadOnly = true;
             this.textBox10.Size = new System.Drawing.Size(90, 31);
@@ -389,7 +398,7 @@ namespace NewPingTool
             // 
             this.textBox9.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox9.Location = new System.Drawing.Point(394, 145);
-            this.textBox9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox9.Margin = new System.Windows.Forms.Padding(4);
             this.textBox9.Name = "textBox9";
             this.textBox9.ReadOnly = true;
             this.textBox9.Size = new System.Drawing.Size(66, 31);
@@ -411,7 +420,7 @@ namespace NewPingTool
             // 
             this.textBox8.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox8.Location = new System.Drawing.Point(394, 104);
-            this.textBox8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox8.Margin = new System.Windows.Forms.Padding(4);
             this.textBox8.Name = "textBox8";
             this.textBox8.ReadOnly = true;
             this.textBox8.Size = new System.Drawing.Size(165, 31);
@@ -422,7 +431,7 @@ namespace NewPingTool
             // 
             this.textBox7.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox7.Location = new System.Drawing.Point(394, 68);
-            this.textBox7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox7.Margin = new System.Windows.Forms.Padding(4);
             this.textBox7.Name = "textBox7";
             this.textBox7.ReadOnly = true;
             this.textBox7.Size = new System.Drawing.Size(165, 31);
@@ -455,7 +464,7 @@ namespace NewPingTool
             // 
             this.textBox6.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox6.Location = new System.Drawing.Point(394, 26);
-            this.textBox6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox6.Margin = new System.Windows.Forms.Padding(4);
             this.textBox6.Name = "textBox6";
             this.textBox6.ReadOnly = true;
             this.textBox6.Size = new System.Drawing.Size(165, 31);
@@ -477,7 +486,7 @@ namespace NewPingTool
             // 
             this.textBox5.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox5.Location = new System.Drawing.Point(159, 148);
-            this.textBox5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox5.Margin = new System.Windows.Forms.Padding(4);
             this.textBox5.Name = "textBox5";
             this.textBox5.Size = new System.Drawing.Size(130, 31);
             this.textBox5.TabIndex = 16;
@@ -498,7 +507,7 @@ namespace NewPingTool
             // 
             this.textBox4.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox4.Location = new System.Drawing.Point(192, 104);
-            this.textBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox4.Margin = new System.Windows.Forms.Padding(4);
             this.textBox4.Name = "textBox4";
             this.textBox4.ReadOnly = true;
             this.textBox4.Size = new System.Drawing.Size(96, 31);
@@ -509,7 +518,7 @@ namespace NewPingTool
             // 
             this.textBox3.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox3.Location = new System.Drawing.Point(109, 104);
-            this.textBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox3.Margin = new System.Windows.Forms.Padding(4);
             this.textBox3.Name = "textBox3";
             this.textBox3.Size = new System.Drawing.Size(75, 31);
             this.textBox3.TabIndex = 13;
@@ -530,7 +539,7 @@ namespace NewPingTool
             // 
             this.button4.Font = new System.Drawing.Font("新細明體", 11F);
             this.button4.Location = new System.Drawing.Point(191, 230);
-            this.button4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button4.Margin = new System.Windows.Forms.Padding(4);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(180, 50);
             this.button4.TabIndex = 10;
@@ -542,7 +551,7 @@ namespace NewPingTool
             // 
             this.button3.Font = new System.Drawing.Font("新細明體", 11F);
             this.button3.Location = new System.Drawing.Point(379, 230);
-            this.button3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button3.Margin = new System.Windows.Forms.Padding(4);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(180, 50);
             this.button3.TabIndex = 9;
@@ -576,7 +585,7 @@ namespace NewPingTool
             // 
             this.button2.Font = new System.Drawing.Font("新細明體", 11F);
             this.button2.Location = new System.Drawing.Point(570, 230);
-            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(180, 50);
             this.button2.TabIndex = 6;
@@ -588,7 +597,7 @@ namespace NewPingTool
             // 
             this.textBox2.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox2.Location = new System.Drawing.Point(121, 62);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox2.Margin = new System.Windows.Forms.Padding(4);
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(168, 31);
             this.textBox2.TabIndex = 3;
@@ -600,7 +609,7 @@ namespace NewPingTool
             // 
             this.textBox1.Font = new System.Drawing.Font("新細明體", 12F);
             this.textBox1.Location = new System.Drawing.Point(88, 26);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox1.Margin = new System.Windows.Forms.Padding(4);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(202, 31);
             this.textBox1.TabIndex = 2;
@@ -615,9 +624,9 @@ namespace NewPingTool
             this.groupBox3.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.groupBox3.Controls.Add(this.listBox1);
             this.groupBox3.Location = new System.Drawing.Point(884, 4);
-            this.groupBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox3.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.groupBox3.Size = new System.Drawing.Size(998, 870);
             this.groupBox3.TabIndex = 11;
@@ -635,7 +644,7 @@ namespace NewPingTool
             this.listBox1.IntegralHeight = false;
             this.listBox1.ItemHeight = 25;
             this.listBox1.Location = new System.Drawing.Point(8, 18);
-            this.listBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.listBox1.Margin = new System.Windows.Forms.Padding(4);
             this.listBox1.MaximumSize = new System.Drawing.Size(12498, 12498);
             this.listBox1.Name = "listBox1";
             this.listBox1.ScrollAlwaysVisible = true;
@@ -652,9 +661,9 @@ namespace NewPingTool
             this.groupBox2.AutoSize = true;
             this.groupBox2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.groupBox2.Location = new System.Drawing.Point(-11, 20);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox2.Size = new System.Drawing.Size(8, 7);
             this.groupBox2.TabIndex = 10;
             this.groupBox2.TabStop = false;
@@ -668,7 +677,7 @@ namespace NewPingTool
             this.Tool_Menu});
             this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
             this.MenuStrip1.Name = "MenuStrip1";
-            this.MenuStrip1.Size = new System.Drawing.Size(1924, 28);
+            this.MenuStrip1.Size = new System.Drawing.Size(1924, 27);
             this.MenuStrip1.TabIndex = 14;
             this.MenuStrip1.Text = "menuStrip1";
             // 
@@ -685,7 +694,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_InStart,
             this.Set_Menu_Cfg_Chart});
             this.Set_Menu.Name = "Set_Menu";
-            this.Set_Menu.Size = new System.Drawing.Size(53, 24);
+            this.Set_Menu.Size = new System.Drawing.Size(53, 23);
             this.Set_Menu.Text = "設定";
             // 
             // Set_Menu_Cfg
@@ -855,16 +864,23 @@ namespace NewPingTool
             // Set_Menu_Cfg_InStart_AutoClear
             // 
             this.Set_Menu_Cfg_InStart_AutoClear.Name = "Set_Menu_Cfg_InStart_AutoClear";
-            this.Set_Menu_Cfg_InStart_AutoClear.Size = new System.Drawing.Size(212, 26);
+            this.Set_Menu_Cfg_InStart_AutoClear.Size = new System.Drawing.Size(227, 26);
             this.Set_Menu_Cfg_InStart_AutoClear.Text = "自動清除所有資料";
             this.Set_Menu_Cfg_InStart_AutoClear.Click += new System.EventHandler(this.Set_Menu_Cfg_AutoClear_Click);
             // 
             // Set_Menu_Cfg_InStart_AutoResetTime
             // 
             this.Set_Menu_Cfg_InStart_AutoResetTime.Name = "Set_Menu_Cfg_InStart_AutoResetTime";
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Size = new System.Drawing.Size(212, 26);
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Size = new System.Drawing.Size(227, 26);
             this.Set_Menu_Cfg_InStart_AutoResetTime.Text = "自動重製經過時間";
             this.Set_Menu_Cfg_InStart_AutoResetTime.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetTime_Click);
+            // 
+            // Set_Menu_Cfg_InStart_AutoResetDelayMs
+            // 
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Name = "Set_Menu_Cfg_InStart_AutoResetDelayMs";
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Text = "重製最高與最低延遲";
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetDelayMs_Click);
             // 
             // Set_Menu_Cfg_Chart
             // 
@@ -874,7 +890,8 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart_SetXPoints,
             this.Set_Menu_Cfg_Chart_SetYPoints,
             this.Set_Menu_Cfg_Chart_LineSetting,
-            this.Set_Menu_Cfg_Chart_AllReset});
+            this.Set_Menu_Cfg_Chart_AllReset,
+            this.Set_Menu_Cfg_Chart_PointSummery});
             this.Set_Menu_Cfg_Chart.Name = "Set_Menu_Cfg_Chart";
             this.Set_Menu_Cfg_Chart.Size = new System.Drawing.Size(242, 26);
             this.Set_Menu_Cfg_Chart.Text = "圖表";
@@ -1044,8 +1061,15 @@ namespace NewPingTool
             this.Tool_Menu_GetLocateIP,
             this.Tool_Menu_OutputLogs});
             this.Tool_Menu.Name = "Tool_Menu";
-            this.Tool_Menu.Size = new System.Drawing.Size(53, 24);
+            this.Tool_Menu.Size = new System.Drawing.Size(53, 23);
             this.Tool_Menu.Text = "工具";
+            // 
+            // Tool_Menu_GetInternet
+            // 
+            this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
+            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(182, 26);
+            this.Tool_Menu_GetInternet.Text = "網路卡資訊";
+            this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
             // 
             // Tool_Menu_GetLocateIP
             // 
@@ -1091,19 +1115,14 @@ namespace NewPingTool
             // 
             this.colorDialog1.AnyColor = true;
             // 
-            // Set_Menu_Cfg_InStart_AutoResetDelayMs
+            // Set_Menu_Cfg_Chart_PointSummery
             // 
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Name = "Set_Menu_Cfg_InStart_AutoResetDelayMs";
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Text = "重製最高與最低延遲";
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetDelayMs_Click);
-            // 
-            // Tool_Menu_GetInternet
-            // 
-            this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
-            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(180, 22);
-            this.Tool_Menu_GetInternet.Text = "網路卡資訊";
-            this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
+            this.Set_Menu_Cfg_Chart_PointSummery.Checked = true;
+            this.Set_Menu_Cfg_Chart_PointSummery.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.Set_Menu_Cfg_Chart_PointSummery.Name = "Set_Menu_Cfg_Chart_PointSummery";
+            this.Set_Menu_Cfg_Chart_PointSummery.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_Chart_PointSummery.Text = "圖表標點資訊";
+            this.Set_Menu_Cfg_Chart_PointSummery.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_PointSummery_Click);
             // 
             // Form1
             // 
@@ -1117,7 +1136,7 @@ namespace NewPingTool
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.MenuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form1";
             this.Text = "網路延遲測試工具";
             flowLayoutPanel1.ResumeLayout(false);
@@ -1230,6 +1249,7 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_DataYLine;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_InStart_AutoResetDelayMs;
         private System.Windows.Forms.ToolStripMenuItem Tool_Menu_GetInternet;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_PointSummery;
     }
 }
 
