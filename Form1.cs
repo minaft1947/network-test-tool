@@ -10,15 +10,14 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Linq;
 using System.Drawing;
-using System.Threading;
 
 namespace NewPingTool
 {
     public partial class Form1 : Form
     {
         //全域變數與設定
-        int TimerRunSec = -1;
-        int RunIngTimer = -1;
+        int TimerRunSec = 0;
+        int RunIngTimer = 0;
         int Timer_s = 0; //計時器-秒
         int Timer_m = 0; //計時器-分鐘
         int Timer_h = 0; //計時器-小時
@@ -40,9 +39,11 @@ namespace NewPingTool
         string IPAddress; //顯示用目標位置
         string DfDis; //用於ipv6時分割封包旗標返回null時顯示內容
         string TtlDis;//用於ipv6時ttl值回傳null時顯示內容
+        string PackSize; //用於回傳封包大小的字串
         string data;
         string ip1; //內網v4
         string ip2; //內網v6
+        string CustomByte = string.Empty;
         double AvgT = 0;
         double AvgMS;
         bool DF = false; //是否允許分割封包
@@ -57,6 +58,9 @@ namespace NewPingTool
         {
             InitializeComponent();
             ChartArea chartArea = new ChartArea();
+            chart1.Series[0].Points.AddXY(0.0, 0.0);
+            chart1.Series[1].Points.AddXY(0.0, 0.0);
+            chart1.Series[2].Points.AddXY(0.0, 0.0);
             chartArea.AxisX.Minimum = 0.0;
             chartArea.AxisY.Minimum = 0.0;
             chartArea.AxisX.ScaleView.Size = ScaleView_X;
@@ -93,11 +97,12 @@ namespace NewPingTool
             ToolTip toolTip14 = new ToolTip();
             ToolTip toolTip15 = new ToolTip();
             ToolTip toolTip16 = new ToolTip();
+            ToolTip toolTip17 = new ToolTip();
             toolTip.SetToolTip(textBox1, "被嘗試PING之主機位址，不可留空，IPv4 or IPv6皆可用，若填入網址將會自動擷取網域。\n範例:\ngoogle.com(估狗搜尋引擎) \n127.0.0.1(本機位址)");
             toolTip2.SetToolTip(textBox2, "此處意旨每執行一次測試動作之相隔時間。\n由於執行精度問題不建議將數值設置得太小,\n不可為空，僅限數字，以毫秒為單位。");
             toolTip3.SetToolTip(textBox3, "填入需要的執行次數，如果不限次數請留空或者填入\"-1\"。");
             toolTip4.SetToolTip(textBox4, "次數紀錄區，顯示已經執行幾次。");
-            toolTip5.SetToolTip(textBox5, "最大等待時間意旨超過該區域內規定時間則判定超時。\n由於程式整體執行流暢度考量，最大延遲不建議超過5秒(即5000)\n單位為毫秒，若留空則預設999。\n※幾使timeout也有可能收到回覆封包");
+            toolTip5.SetToolTip(textBox5, "最大等待時間意旨超過該區域內規定時間則判定超時。\n由於程式整體執行流暢度考量，最大延遲不建議超過5秒(即5000)\n單位為毫秒，若留空則預設999。\n不建議將直設得太小，否則無效。\n※幾使timeout也有可能收到回覆封包");
             toolTip6.SetToolTip(chart1, "這是將延遲數值轉換得出的圖表\n若測試結果為失敗或者超時將不會繪製圖表。");
             toolTip7.SetToolTip(listBox1, "此處將記錄所有執行結果，不論成敗。");
             toolTip8.SetToolTip(textBox6, "紀錄ping執行過程中\"最高\"延遲。");
@@ -107,6 +112,7 @@ namespace NewPingTool
             toolTip12.SetToolTip(textBox10, "此處紀錄執行時發生的錯誤次數");
             toolTip13.SetToolTip(textBox12, "此處為由(設定之TTL)-(回傳的TTL)計算出經過的路由數量\n※該值僅供實驗性參考，若自行修改過TTL值則該參數完全不可信(在預設值128之外的情況下)\n※該值僅適用於IPV6協議，勾選強制使用IPV4不會改變此值。");
             toolTip14.SetToolTip(textBox11, "此處設定TTL，改變數字才會更新TTL的值。\n※每次經過1個路由TTL值都會被-1。\n※一旦TTL值為0路由將會丟棄封包，並回傳訊息。\n※該值僅適用於IPV4協議，在pingIPV6時勾選強制使用IPV4不會改變此值。\n※windows中預設為128，除非必要否則不建議隨意修改。");
+            toolTip17.SetToolTip(TextBox13, "此處可以更改封包的大小，預設為32，除非要使用測試否則不建議修改他。");
             toolTip15.SetToolTip(button5, "此按鈕將會調用cmd中的ping指令來驗證目標ip位址是否存在或者其他資訊\n※該按鈕會受到強制ipv4 or ipv6選項影響\n※該按鈕會同步使用指定的延遲(timeout)\n※該按鈕調用之指令僅會顯示參考資訊。");
             toolTip16.SetToolTip(button5, "紀錄執行的時間，它會被清除按鈕重製。");
             toolTip.ToolTipTitle = "目標位址填入區:";
@@ -125,6 +131,7 @@ namespace NewPingTool
             toolTip14.ToolTipTitle = "TTL值設定:";
             toolTip15.ToolTipTitle = "外部驗證:";
             toolTip16.ToolTipTitle = "執行經過的時間:";
+            toolTip17.ToolTipTitle = "封包大小(單位: 字節):";
             toolTip.ToolTipIcon = ToolTipIcon.Info;
             toolTip2.ToolTipIcon = ToolTipIcon.Info;
             toolTip3.ToolTipIcon = ToolTipIcon.Info;
@@ -174,7 +181,6 @@ namespace NewPingTool
             toolTip15.AutoPopDelay = 600000;
             toolTip16.AutoPopDelay = 600000;
         }
-
         private void ReNewTimer_Tick(object sender, EventArgs e)
         {
             try
@@ -185,7 +191,7 @@ namespace NewPingTool
                     Ttl = TTL,
                     DontFragment = DF
                 };
-                data = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+                data = CustomByte.PadLeft(Convert.ToInt32(TextBox13.Text), 'a');
                 byte[] bytes = Encoding.ASCII.GetBytes(data);
                 if (string.IsNullOrWhiteSpace(textBox1.Text) || textBox1.Text == "")
                 {
@@ -222,9 +228,10 @@ namespace NewPingTool
                     else
                     {
                         TtlDis = "TTL: " + Convert.ToString(r.Options.Ttl);
-                        DfDis = "分割封包: " + r.Options.DontFragment;
+                        DfDis = "禁止分割: " + r.Options.DontFragment;
+                        PackSize = "封包大小:" + Encoding.ASCII.GetByteCount(data);
                     }
-                    listBox1.Items.Add("請求: " + locate.ToString() + " ,回覆: [" + IPAddress + "]  ,延遲: " + text + "ms ," + TtlDis + " ," + DfDis);
+                    listBox1.Items.Add("請求: " + locate.ToString() + " ,回覆: [" + IPAddress + "]  ,延遲: " + text + "ms ," + TtlDis + " ," + DfDis + " ," + PackSize + "字節");
                     PingRun++;
                     textBox9.Text = Convert.ToString(PingRun);
                     A1 = Convert.ToInt32(text);
@@ -235,7 +242,7 @@ namespace NewPingTool
                     }
                     ms_X++;
                     AvgMS += r.RoundtripTime;
-                    AvgT = AvgMS / (double)ms_X;
+                    AvgT = AvgMS / ms_X;
                     chart1.Series[1].Points.AddXY(ms_X, AvgT);
                     textBox7.Text = Convert.ToString(AvgT.ToString("0.00")) + "ms";
                     NowMs = r.RoundtripTime;
@@ -406,10 +413,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: PT";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    ReNewTimer.Stop();
-                    RunTimer.Stop();
-                    SetRunTimer.Stop();
-                    MessageBox.Show("該例外理論上不應該發生。", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    //ReNewTimer.Stop();
+                    //RunTimer.Stop();
+                    //SetRunTimer.Stop();
+                    //MessageBox.Show("指定的封包字節太大", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else if (r.Status == IPStatus.IcmpError)
                 {
@@ -614,6 +621,19 @@ namespace NewPingTool
                 MessageBox.Show("等待回應時間不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "1000";
                 return;
+            }
+            if (string.IsNullOrWhiteSpace(TextBox13.Text) || !TextBox13.Text.All(char.IsDigit) || Convert.ToInt32(TextBox13.Text) <= 0 || Convert.ToInt32(TextBox13.Text) > 32767)
+            {
+                MessageBox.Show("封包大小不可以留空或者非數字或者小於0或大於32767", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                textBox5.Text = "32";
+                return;
+            }
+            else
+            {
+                if (Convert.ToInt32(TextBox13.Text) > 1500)
+                {
+                    MessageBox.Show("封包大小不建議超過1500。\n※在ipv6中過大的封包可能會被自動捨棄。\n※在ipv4中過大的封包將會被自動分割傳送，若是標頭不正常或分割傳輸超也會導致封包被捨棄。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             }
             if (UseTimer)
             {
@@ -1349,6 +1369,20 @@ namespace NewPingTool
             {
                 PointSummry = false;
                 Set_Menu_Cfg_Chart_PointSummery.Checked = false;
+            }
+        }
+
+        private void CustomPackSize_ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (CustomPackSize_ToolStripMenuItem.Checked)
+            {
+                TextBox13.ReadOnly = true;
+                CustomPackSize_ToolStripMenuItem.Checked = false;
+            }
+            else
+            {
+                TextBox13.ReadOnly = false;
+                CustomPackSize_ToolStripMenuItem.Checked = true;
             }
         }
     }
