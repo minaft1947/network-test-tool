@@ -113,7 +113,7 @@ namespace NewPingTool
             toolTip12.SetToolTip(textBox10, "此處紀錄執行時發生的錯誤次數");
             toolTip13.SetToolTip(textBox12, "此處為由(設定之TTL)-(回傳的TTL)計算出經過的路由數量\n※該值僅供實驗性參考，若自行修改過TTL值則該參數完全不可信(在預設值128之外的情況下)\n※該值僅適用於IPV6協議，勾選強制使用IPV4不會改變此值。");
             toolTip14.SetToolTip(textBox11, "此處設定TTL，改變數字才會更新TTL的值。\n※每次經過1個路由TTL值都會被-1。\n※一旦TTL值為0路由將會丟棄封包，並回傳訊息。\n※該值僅適用於IPV4協議，在pingIPV6時勾選強制使用IPV4不會改變此值。\n※windows中預設為128，除非必要否則不建議隨意修改。");
-            toolTip15.SetToolTip(button5, "此按鈕將會調用cmd中的ping指令來驗證目標ip位址是否存在或者其他資訊\n※該按鈕會受到強制ipv4 or ipv6選項影響\n※該按鈕會同步使用指定的延遲(timeout)\n※該按鈕調用之指令僅會顯示參考資訊。");
+            toolTip15.SetToolTip(button5, "此按鈕將會調用cmd中的ping指令來驗證目標ip位址是否存在或者其他資訊\n※該按鈕會受到強制ipv4 or ipv6選項影響\n※該按鈕會同步使用指定的延遲(timeout)\n※封包大小也會同步輸入的值\n※該按鈕調用之指令僅會顯示參考資訊。");
             toolTip16.SetToolTip(SetRunTimerBox, "紀錄執行的時間，它會被清除按鈕重製。");
             toolTip17.SetToolTip(TextBox13, "此處可以更改封包的大小，預設為32，除非要使用測試否則不建議修改他。");
             toolTip18.SetToolTip(RunTimerBox, "在使用計時器時設定持續執行的時間。");
@@ -229,6 +229,7 @@ namespace NewPingTool
                     {
                         TtlDis = "TTL: Null ";
                         DfDis = "分割封包: Null";
+                        PackSize = "封包大小:" + Encoding.ASCII.GetByteCount(data);
                     }
                     else
                     {
@@ -256,7 +257,7 @@ namespace NewPingTool
                         MaxMs = NowMs;
                         textBox6.Text = Convert.ToString(NowMs);
                     }
-                    else if (MaxMs == 0)
+                    else if (textBox6.Text == "N/A")
                     {
                         MaxMs = NowMs;
                         textBox6.Text = Convert.ToString(NowMs);
@@ -266,7 +267,7 @@ namespace NewPingTool
                         MinMs = NowMs;
                         textBox8.Text = Convert.ToString(NowMs);
                     }
-                    else if (MinMs == 0)
+                    else if (textBox8.Text == "N/A")
                     {
                         MinMs = NowMs;
                         textBox8.Text = Convert.ToString(NowMs);
@@ -627,9 +628,9 @@ namespace NewPingTool
                 textBox5.Text = "1000";
                 return;
             }
-            if (string.IsNullOrWhiteSpace(TextBox13.Text) || !TextBox13.Text.All(char.IsDigit) || Convert.ToInt32(TextBox13.Text) <= 0 || Convert.ToInt32(TextBox13.Text) > 32767)
+            if (string.IsNullOrWhiteSpace(TextBox13.Text) || !TextBox13.Text.All(char.IsDigit) || Convert.ToInt32(TextBox13.Text) <= 0 || Convert.ToInt32(TextBox13.Text) > 65500)
             {
-                MessageBox.Show("封包大小不可以留空或者非數字或者小於0或大於32767", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("封包大小不可以留空或者非數字或者小於0或大於65500", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "32";
                 return;
             }
@@ -833,19 +834,19 @@ namespace NewPingTool
             else if (Set_Menu_Cfg_ForceV4.Checked)
             {
                 locate = textBox1.Text;
-                string arguments = "/K ping " + locate + " -4 -w " + timeout + " -n 10&&pause&&exit";
+                string arguments = "/K ping " + locate + " -4 -w " + timeout + " -l " + Convert.ToInt32(TextBox13.Text) + " -n 10&&pause&&exit";
                 Process.Start("CMD.exe", arguments);
             }
             else if (Set_Menu_Cfg_ForceV6.Checked)
             {
                 locate = textBox1.Text;
-                string arguments2 = "/K ping " + locate + " -6 -w " + timeout + " -n 10&&pause&&exit";
+                string arguments2 = "/K ping " + locate + " -6 -w " + timeout + " -l " + Convert.ToInt32(TextBox13.Text) + " -n 10&&pause&&exit";
                 Process.Start("CMD.exe", arguments2);
             }
             else
             {
                 locate = textBox1.Text;
-                string arguments3 = "/K ping " + locate + " -w " + timeout + " -n 10&&pause&&exit";
+                string arguments3 = "/K ping " + locate + " -w " + timeout + " -l " + Convert.ToInt32(TextBox13.Text) + " -n 10&&pause&&exit";
                 Process.Start("CMD.exe", arguments3);
             }
         }
