@@ -235,9 +235,9 @@ namespace NewPingTool
                     {
                         TtlDis = "TTL: " + Convert.ToString(r.Options.Ttl);
                         DfDis = "禁止分割: " + r.Options.DontFragment;
-                        PackSize = "封包大小:" + Encoding.ASCII.GetByteCount(data);
+                        PackSize = "位元組:" + Encoding.ASCII.GetByteCount(data);
                     }
-                    listBox1.Items.Add("請求: " + locate.ToString() + " ,回覆: [" + IPAddress + "]  ,延遲: " + text + "ms ," + TtlDis + " ," + DfDis + " ," + PackSize + "字節");
+                    listBox1.Items.Add("請求: " + locate.ToString() + " ,回覆: [" + IPAddress + "]  ,延遲: " + text + "ms ," + TtlDis + " ," + DfDis + " ," + PackSize + "");
                     PingRun++;
                     textBox9.Text = Convert.ToString(PingRun);
                     A1 = Convert.ToInt32(text);
@@ -636,9 +636,9 @@ namespace NewPingTool
             }
             else
             {
-                if (Convert.ToInt32(TextBox13.Text) > 1500)
+                if (Convert.ToInt32(TextBox13.Text) > 32750 )
                 {
-                    MessageBox.Show("封包大小不建議超過1500。\n※在ipv6中過大的封包可能會被自動捨棄。\n※在ipv4中過大的封包將會被自動分割傳送，若是標頭不正常或分割傳輸超也會導致封包被捨棄。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("封包大小不建議過大。\n※在ipv6中過大的封包可能會被自動捨棄。\n※在ipv4中過大的封包將會被自動分割傳送，若是標頭不正常或分割傳輸超也會導致封包被捨棄。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             if (UseTimer)
@@ -724,9 +724,9 @@ namespace NewPingTool
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
-            ms_X = 1;
+            ms_X = 0;
             Run_Counter = 0;
-            TimerRunSec = -1;
+            TimerRunSec = 0;
             AvgMS = 0.0;
             PingFail = 0;
             PingRun = 0;
@@ -744,9 +744,9 @@ namespace NewPingTool
             Timer_m = 0;
             Timer_h = 0;
             Timer_d = 0;
-            MinMs = 0L;
-            MaxMs = 0L;
-            NowMs = 0L;
+            MinMs = 0;
+            MaxMs = 0;
+            NowMs = 0;
             chart1.Series[0].Points.Clear();
             chart1.Series[1].Points.Clear();
             chart1.Series[2].Points.Clear();
@@ -1389,6 +1389,18 @@ namespace NewPingTool
             {
                 TextBox13.ReadOnly = false;
                 CustomPackSize_ToolStripMenuItem.Checked = true;
+            }
+        }
+        public static bool PingHost(string IPAddress, int Port) //port測試函式 (用法參考至網路)
+        {
+            try
+            {
+                using (var client = new TcpClient(IPAddress, Port))
+                    return true;
+            }
+            catch (SocketException)
+            {
+                return false;
             }
         }
     }
