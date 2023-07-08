@@ -1391,17 +1391,11 @@ namespace NewPingTool
                 CustomPackSize_ToolStripMenuItem.Checked = true;
             }
         }
-        public static bool PingHost(string IPAddress, int Port) //port測試函式 (用法參考至網路)
+
+        private void PortTestTool_ToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            try
-            {
-                using (var client = new TcpClient(IPAddress, Port))
-                    return true;
-            }
-            catch (SocketException)
-            {
-                return false;
-            }
+            Form2 NewForm = new Form2(textBox1.Text);
+            NewForm.Show(); //顯示Form2
         }
     }
 }
