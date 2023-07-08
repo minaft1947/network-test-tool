@@ -98,6 +98,7 @@ namespace NewPingTool
             ToolTip toolTip15 = new ToolTip();
             ToolTip toolTip16 = new ToolTip();
             ToolTip toolTip17 = new ToolTip();
+            ToolTip toolTip18 = new ToolTip();
             toolTip.SetToolTip(textBox1, "被嘗試PING之主機位址，不可留空，IPv4 or IPv6皆可用，若填入網址將會自動擷取網域。\n範例:\ngoogle.com(估狗搜尋引擎) \n127.0.0.1(本機位址)");
             toolTip2.SetToolTip(textBox2, "此處意旨每執行一次測試動作之相隔時間。\n由於執行精度問題不建議將數值設置得太小,\n不可為空，僅限數字，以毫秒為單位。");
             toolTip3.SetToolTip(textBox3, "填入需要的執行次數，如果不限次數請留空或者填入\"-1\"。");
@@ -112,9 +113,10 @@ namespace NewPingTool
             toolTip12.SetToolTip(textBox10, "此處紀錄執行時發生的錯誤次數");
             toolTip13.SetToolTip(textBox12, "此處為由(設定之TTL)-(回傳的TTL)計算出經過的路由數量\n※該值僅供實驗性參考，若自行修改過TTL值則該參數完全不可信(在預設值128之外的情況下)\n※該值僅適用於IPV6協議，勾選強制使用IPV4不會改變此值。");
             toolTip14.SetToolTip(textBox11, "此處設定TTL，改變數字才會更新TTL的值。\n※每次經過1個路由TTL值都會被-1。\n※一旦TTL值為0路由將會丟棄封包，並回傳訊息。\n※該值僅適用於IPV4協議，在pingIPV6時勾選強制使用IPV4不會改變此值。\n※windows中預設為128，除非必要否則不建議隨意修改。");
-            toolTip17.SetToolTip(TextBox13, "此處可以更改封包的大小，預設為32，除非要使用測試否則不建議修改他。");
             toolTip15.SetToolTip(button5, "此按鈕將會調用cmd中的ping指令來驗證目標ip位址是否存在或者其他資訊\n※該按鈕會受到強制ipv4 or ipv6選項影響\n※該按鈕會同步使用指定的延遲(timeout)\n※該按鈕調用之指令僅會顯示參考資訊。");
-            toolTip16.SetToolTip(button5, "紀錄執行的時間，它會被清除按鈕重製。");
+            toolTip16.SetToolTip(SetRunTimerBox, "紀錄執行的時間，它會被清除按鈕重製。");
+            toolTip17.SetToolTip(TextBox13, "此處可以更改封包的大小，預設為32，除非要使用測試否則不建議修改他。");
+            toolTip18.SetToolTip(RunTimerBox, "在使用計時器時設定持續執行的時間。");
             toolTip.ToolTipTitle = "目標位址填入區:";
             toolTip2.ToolTipTitle = "執行間隔填入區:";
             toolTip3.ToolTipTitle = "執行次數填入區:";
@@ -132,6 +134,7 @@ namespace NewPingTool
             toolTip15.ToolTipTitle = "外部驗證:";
             toolTip16.ToolTipTitle = "執行經過的時間:";
             toolTip17.ToolTipTitle = "封包大小(單位: 字節):";
+            toolTip18.ToolTipTitle = "執行時間:";
             toolTip.ToolTipIcon = ToolTipIcon.Info;
             toolTip2.ToolTipIcon = ToolTipIcon.Info;
             toolTip3.ToolTipIcon = ToolTipIcon.Info;
@@ -148,6 +151,8 @@ namespace NewPingTool
             toolTip14.ToolTipIcon = ToolTipIcon.Info;
             toolTip15.ToolTipIcon = ToolTipIcon.Info;
             toolTip16.ToolTipIcon = ToolTipIcon.Info;
+            toolTip17.ToolTipIcon = ToolTipIcon.Info;
+            toolTip18.ToolTipIcon = ToolTipIcon.Info;
             toolTip.InitialDelay = 100;
             toolTip2.InitialDelay = 100;
             toolTip3.InitialDelay = 100;
