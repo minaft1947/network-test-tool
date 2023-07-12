@@ -1,25 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
 using System.Net;
-using System.Net.Http;
 using System.Net.Sockets;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web;
 using System.Windows.Forms;
-using static System.Windows.Forms.AxHost;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace NewPingTool
 {
     public partial class Form2 : Form
     {
-        public Form2(string IPaddRess)// Form2建構子
+        public Form2(string IPaddRess)// Form2建構子 : 實作表單一資料傳至表單二
         {
             InitializeComponent();
             IPtextBox.Text = IPaddRess; //將IPtextBox.Text設定為從From1傳過來的資料
@@ -82,10 +72,12 @@ namespace NewPingTool
                 if (PingHost(IPtextBox.Text, Convert.ToInt32(SinglePorttextBox.Text)) == true)
                 {
                     MessageBox.Show("目標:" + IPtextBox.Text + "\n端口: " + SinglePorttextBox.Text + "可以連通", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
                 }
                 else
                 {
-                    MessageBox.Show("目標:" + IPtextBox.Text + "\n端口: " + SinglePorttextBox.Text + "不可連通\n", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    //保留
+                    return;
                 }
             }
         }
@@ -115,46 +107,28 @@ namespace NewPingTool
                 tcpScanner.ReceiveTimeout = 3000;
                 tcpScanner.Connect(ipHost, Port);
 
-                if (tcpScanner.Connected)
-                {
-                    MessageBox.Show("位置: " + OrIPAddress + "(" + ipHost + ")" + "\n" + "端口: " + Port + "狀態: 成功", "結果: ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    MessageBox.Show("位置: " + OrIPAddress + "(" + ipHost + ")" + "\n" + "端口: " + Port + "狀態: 失敗", "結果: ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                //if (tcpScanner.Connected)
+                //{
+                //    MessageBox.Show("位置: " + OrIPAddress + "(" + ipHost + ")" + "\n" + "端口: " + Port + "狀態: 成功", "結果: ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //}
+                //else
+                //{
+                //    MessageBox.Show("位置: " + OrIPAddress + "(" + ipHost + ")" + "\n" + "端口: " + Port + "狀態: 失敗", "結果: ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //}
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                TestFail(OrIPAddress, ipHost , Port, ex.Message);
                 return false;
             }
-
-            //try
-            //{
-            //    using (var client = new TcpClient(OrIPAddress, Port))
-            //        client.ReceiveTimeout = 1000;
-            //        return true;
-            //}
-            //catch (SocketException ex)
-            //{
-            //    MessageBox.Show("Error pinging host:\n" + ex.Message + OrIPAddress + ":" + Port.ToString() + "");
-            //    return false;
-            //}
-            //catch (Exception ex2)
-            //{
-            //    MessageBox.Show(ex2.Message, "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    return false;
-            //}
-
         }
         public static IPAddress DoGetHostEntry(string hostname)
         {
             IPAddress GetEdIp = null;
             IPHostEntry host = Dns.GetHostEntry(hostname);
 
-            Console.WriteLine($"GetHostEntry({hostname}) returns:");
+            //Console.WriteLine($"GetHostEntry({hostname}) returns:");
 
             foreach (IPAddress address in host.AddressList)
             {
@@ -163,6 +137,18 @@ namespace NewPingTool
             }
             
             return GetEdIp;
+        }
+        public static void TestFail(string OrIPAddress, IPAddress ipHost, int Port , string ex)
+        {
+            if (Convert.ToString(ipHost) == string.Empty )
+            {
+                MessageBox.Show("目標:" + OrIPAddress + "\n端口: " + Port + "\n結果: 不可連通" + "\n原因: " + ex, "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("目標:" + OrIPAddress + "(" + ipHost + ")" + "\n端口: " + Port + "\n結果: 不可連通" + "\n原因: " + ex, "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            
         }
     }
 }

@@ -44,9 +44,10 @@
             // 
             this.checkBox1.AutoSize = true;
             this.checkBox1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.checkBox1.Location = new System.Drawing.Point(12, 48);
+            this.checkBox1.Location = new System.Drawing.Point(16, 60);
+            this.checkBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(79, 19);
+            this.checkBox1.Size = new System.Drawing.Size(98, 23);
             this.checkBox1.TabIndex = 2;
             this.checkBox1.Text = "單端口: ";
             this.checkBox1.UseVisualStyleBackColor = true;
@@ -56,9 +57,10 @@
             // 
             this.checkBox2.AutoSize = true;
             this.checkBox2.Font = new System.Drawing.Font("新細明體", 11F);
-            this.checkBox2.Location = new System.Drawing.Point(12, 82);
+            this.checkBox2.Location = new System.Drawing.Point(16, 102);
+            this.checkBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(79, 19);
+            this.checkBox2.Size = new System.Drawing.Size(98, 23);
             this.checkBox2.TabIndex = 3;
             this.checkBox2.Text = "多端口: ";
             this.checkBox2.UseVisualStyleBackColor = true;
@@ -67,27 +69,30 @@
             // SinglePorttextBox
             // 
             this.SinglePorttextBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.SinglePorttextBox.Location = new System.Drawing.Point(97, 45);
+            this.SinglePorttextBox.Location = new System.Drawing.Point(129, 56);
+            this.SinglePorttextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.SinglePorttextBox.Name = "SinglePorttextBox";
             this.SinglePorttextBox.ReadOnly = true;
-            this.SinglePorttextBox.Size = new System.Drawing.Size(141, 27);
+            this.SinglePorttextBox.Size = new System.Drawing.Size(187, 31);
             this.SinglePorttextBox.TabIndex = 4;
             // 
             // MultipleTextBox1
             // 
             this.MultipleTextBox1.Font = new System.Drawing.Font("新細明體", 12F);
-            this.MultipleTextBox1.Location = new System.Drawing.Point(97, 79);
+            this.MultipleTextBox1.Location = new System.Drawing.Point(129, 99);
+            this.MultipleTextBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MultipleTextBox1.Name = "MultipleTextBox1";
             this.MultipleTextBox1.ReadOnly = true;
-            this.MultipleTextBox1.Size = new System.Drawing.Size(57, 27);
+            this.MultipleTextBox1.Size = new System.Drawing.Size(75, 31);
             this.MultipleTextBox1.TabIndex = 5;
             // 
             // StartButton
             // 
             this.StartButton.Font = new System.Drawing.Font("新細明體", 12F);
-            this.StartButton.Location = new System.Drawing.Point(12, 112);
+            this.StartButton.Location = new System.Drawing.Point(16, 140);
+            this.StartButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.StartButton.Name = "StartButton";
-            this.StartButton.Size = new System.Drawing.Size(226, 44);
+            this.StartButton.Size = new System.Drawing.Size(301, 55);
             this.StartButton.TabIndex = 6;
             this.StartButton.Text = "開始測試";
             this.StartButton.UseVisualStyleBackColor = true;
@@ -96,19 +101,21 @@
             // MultipleTextBox2
             // 
             this.MultipleTextBox2.Font = new System.Drawing.Font("新細明體", 12F);
-            this.MultipleTextBox2.Location = new System.Drawing.Point(181, 79);
+            this.MultipleTextBox2.Location = new System.Drawing.Point(241, 99);
+            this.MultipleTextBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MultipleTextBox2.Name = "MultipleTextBox2";
             this.MultipleTextBox2.ReadOnly = true;
-            this.MultipleTextBox2.Size = new System.Drawing.Size(57, 27);
+            this.MultipleTextBox2.Size = new System.Drawing.Size(75, 31);
             this.MultipleTextBox2.TabIndex = 7;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label1.Location = new System.Drawing.Point(160, 83);
+            this.label1.Location = new System.Drawing.Point(213, 104);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(15, 15);
+            this.label1.Size = new System.Drawing.Size(19, 19);
             this.label1.TabIndex = 8;
             this.label1.Text = "~";
             // 
@@ -116,25 +123,29 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label2.Location = new System.Drawing.Point(12, 16);
+            this.label2.Location = new System.Drawing.Point(16, 20);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(58, 15);
+            this.label2.Size = new System.Drawing.Size(73, 19);
             this.label2.TabIndex = 9;
             this.label2.Text = "IP位置: ";
             // 
             // IPtextBox
             // 
             this.IPtextBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.IPtextBox.Location = new System.Drawing.Point(73, 12);
+            this.IPtextBox.Location = new System.Drawing.Point(97, 15);
+            this.IPtextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.IPtextBox.Name = "IPtextBox";
-            this.IPtextBox.Size = new System.Drawing.Size(165, 27);
+            this.IPtextBox.ReadOnly = true;
+            this.IPtextBox.Size = new System.Drawing.Size(219, 31);
             this.IPtextBox.TabIndex = 10;
+            this.IPtextBox.Text = "127.0.0.1";
             // 
             // Form2
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(255, 169);
+            this.ClientSize = new System.Drawing.Size(340, 211);
             this.Controls.Add(this.IPtextBox);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
@@ -145,6 +156,7 @@
             this.Controls.Add(this.checkBox2);
             this.Controls.Add(this.checkBox1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Form2";
             this.Text = "端口測試";
             this.ResumeLayout(false);

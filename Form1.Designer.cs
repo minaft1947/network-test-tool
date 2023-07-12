@@ -39,6 +39,40 @@ namespace NewPingTool
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.TextBox13 = new System.Windows.Forms.TextBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.SetRunTimerBox = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.RunTimerBox = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.button5 = new System.Windows.Forms.Button();
+            this.textBox12 = new System.Windows.Forms.TextBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
+            this.textBox11 = new System.Windows.Forms.TextBox();
+            this.textBox10 = new System.Windows.Forms.TextBox();
+            this.textBox9 = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.textBox8 = new System.Windows.Forms.TextBox();
+            this.textBox7 = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.textBox6 = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.textBox5 = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.button4 = new System.Windows.Forms.Button();
+            this.button3 = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.button2 = new System.Windows.Forms.Button();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.textBox1 = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.listBox1 = new System.Windows.Forms.ListBox();
             this.ReNewTimer = new System.Windows.Forms.Timer(this.components);
@@ -98,51 +132,17 @@ namespace NewPingTool
             this.Tool_Menu_OutputLogs = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_txt = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_csv = new System.Windows.Forms.ToolStripMenuItem();
+            this.PortTestTool_ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.RunTimer = new System.Windows.Forms.Timer(this.components);
             this.SetRunTimer = new System.Windows.Forms.Timer(this.components);
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.button2 = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.textBox7 = new System.Windows.Forms.TextBox();
-            this.textBox8 = new System.Windows.Forms.TextBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.textBox9 = new System.Windows.Forms.TextBox();
-            this.textBox10 = new System.Windows.Forms.TextBox();
-            this.textBox11 = new System.Windows.Forms.TextBox();
-            this.button1 = new System.Windows.Forms.Button();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.textBox12 = new System.Windows.Forms.TextBox();
-            this.button5 = new System.Windows.Forms.Button();
-            this.label11 = new System.Windows.Forms.Label();
-            this.RunTimerBox = new System.Windows.Forms.TextBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.SetRunTimerBox = new System.Windows.Forms.TextBox();
-            this.label13 = new System.Windows.Forms.Label();
-            this.TextBox13 = new System.Windows.Forms.TextBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.PortTestTool_ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
+            this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.MenuStrip1.SuspendLayout();
-            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // flowLayoutPanel1
@@ -152,18 +152,21 @@ namespace NewPingTool
             flowLayoutPanel1.Controls.Add(this.groupBox1);
             flowLayoutPanel1.Controls.Add(this.groupBox3);
             flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            flowLayoutPanel1.Location = new System.Drawing.Point(12, 28);
+            flowLayoutPanel1.Location = new System.Drawing.Point(15, 35);
+            flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new System.Drawing.Size(1516, 705);
+            flowLayoutPanel1.Size = new System.Drawing.Size(1895, 881);
             flowLayoutPanel1.TabIndex = 13;
             // 
             // groupBox4
             // 
             this.groupBox4.AutoSize = true;
             this.groupBox4.Controls.Add(this.chart1);
-            this.groupBox4.Location = new System.Drawing.Point(3, 3);
+            this.groupBox4.Location = new System.Drawing.Point(4, 4);
+            this.groupBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(697, 445);
+            this.groupBox4.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox4.Size = new System.Drawing.Size(872, 556);
             this.groupBox4.TabIndex = 12;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "圖表";
@@ -188,7 +191,8 @@ namespace NewPingTool
             this.chart1.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             this.chart1.Legends.Add(legend1);
-            this.chart1.Location = new System.Drawing.Point(6, 21);
+            this.chart1.Location = new System.Drawing.Point(8, 26);
+            this.chart1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chart1.Name = "chart1";
             this.chart1.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
             series1.BackImageTransparentColor = System.Drawing.Color.White;
@@ -223,860 +227,10 @@ namespace NewPingTool
             this.chart1.Series.Add(series1);
             this.chart1.Series.Add(series2);
             this.chart1.Series.Add(series3);
-            this.chart1.Size = new System.Drawing.Size(685, 403);
+            this.chart1.Size = new System.Drawing.Size(856, 504);
             this.chart1.TabIndex = 1;
             this.chart1.Text = "chart1";
             this.chart1.TextAntiAliasingQuality = System.Windows.Forms.DataVisualization.Charting.TextAntiAliasingQuality.SystemDefault;
-            // 
-            // groupBox3
-            // 
-            this.groupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBox3.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.groupBox3.Controls.Add(this.listBox1);
-            this.groupBox3.Location = new System.Drawing.Point(706, 3);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.groupBox3.Size = new System.Drawing.Size(798, 696);
-            this.groupBox3.TabIndex = 11;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "記錄";
-            // 
-            // listBox1
-            // 
-            this.listBox1.ColumnWidth = 32767;
-            this.listBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.listBox1.FormattingEnabled = true;
-            this.listBox1.HorizontalExtent = 360;
-            this.listBox1.HorizontalScrollbar = true;
-            this.listBox1.ImeMode = System.Windows.Forms.ImeMode.Off;
-            this.listBox1.IntegralHeight = false;
-            this.listBox1.ItemHeight = 20;
-            this.listBox1.Location = new System.Drawing.Point(6, 14);
-            this.listBox1.MaximumSize = new System.Drawing.Size(9999, 9999);
-            this.listBox1.Name = "listBox1";
-            this.listBox1.ScrollAlwaysVisible = true;
-            this.listBox1.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple;
-            this.listBox1.Size = new System.Drawing.Size(789, 671);
-            this.listBox1.TabIndex = 1;
-            // 
-            // ReNewTimer
-            // 
-            this.ReNewTimer.Tick += new System.EventHandler(this.ReNewTimer_Tick);
-            // 
-            // groupBox2
-            // 
-            this.groupBox2.AutoSize = true;
-            this.groupBox2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.groupBox2.Location = new System.Drawing.Point(-9, 16);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(6, 5);
-            this.groupBox2.TabIndex = 10;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "圖表";
-            // 
-            // MenuStrip1
-            // 
-            this.MenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.MenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu,
-            this.Tool_Menu});
-            this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.MenuStrip1.Name = "MenuStrip1";
-            this.MenuStrip1.Padding = new System.Windows.Forms.Padding(5, 2, 0, 2);
-            this.MenuStrip1.Size = new System.Drawing.Size(1539, 24);
-            this.MenuStrip1.TabIndex = 14;
-            this.MenuStrip1.Text = "menuStrip1";
-            // 
-            // Set_Menu
-            // 
-            this.Set_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg,
-            this.Set_Menu_Cfg_RegularDelay,
-            this.Set_Menu_Cfg_TTL,
-            this.Set_Menu_Cfg_ForceV4,
-            this.Set_Menu_Cfg_ForceV6,
-            this.CustomPackSize_ToolStripMenuItem,
-            this.Set_Menu_Cfg_CanUnAsync,
-            this.Set_Menu_Cfg_RunMethod,
-            this.Set_Menu_Cfg_InStart,
-            this.Set_Menu_Cfg_Chart});
-            this.Set_Menu.Name = "Set_Menu";
-            this.Set_Menu.Size = new System.Drawing.Size(43, 20);
-            this.Set_Menu.Text = "設定";
-            // 
-            // Set_Menu_Cfg
-            // 
-            this.Set_Menu_Cfg.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_OutputCfg,
-            this.Set_Menu_IntputCfg});
-            this.Set_Menu_Cfg.Name = "Set_Menu_Cfg";
-            this.Set_Menu_Cfg.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg.Text = "設定檔";
-            // 
-            // Set_Menu_OutputCfg
-            // 
-            this.Set_Menu_OutputCfg.Name = "Set_Menu_OutputCfg";
-            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(134, 22);
-            this.Set_Menu_OutputCfg.Text = "輸出設定檔";
-            this.Set_Menu_OutputCfg.Click += new System.EventHandler(this.Set_Menu_OutputCfg_Click);
-            // 
-            // Set_Menu_IntputCfg
-            // 
-            this.Set_Menu_IntputCfg.Name = "Set_Menu_IntputCfg";
-            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(134, 22);
-            this.Set_Menu_IntputCfg.Text = "使用設定檔";
-            // 
-            // Set_Menu_Cfg_RegularDelay
-            // 
-            this.Set_Menu_Cfg_RegularDelay.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg_RegularDelay_5000,
-            this.Set_Menu_Cfg_RegularDelay_1000,
-            this.Set_Menu_Cfg_RegularDelay_500,
-            this.Set_Menu_Cfg_RegularDelay_300,
-            this.Set_Menu_Cfg_RegularDelay_200,
-            this.Set_Menu_Cfg_RegularDelay_100,
-            this.Set_Menu_Cfg_RegularDelay_50,
-            this.Set_Menu_Cfg_RegularDelay_OnlySet,
-            this.Set_Menu_Cfg_RegularDelay_StopRegular});
-            this.Set_Menu_Cfg_RegularDelay.Name = "Set_Menu_Cfg_RegularDelay";
-            this.Set_Menu_Cfg_RegularDelay.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg_RegularDelay.Text = "固定延遲";
-            // 
-            // Set_Menu_Cfg_RegularDelay_5000
-            // 
-            this.Set_Menu_Cfg_RegularDelay_5000.Name = "Set_Menu_Cfg_RegularDelay_5000";
-            this.Set_Menu_Cfg_RegularDelay_5000.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_5000.Text = "5000 ms";
-            this.Set_Menu_Cfg_RegularDelay_5000.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_5000_Click);
-            // 
-            // Set_Menu_Cfg_RegularDelay_1000
-            // 
-            this.Set_Menu_Cfg_RegularDelay_1000.Name = "Set_Menu_Cfg_RegularDelay_1000";
-            this.Set_Menu_Cfg_RegularDelay_1000.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_1000.Text = "1000 ms";
-            this.Set_Menu_Cfg_RegularDelay_1000.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_1000_Click);
-            // 
-            // Set_Menu_Cfg_RegularDelay_500
-            // 
-            this.Set_Menu_Cfg_RegularDelay_500.Name = "Set_Menu_Cfg_RegularDelay_500";
-            this.Set_Menu_Cfg_RegularDelay_500.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_500.Text = "500 ms";
-            this.Set_Menu_Cfg_RegularDelay_500.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_500_Click);
-            // 
-            // Set_Menu_Cfg_RegularDelay_300
-            // 
-            this.Set_Menu_Cfg_RegularDelay_300.Name = "Set_Menu_Cfg_RegularDelay_300";
-            this.Set_Menu_Cfg_RegularDelay_300.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_300.Text = " 300 ms";
-            this.Set_Menu_Cfg_RegularDelay_300.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_300_Click);
-            // 
-            // Set_Menu_Cfg_RegularDelay_200
-            // 
-            this.Set_Menu_Cfg_RegularDelay_200.Name = "Set_Menu_Cfg_RegularDelay_200";
-            this.Set_Menu_Cfg_RegularDelay_200.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_200.Text = "200 ms";
-            this.Set_Menu_Cfg_RegularDelay_200.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_200_Click);
-            // 
-            // Set_Menu_Cfg_RegularDelay_100
-            // 
-            this.Set_Menu_Cfg_RegularDelay_100.Name = "Set_Menu_Cfg_RegularDelay_100";
-            this.Set_Menu_Cfg_RegularDelay_100.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_100.Text = "100 ms";
-            this.Set_Menu_Cfg_RegularDelay_100.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_100_Click);
-            // 
-            // Set_Menu_Cfg_RegularDelay_50
-            // 
-            this.Set_Menu_Cfg_RegularDelay_50.Name = "Set_Menu_Cfg_RegularDelay_50";
-            this.Set_Menu_Cfg_RegularDelay_50.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_50.Text = "50 ms";
-            this.Set_Menu_Cfg_RegularDelay_50.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_50_Click);
-            // 
-            // Set_Menu_Cfg_RegularDelay_OnlySet
-            // 
-            this.Set_Menu_Cfg_RegularDelay_OnlySet.Name = "Set_Menu_Cfg_RegularDelay_OnlySet";
-            this.Set_Menu_Cfg_RegularDelay_OnlySet.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_OnlySet.Text = "僅固定";
-            this.Set_Menu_Cfg_RegularDelay_OnlySet.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_OnlySet_Click);
-            // 
-            // Set_Menu_Cfg_RegularDelay_StopRegular
-            // 
-            this.Set_Menu_Cfg_RegularDelay_StopRegular.Name = "Set_Menu_Cfg_RegularDelay_StopRegular";
-            this.Set_Menu_Cfg_RegularDelay_StopRegular.Size = new System.Drawing.Size(122, 22);
-            this.Set_Menu_Cfg_RegularDelay_StopRegular.Text = "解除固定";
-            this.Set_Menu_Cfg_RegularDelay_StopRegular.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_StopRegular_Click);
-            // 
-            // Set_Menu_Cfg_TTL
-            // 
-            this.Set_Menu_Cfg_TTL.Name = "Set_Menu_Cfg_TTL";
-            this.Set_Menu_Cfg_TTL.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg_TTL.Text = "固定TTL";
-            this.Set_Menu_Cfg_TTL.Click += new System.EventHandler(this.Set_Menu_Cfg_TTL_Click);
-            // 
-            // Set_Menu_Cfg_ForceV4
-            // 
-            this.Set_Menu_Cfg_ForceV4.Name = "Set_Menu_Cfg_ForceV4";
-            this.Set_Menu_Cfg_ForceV4.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg_ForceV4.Text = "強制以IPV4輸出";
-            this.Set_Menu_Cfg_ForceV4.Click += new System.EventHandler(this.Set_Menu_Cfg_ForceV4_Click);
-            // 
-            // Set_Menu_Cfg_ForceV6
-            // 
-            this.Set_Menu_Cfg_ForceV6.Name = "Set_Menu_Cfg_ForceV6";
-            this.Set_Menu_Cfg_ForceV6.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg_ForceV6.Text = "強制以IPV6輸出";
-            this.Set_Menu_Cfg_ForceV6.Click += new System.EventHandler(this.Set_Menu_Cfg_ForceV6_Click);
-            // 
-            // CustomPackSize_ToolStripMenuItem
-            // 
-            this.CustomPackSize_ToolStripMenuItem.Name = "CustomPackSize_ToolStripMenuItem";
-            this.CustomPackSize_ToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.CustomPackSize_ToolStripMenuItem.Text = "自訂封包大小";
-            this.CustomPackSize_ToolStripMenuItem.Click += new System.EventHandler(this.CustomPackSize_ToolStripMenuItem_Click);
-            // 
-            // Set_Menu_Cfg_CanUnAsync
-            // 
-            this.Set_Menu_Cfg_CanUnAsync.Name = "Set_Menu_Cfg_CanUnAsync";
-            this.Set_Menu_Cfg_CanUnAsync.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg_CanUnAsync.Text = "禁止封包分割傳送";
-            this.Set_Menu_Cfg_CanUnAsync.Click += new System.EventHandler(this.Set_Menu_Cfg_CanUnAsync_Click);
-            // 
-            // Set_Menu_Cfg_RunMethod
-            // 
-            this.Set_Menu_Cfg_RunMethod.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg_RunMethod_Timer,
-            this.Set_Menu_Cfg_RunMethod_Counter});
-            this.Set_Menu_Cfg_RunMethod.Name = "Set_Menu_Cfg_RunMethod";
-            this.Set_Menu_Cfg_RunMethod.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg_RunMethod.Text = "執行方式";
-            // 
-            // Set_Menu_Cfg_RunMethod_Timer
-            // 
-            this.Set_Menu_Cfg_RunMethod_Timer.Name = "Set_Menu_Cfg_RunMethod_Timer";
-            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(98, 22);
-            this.Set_Menu_Cfg_RunMethod_Timer.Text = "時間";
-            this.Set_Menu_Cfg_RunMethod_Timer.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Timer_Click);
-            // 
-            // Set_Menu_Cfg_RunMethod_Counter
-            // 
-            this.Set_Menu_Cfg_RunMethod_Counter.Checked = true;
-            this.Set_Menu_Cfg_RunMethod_Counter.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.Set_Menu_Cfg_RunMethod_Counter.Name = "Set_Menu_Cfg_RunMethod_Counter";
-            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(98, 22);
-            this.Set_Menu_Cfg_RunMethod_Counter.Text = "次數";
-            this.Set_Menu_Cfg_RunMethod_Counter.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Counter_Click);
-            // 
-            // Set_Menu_Cfg_InStart
-            // 
-            this.Set_Menu_Cfg_InStart.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg_InStart_AutoClear,
-            this.Set_Menu_Cfg_InStart_AutoResetTime,
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs});
-            this.Set_Menu_Cfg_InStart.Name = "Set_Menu_Cfg_InStart";
-            this.Set_Menu_Cfg_InStart.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg_InStart.Text = "每次執行時的附加動作";
-            // 
-            // Set_Menu_Cfg_InStart_AutoClear
-            // 
-            this.Set_Menu_Cfg_InStart_AutoClear.Name = "Set_Menu_Cfg_InStart_AutoClear";
-            this.Set_Menu_Cfg_InStart_AutoClear.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_InStart_AutoClear.Text = "自動清除所有資料";
-            this.Set_Menu_Cfg_InStart_AutoClear.Click += new System.EventHandler(this.Set_Menu_Cfg_AutoClear_Click);
-            // 
-            // Set_Menu_Cfg_InStart_AutoResetTime
-            // 
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Name = "Set_Menu_Cfg_InStart_AutoResetTime";
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Text = "自動重製經過時間";
-            this.Set_Menu_Cfg_InStart_AutoResetTime.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetTime_Click);
-            // 
-            // Set_Menu_Cfg_InStart_AutoResetDelayMs
-            // 
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Name = "Set_Menu_Cfg_InStart_AutoResetDelayMs";
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Text = "重製最高與最低延遲";
-            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetDelayMs_Click);
-            // 
-            // Set_Menu_Cfg_Chart
-            // 
-            this.Set_Menu_Cfg_Chart.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg_Chart_SetXThickness,
-            this.Set_Menu_Cfg_Chart_SetYThickness,
-            this.Set_Menu_Cfg_Chart_SetXPoints,
-            this.Set_Menu_Cfg_Chart_SetYPoints,
-            this.Set_Menu_Cfg_Chart_LineSetting,
-            this.Set_Menu_Cfg_Chart_AllReset,
-            this.Set_Menu_Cfg_Chart_PointSummery});
-            this.Set_Menu_Cfg_Chart.Name = "Set_Menu_Cfg_Chart";
-            this.Set_Menu_Cfg_Chart.Size = new System.Drawing.Size(194, 22);
-            this.Set_Menu_Cfg_Chart.Text = "圖表";
-            // 
-            // Set_Menu_Cfg_Chart_SetXThickness
-            // 
-            this.Set_Menu_Cfg_Chart_SetXThickness.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem2,
-            this.SetXThicknessBox});
-            this.Set_Menu_Cfg_Chart_SetXThickness.Name = "Set_Menu_Cfg_Chart_SetXThickness";
-            this.Set_Menu_Cfg_Chart_SetXThickness.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_Chart_SetXThickness.Text = "豎軸的線體粗細";
-            // 
-            // toolStripMenuItem2
-            // 
-            this.toolStripMenuItem2.Enabled = false;
-            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(242, 22);
-            this.toolStripMenuItem2.Text = "於下方空格填入數字(像素)";
-            // 
-            // SetXThicknessBox
-            // 
-            this.SetXThicknessBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.SetXThicknessBox.Name = "SetXThicknessBox";
-            this.SetXThicknessBox.Size = new System.Drawing.Size(182, 23);
-            this.SetXThicknessBox.Text = "1";
-            this.SetXThicknessBox.MouseLeave += new System.EventHandler(this.SetXThicknessBox_MouseLeave);
-            // 
-            // Set_Menu_Cfg_Chart_SetYThickness
-            // 
-            this.Set_Menu_Cfg_Chart_SetYThickness.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem3,
-            this.SetYThicknessBox});
-            this.Set_Menu_Cfg_Chart_SetYThickness.Name = "Set_Menu_Cfg_Chart_SetYThickness";
-            this.Set_Menu_Cfg_Chart_SetYThickness.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_Chart_SetYThickness.Text = "橫軸的線體粗細";
-            // 
-            // toolStripMenuItem3
-            // 
-            this.toolStripMenuItem3.Enabled = false;
-            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
-            this.toolStripMenuItem3.Size = new System.Drawing.Size(242, 22);
-            this.toolStripMenuItem3.Text = "於下方空格填入數字(像素)";
-            // 
-            // SetYThicknessBox
-            // 
-            this.SetYThicknessBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.SetYThicknessBox.Name = "SetYThicknessBox";
-            this.SetYThicknessBox.Size = new System.Drawing.Size(182, 23);
-            this.SetYThicknessBox.Text = "1";
-            this.SetYThicknessBox.MouseLeave += new System.EventHandler(this.SetYThicknessBox_MouseLeave);
-            // 
-            // Set_Menu_Cfg_Chart_SetXPoints
-            // 
-            this.Set_Menu_Cfg_Chart_SetXPoints.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg_Chart_SetXPoints_Tip,
-            this.Cfg_SetXPointsBox});
-            this.Set_Menu_Cfg_Chart_SetXPoints.Name = "Set_Menu_Cfg_Chart_SetXPoints";
-            this.Set_Menu_Cfg_Chart_SetXPoints.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_Chart_SetXPoints.Text = "資料豎軸的顯示點數";
-            // 
-            // Set_Menu_Cfg_Chart_SetXPoints_Tip
-            // 
-            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Enabled = false;
-            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Name = "Set_Menu_Cfg_Chart_SetXPoints_Tip";
-            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Size = new System.Drawing.Size(262, 22);
-            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Text = "於下方空格填入數字(僅開始前有用)";
-            // 
-            // Cfg_SetXPointsBox
-            // 
-            this.Cfg_SetXPointsBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.Cfg_SetXPointsBox.Name = "Cfg_SetXPointsBox";
-            this.Cfg_SetXPointsBox.Size = new System.Drawing.Size(100, 23);
-            this.Cfg_SetXPointsBox.Text = "10";
-            this.Cfg_SetXPointsBox.MouseLeave += new System.EventHandler(this.Cfg_SetXPointsBox_MouseLeave);
-            // 
-            // Set_Menu_Cfg_Chart_SetYPoints
-            // 
-            this.Set_Menu_Cfg_Chart_SetYPoints.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg_Chart_SetYPoints_Tip,
-            this.Cfg_SetYPointsBox});
-            this.Set_Menu_Cfg_Chart_SetYPoints.Name = "Set_Menu_Cfg_Chart_SetYPoints";
-            this.Set_Menu_Cfg_Chart_SetYPoints.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_Chart_SetYPoints.Text = "資料橫軸的顯示點數";
-            // 
-            // Set_Menu_Cfg_Chart_SetYPoints_Tip
-            // 
-            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Enabled = false;
-            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Name = "Set_Menu_Cfg_Chart_SetYPoints_Tip";
-            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Size = new System.Drawing.Size(262, 22);
-            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Text = "於下方空格填入數字(僅開始前有用)";
-            // 
-            // Cfg_SetYPointsBox
-            // 
-            this.Cfg_SetYPointsBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.Cfg_SetYPointsBox.Name = "Cfg_SetYPointsBox";
-            this.Cfg_SetYPointsBox.Size = new System.Drawing.Size(180, 23);
-            this.Cfg_SetYPointsBox.Text = "100";
-            this.Cfg_SetYPointsBox.MouseLeave += new System.EventHandler(this.Cfg_SetYPointsBox_MouseLeave);
-            // 
-            // Set_Menu_Cfg_Chart_LineSetting
-            // 
-            this.Set_Menu_Cfg_Chart_LineSetting.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Set_Menu_Cfg_Chart_LineSetting_Delay,
-            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay,
-            this.Set_Menu_Cfg_Chart_LineSetting_XLine,
-            this.Set_Menu_Cfg_Chart_LineSetting_YLine,
-            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine,
-            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine});
-            this.Set_Menu_Cfg_Chart_LineSetting.Name = "Set_Menu_Cfg_Chart_LineSetting";
-            this.Set_Menu_Cfg_Chart_LineSetting.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_Chart_LineSetting.Text = "線條顏色";
-            // 
-            // Set_Menu_Cfg_Chart_LineSetting_Delay
-            // 
-            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Name = "Set_Menu_Cfg_Chart_LineSetting_Delay";
-            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Size = new System.Drawing.Size(158, 22);
-            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Text = "延遲線顏色";
-            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_Delay_Click);
-            // 
-            // Set_Menu_Cfg_Chart_LineSetting_AvgDelay
-            // 
-            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Name = "Set_Menu_Cfg_Chart_LineSetting_AvgDelay";
-            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Size = new System.Drawing.Size(158, 22);
-            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Text = "平均延遲線顏色";
-            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay_Click);
-            // 
-            // Set_Menu_Cfg_Chart_LineSetting_XLine
-            // 
-            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Name = "Set_Menu_Cfg_Chart_LineSetting_XLine";
-            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Size = new System.Drawing.Size(158, 22);
-            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Text = "網格豎軸顏色";
-            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_XLine_Click);
-            // 
-            // Set_Menu_Cfg_Chart_LineSetting_YLine
-            // 
-            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Name = "Set_Menu_Cfg_Chart_LineSetting_YLine";
-            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Size = new System.Drawing.Size(158, 22);
-            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Text = "網格橫軸顏色";
-            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_YLine_Click);
-            // 
-            // Set_Menu_Cfg_Chart_LineSetting_DataXLine
-            // 
-            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Name = "Set_Menu_Cfg_Chart_LineSetting_DataXLine";
-            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Size = new System.Drawing.Size(158, 22);
-            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Text = "資料豎軸顏色";
-            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_DataXLine_Click);
-            // 
-            // Set_Menu_Cfg_Chart_LineSetting_DataYLine
-            // 
-            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Name = "Set_Menu_Cfg_Chart_LineSetting_DataYLine";
-            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Size = new System.Drawing.Size(158, 22);
-            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Text = "資料橫軸顏色";
-            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_DataYLine_Click);
-            // 
-            // Set_Menu_Cfg_Chart_AllReset
-            // 
-            this.Set_Menu_Cfg_Chart_AllReset.Name = "Set_Menu_Cfg_Chart_AllReset";
-            this.Set_Menu_Cfg_Chart_AllReset.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_Chart_AllReset.Text = "恢復預設值";
-            this.Set_Menu_Cfg_Chart_AllReset.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_AllReset_Click);
-            // 
-            // Set_Menu_Cfg_Chart_PointSummery
-            // 
-            this.Set_Menu_Cfg_Chart_PointSummery.Checked = true;
-            this.Set_Menu_Cfg_Chart_PointSummery.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.Set_Menu_Cfg_Chart_PointSummery.Name = "Set_Menu_Cfg_Chart_PointSummery";
-            this.Set_Menu_Cfg_Chart_PointSummery.Size = new System.Drawing.Size(182, 22);
-            this.Set_Menu_Cfg_Chart_PointSummery.Text = "圖表標點資訊";
-            this.Set_Menu_Cfg_Chart_PointSummery.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_PointSummery_Click);
-            // 
-            // Tool_Menu
-            // 
-            this.Tool_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Tool_Menu_GetInternet,
-            this.Tool_Menu_GetLocateIP,
-            this.Tool_Menu_OutputLogs,
-            this.PortTestTool_ToolStripMenuItem});
-            this.Tool_Menu.Name = "Tool_Menu";
-            this.Tool_Menu.Size = new System.Drawing.Size(43, 20);
-            this.Tool_Menu.Text = "工具";
-            // 
-            // Tool_Menu_GetInternet
-            // 
-            this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
-            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(180, 22);
-            this.Tool_Menu_GetInternet.Text = "網路卡資訊";
-            this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
-            // 
-            // Tool_Menu_GetLocateIP
-            // 
-            this.Tool_Menu_GetLocateIP.Name = "Tool_Menu_GetLocateIP";
-            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(180, 22);
-            this.Tool_Menu_GetLocateIP.Text = "取得本機位置";
-            this.Tool_Menu_GetLocateIP.Click += new System.EventHandler(this.Tool_Menu_GetLocateIP_Click);
-            // 
-            // Tool_Menu_OutputLogs
-            // 
-            this.Tool_Menu_OutputLogs.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Tool_Menu_OutputLog_txt,
-            this.Tool_Menu_OutputLog_csv});
-            this.Tool_Menu_OutputLogs.Name = "Tool_Menu_OutputLogs";
-            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(180, 22);
-            this.Tool_Menu_OutputLogs.Text = "匯出記錄檔";
-            // 
-            // Tool_Menu_OutputLog_txt
-            // 
-            this.Tool_Menu_OutputLog_txt.Name = "Tool_Menu_OutputLog_txt";
-            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(180, 22);
-            this.Tool_Menu_OutputLog_txt.Text = "匯出成 .txt";
-            this.Tool_Menu_OutputLog_txt.Click += new System.EventHandler(this.Tool_Menu_OutputLog_txt_Click);
-            // 
-            // Tool_Menu_OutputLog_csv
-            // 
-            this.Tool_Menu_OutputLog_csv.Name = "Tool_Menu_OutputLog_csv";
-            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(180, 22);
-            this.Tool_Menu_OutputLog_csv.Text = "匯出成 .csv";
-            this.Tool_Menu_OutputLog_csv.Click += new System.EventHandler(this.Tool_Menu_OutputLog_csv_Click);
-            // 
-            // RunTimer
-            // 
-            this.RunTimer.Interval = 1000;
-            this.RunTimer.Tick += new System.EventHandler(this.RunTimer_Tick);
-            // 
-            // SetRunTimer
-            // 
-            this.SetRunTimer.Interval = 1000;
-            this.SetRunTimer.Tick += new System.EventHandler(this.SetRunTimer_Tick);
-            // 
-            // colorDialog1
-            // 
-            this.colorDialog1.AnyColor = true;
-            // 
-            // textBox1
-            // 
-            this.textBox1.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox1.Location = new System.Drawing.Point(70, 21);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(162, 27);
-            this.textBox1.TabIndex = 2;
-            this.textBox1.Text = "127.0.0.1";
-            this.textBox1.TextAlignChanged += new System.EventHandler(this.textBox1_TextChanged);
-            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
-            // 
-            // textBox2
-            // 
-            this.textBox2.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox2.Location = new System.Drawing.Point(97, 50);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(135, 27);
-            this.textBox2.TabIndex = 3;
-            this.textBox2.Text = "2000";
-            this.textBox2.TextAlignChanged += new System.EventHandler(this.textBox2_TextChanged);
-            this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
-            // 
-            // button2
-            // 
-            this.button2.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button2.Location = new System.Drawing.Point(456, 184);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(144, 40);
-            this.button2.TabIndex = 6;
-            this.button2.Text = "清除紀錄";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label1.Location = new System.Drawing.Point(10, 54);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(81, 15);
-            this.label1.TabIndex = 7;
-            this.label1.Text = "間隔(豪秒):";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label2.Location = new System.Drawing.Point(10, 25);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(54, 15);
-            this.label2.TabIndex = 8;
-            this.label2.Text = "IP位址:";
-            // 
-            // button3
-            // 
-            this.button3.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button3.Location = new System.Drawing.Point(303, 184);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(144, 40);
-            this.button3.TabIndex = 9;
-            this.button3.Text = "停止";
-            this.button3.UseVisualStyleBackColor = true;
-            this.button3.Click += new System.EventHandler(this.button3_Click);
-            // 
-            // button4
-            // 
-            this.button4.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button4.Location = new System.Drawing.Point(153, 184);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(144, 40);
-            this.button4.TabIndex = 10;
-            this.button4.Text = "暫停";
-            this.button4.UseVisualStyleBackColor = true;
-            this.button4.Click += new System.EventHandler(this.button4_Click);
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label3.Location = new System.Drawing.Point(10, 87);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(71, 15);
-            this.label3.TabIndex = 12;
-            this.label3.Text = "執行次數:";
-            // 
-            // textBox3
-            // 
-            this.textBox3.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox3.Location = new System.Drawing.Point(87, 83);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(61, 27);
-            this.textBox3.TabIndex = 13;
-            this.textBox3.Text = "100";
-            // 
-            // textBox4
-            // 
-            this.textBox4.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox4.Location = new System.Drawing.Point(154, 83);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.ReadOnly = true;
-            this.textBox4.Size = new System.Drawing.Size(78, 27);
-            this.textBox4.TabIndex = 14;
-            this.textBox4.Text = "0";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label4.Location = new System.Drawing.Point(10, 122);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(111, 15);
-            this.label4.TabIndex = 15;
-            this.label4.Text = "最大等待(毫秒):";
-            // 
-            // textBox5
-            // 
-            this.textBox5.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox5.Location = new System.Drawing.Point(127, 118);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(105, 27);
-            this.textBox5.TabIndex = 16;
-            this.textBox5.Text = "999";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label5.Location = new System.Drawing.Point(238, 25);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(71, 15);
-            this.label5.TabIndex = 20;
-            this.label5.Text = "最高延遲:";
-            // 
-            // textBox6
-            // 
-            this.textBox6.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox6.Location = new System.Drawing.Point(315, 21);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.ReadOnly = true;
-            this.textBox6.Size = new System.Drawing.Size(133, 27);
-            this.textBox6.TabIndex = 21;
-            this.textBox6.Text = "N/A";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label6.Location = new System.Drawing.Point(238, 54);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(71, 15);
-            this.label6.TabIndex = 22;
-            this.label6.Text = "平均延遲:";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label7.Location = new System.Drawing.Point(238, 87);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(71, 15);
-            this.label7.TabIndex = 23;
-            this.label7.Text = "最低延遲:";
-            // 
-            // textBox7
-            // 
-            this.textBox7.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox7.Location = new System.Drawing.Point(315, 54);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.ReadOnly = true;
-            this.textBox7.Size = new System.Drawing.Size(133, 27);
-            this.textBox7.TabIndex = 24;
-            this.textBox7.Text = "N/A";
-            // 
-            // textBox8
-            // 
-            this.textBox8.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox8.Location = new System.Drawing.Point(315, 83);
-            this.textBox8.Name = "textBox8";
-            this.textBox8.ReadOnly = true;
-            this.textBox8.Size = new System.Drawing.Size(133, 27);
-            this.textBox8.TabIndex = 25;
-            this.textBox8.Text = "N/A";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label8.Location = new System.Drawing.Point(238, 122);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(71, 15);
-            this.label8.TabIndex = 26;
-            this.label8.Text = "成敗次數:";
-            // 
-            // textBox9
-            // 
-            this.textBox9.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox9.Location = new System.Drawing.Point(315, 116);
-            this.textBox9.Name = "textBox9";
-            this.textBox9.ReadOnly = true;
-            this.textBox9.Size = new System.Drawing.Size(54, 27);
-            this.textBox9.TabIndex = 27;
-            this.textBox9.Text = "N/A";
-            // 
-            // textBox10
-            // 
-            this.textBox10.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox10.Location = new System.Drawing.Point(375, 116);
-            this.textBox10.Name = "textBox10";
-            this.textBox10.ReadOnly = true;
-            this.textBox10.Size = new System.Drawing.Size(73, 27);
-            this.textBox10.TabIndex = 28;
-            this.textBox10.Text = "N/A";
-            // 
-            // textBox11
-            // 
-            this.textBox11.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox11.Location = new System.Drawing.Point(109, 151);
-            this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new System.Drawing.Size(123, 27);
-            this.textBox11.TabIndex = 29;
-            this.textBox11.Text = "128";
-            this.textBox11.TextChanged += new System.EventHandler(this.textBox11_TextChanged);
-            // 
-            // button1
-            // 
-            this.button1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button1.Location = new System.Drawing.Point(3, 184);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(144, 40);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "開始 / 繼續";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label9.Location = new System.Drawing.Point(10, 155);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(93, 15);
-            this.label9.TabIndex = 30;
-            this.label9.Text = "存活值(TTL):";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label10.Location = new System.Drawing.Point(238, 155);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(101, 15);
-            this.label10.TabIndex = 32;
-            this.label10.Text = "經過的路由數:";
-            // 
-            // textBox12
-            // 
-            this.textBox12.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox12.Location = new System.Drawing.Point(345, 149);
-            this.textBox12.Multiline = true;
-            this.textBox12.Name = "textBox12";
-            this.textBox12.ReadOnly = true;
-            this.textBox12.Size = new System.Drawing.Size(103, 22);
-            this.textBox12.TabIndex = 33;
-            this.textBox12.Text = "N/A";
-            // 
-            // button5
-            // 
-            this.button5.Font = new System.Drawing.Font("新細明體", 11F);
-            this.button5.Location = new System.Drawing.Point(604, 184);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(81, 40);
-            this.button5.TabIndex = 35;
-            this.button5.Text = "驗證";
-            this.button5.UseVisualStyleBackColor = true;
-            this.button5.Click += new System.EventHandler(this.button5_Click);
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label11.Location = new System.Drawing.Point(454, 25);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(71, 15);
-            this.label11.TabIndex = 36;
-            this.label11.Text = "經過時間:";
-            // 
-            // RunTimerBox
-            // 
-            this.RunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.RunTimerBox.Location = new System.Drawing.Point(527, 21);
-            this.RunTimerBox.Name = "RunTimerBox";
-            this.RunTimerBox.ReadOnly = true;
-            this.RunTimerBox.Size = new System.Drawing.Size(158, 27);
-            this.RunTimerBox.TabIndex = 37;
-            this.RunTimerBox.Text = "N/A";
-            this.RunTimerBox.TextChanged += new System.EventHandler(this.RunTimerBox_TextChanged);
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label12.Location = new System.Drawing.Point(454, 58);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(96, 15);
-            this.label12.TabIndex = 38;
-            this.label12.Text = "持續執行(秒):";
-            // 
-            // SetRunTimerBox
-            // 
-            this.SetRunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.SetRunTimerBox.Location = new System.Drawing.Point(552, 54);
-            this.SetRunTimerBox.Name = "SetRunTimerBox";
-            this.SetRunTimerBox.ReadOnly = true;
-            this.SetRunTimerBox.Size = new System.Drawing.Size(133, 27);
-            this.SetRunTimerBox.TabIndex = 39;
-            this.SetRunTimerBox.Text = "以計數器執行...";
-            this.SetRunTimerBox.TextChanged += new System.EventHandler(this.SetRunTimerBox_TextChanged);
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label13.Location = new System.Drawing.Point(454, 90);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(111, 15);
-            this.label13.TabIndex = 40;
-            this.label13.Text = "封包大小(字節):";
-            // 
-            // TextBox13
-            // 
-            this.TextBox13.Font = new System.Drawing.Font("新細明體", 12F);
-            this.TextBox13.Location = new System.Drawing.Point(571, 86);
-            this.TextBox13.Name = "TextBox13";
-            this.TextBox13.ReadOnly = true;
-            this.TextBox13.Size = new System.Drawing.Size(114, 27);
-            this.TextBox13.TabIndex = 41;
-            this.TextBox13.Text = "32";
             // 
             // groupBox1
             // 
@@ -1115,44 +269,935 @@ namespace NewPingTool
             this.groupBox1.Controls.Add(this.button2);
             this.groupBox1.Controls.Add(this.textBox2);
             this.groupBox1.Controls.Add(this.textBox1);
-            this.groupBox1.Location = new System.Drawing.Point(3, 454);
+            this.groupBox1.Location = new System.Drawing.Point(4, 568);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(691, 245);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Size = new System.Drawing.Size(864, 306);
             this.groupBox1.TabIndex = 9;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "設置與輸出控制與回傳值";
             // 
+            // TextBox13
+            // 
+            this.TextBox13.Font = new System.Drawing.Font("新細明體", 12F);
+            this.TextBox13.Location = new System.Drawing.Point(714, 108);
+            this.TextBox13.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.TextBox13.Name = "TextBox13";
+            this.TextBox13.ReadOnly = true;
+            this.TextBox13.Size = new System.Drawing.Size(142, 31);
+            this.TextBox13.TabIndex = 41;
+            this.TextBox13.Text = "32";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label13.Location = new System.Drawing.Point(568, 112);
+            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(140, 19);
+            this.label13.TabIndex = 40;
+            this.label13.Text = "封包大小(字節):";
+            // 
+            // SetRunTimerBox
+            // 
+            this.SetRunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
+            this.SetRunTimerBox.Location = new System.Drawing.Point(690, 68);
+            this.SetRunTimerBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.SetRunTimerBox.Name = "SetRunTimerBox";
+            this.SetRunTimerBox.ReadOnly = true;
+            this.SetRunTimerBox.Size = new System.Drawing.Size(165, 31);
+            this.SetRunTimerBox.TabIndex = 39;
+            this.SetRunTimerBox.Text = "以計數器執行...";
+            this.SetRunTimerBox.TextChanged += new System.EventHandler(this.SetRunTimerBox_TextChanged);
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label12.Location = new System.Drawing.Point(568, 72);
+            this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(121, 19);
+            this.label12.TabIndex = 38;
+            this.label12.Text = "持續執行(秒):";
+            // 
+            // RunTimerBox
+            // 
+            this.RunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
+            this.RunTimerBox.Location = new System.Drawing.Point(659, 26);
+            this.RunTimerBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.RunTimerBox.Name = "RunTimerBox";
+            this.RunTimerBox.ReadOnly = true;
+            this.RunTimerBox.Size = new System.Drawing.Size(196, 31);
+            this.RunTimerBox.TabIndex = 37;
+            this.RunTimerBox.Text = "N/A";
+            this.RunTimerBox.TextChanged += new System.EventHandler(this.RunTimerBox_TextChanged);
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label11.Location = new System.Drawing.Point(568, 31);
+            this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(90, 19);
+            this.label11.TabIndex = 36;
+            this.label11.Text = "經過時間:";
+            // 
+            // button5
+            // 
+            this.button5.Font = new System.Drawing.Font("新細明體", 11F);
+            this.button5.Location = new System.Drawing.Point(755, 230);
+            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(101, 50);
+            this.button5.TabIndex = 35;
+            this.button5.Text = "驗證";
+            this.button5.UseVisualStyleBackColor = true;
+            this.button5.Click += new System.EventHandler(this.button5_Click);
+            // 
+            // textBox12
+            // 
+            this.textBox12.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox12.Location = new System.Drawing.Point(431, 186);
+            this.textBox12.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox12.Multiline = true;
+            this.textBox12.Name = "textBox12";
+            this.textBox12.ReadOnly = true;
+            this.textBox12.Size = new System.Drawing.Size(128, 26);
+            this.textBox12.TabIndex = 33;
+            this.textBox12.Text = "N/A";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label10.Location = new System.Drawing.Point(298, 194);
+            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(128, 19);
+            this.label10.TabIndex = 32;
+            this.label10.Text = "經過的路由數:";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label9.Location = new System.Drawing.Point(12, 194);
+            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(116, 19);
+            this.label9.TabIndex = 30;
+            this.label9.Text = "存活值(TTL):";
+            // 
+            // button1
+            // 
+            this.button1.Font = new System.Drawing.Font("新細明體", 11F);
+            this.button1.Location = new System.Drawing.Point(4, 230);
+            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(180, 50);
+            this.button1.TabIndex = 1;
+            this.button1.Text = "開始 / 繼續";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // textBox11
+            // 
+            this.textBox11.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox11.Location = new System.Drawing.Point(136, 189);
+            this.textBox11.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox11.Name = "textBox11";
+            this.textBox11.Size = new System.Drawing.Size(153, 31);
+            this.textBox11.TabIndex = 29;
+            this.textBox11.Text = "128";
+            this.textBox11.TextChanged += new System.EventHandler(this.textBox11_TextChanged);
+            // 
+            // textBox10
+            // 
+            this.textBox10.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox10.Location = new System.Drawing.Point(469, 145);
+            this.textBox10.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox10.Name = "textBox10";
+            this.textBox10.ReadOnly = true;
+            this.textBox10.Size = new System.Drawing.Size(90, 31);
+            this.textBox10.TabIndex = 28;
+            this.textBox10.Text = "N/A";
+            // 
+            // textBox9
+            // 
+            this.textBox9.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox9.Location = new System.Drawing.Point(394, 145);
+            this.textBox9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox9.Name = "textBox9";
+            this.textBox9.ReadOnly = true;
+            this.textBox9.Size = new System.Drawing.Size(66, 31);
+            this.textBox9.TabIndex = 27;
+            this.textBox9.Text = "N/A";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label8.Location = new System.Drawing.Point(298, 152);
+            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(90, 19);
+            this.label8.TabIndex = 26;
+            this.label8.Text = "成敗次數:";
+            // 
+            // textBox8
+            // 
+            this.textBox8.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox8.Location = new System.Drawing.Point(394, 104);
+            this.textBox8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox8.Name = "textBox8";
+            this.textBox8.ReadOnly = true;
+            this.textBox8.Size = new System.Drawing.Size(165, 31);
+            this.textBox8.TabIndex = 25;
+            this.textBox8.Text = "N/A";
+            // 
+            // textBox7
+            // 
+            this.textBox7.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox7.Location = new System.Drawing.Point(394, 68);
+            this.textBox7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox7.Name = "textBox7";
+            this.textBox7.ReadOnly = true;
+            this.textBox7.Size = new System.Drawing.Size(165, 31);
+            this.textBox7.TabIndex = 24;
+            this.textBox7.Text = "N/A";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label7.Location = new System.Drawing.Point(298, 109);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(90, 19);
+            this.label7.TabIndex = 23;
+            this.label7.Text = "最低延遲:";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label6.Location = new System.Drawing.Point(298, 68);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(90, 19);
+            this.label6.TabIndex = 22;
+            this.label6.Text = "平均延遲:";
+            // 
+            // textBox6
+            // 
+            this.textBox6.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox6.Location = new System.Drawing.Point(394, 26);
+            this.textBox6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox6.Name = "textBox6";
+            this.textBox6.ReadOnly = true;
+            this.textBox6.Size = new System.Drawing.Size(165, 31);
+            this.textBox6.TabIndex = 21;
+            this.textBox6.Text = "N/A";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label5.Location = new System.Drawing.Point(298, 31);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(90, 19);
+            this.label5.TabIndex = 20;
+            this.label5.Text = "最高延遲:";
+            // 
+            // textBox5
+            // 
+            this.textBox5.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox5.Location = new System.Drawing.Point(159, 148);
+            this.textBox5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox5.Name = "textBox5";
+            this.textBox5.Size = new System.Drawing.Size(130, 31);
+            this.textBox5.TabIndex = 16;
+            this.textBox5.Text = "999";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label4.Location = new System.Drawing.Point(12, 152);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(140, 19);
+            this.label4.TabIndex = 15;
+            this.label4.Text = "最大等待(毫秒):";
+            // 
+            // textBox4
+            // 
+            this.textBox4.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox4.Location = new System.Drawing.Point(192, 104);
+            this.textBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox4.Name = "textBox4";
+            this.textBox4.ReadOnly = true;
+            this.textBox4.Size = new System.Drawing.Size(96, 31);
+            this.textBox4.TabIndex = 14;
+            this.textBox4.Text = "0";
+            // 
+            // textBox3
+            // 
+            this.textBox3.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox3.Location = new System.Drawing.Point(109, 104);
+            this.textBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(75, 31);
+            this.textBox3.TabIndex = 13;
+            this.textBox3.Text = "100";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label3.Location = new System.Drawing.Point(12, 109);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(90, 19);
+            this.label3.TabIndex = 12;
+            this.label3.Text = "執行次數:";
+            // 
+            // button4
+            // 
+            this.button4.Font = new System.Drawing.Font("新細明體", 11F);
+            this.button4.Location = new System.Drawing.Point(191, 230);
+            this.button4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(180, 50);
+            this.button4.TabIndex = 10;
+            this.button4.Text = "暫停";
+            this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
+            // 
+            // button3
+            // 
+            this.button3.Font = new System.Drawing.Font("新細明體", 11F);
+            this.button3.Location = new System.Drawing.Point(379, 230);
+            this.button3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(180, 50);
+            this.button3.TabIndex = 9;
+            this.button3.Text = "停止";
+            this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label2.Location = new System.Drawing.Point(12, 31);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(68, 19);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "IP位址:";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label1.Location = new System.Drawing.Point(12, 68);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(102, 19);
+            this.label1.TabIndex = 7;
+            this.label1.Text = "間隔(豪秒):";
+            // 
+            // button2
+            // 
+            this.button2.Font = new System.Drawing.Font("新細明體", 11F);
+            this.button2.Location = new System.Drawing.Point(570, 230);
+            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(180, 50);
+            this.button2.TabIndex = 6;
+            this.button2.Text = "清除紀錄";
+            this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
+            // 
+            // textBox2
+            // 
+            this.textBox2.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox2.Location = new System.Drawing.Point(121, 62);
+            this.textBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(168, 31);
+            this.textBox2.TabIndex = 3;
+            this.textBox2.Text = "2000";
+            this.textBox2.TextAlignChanged += new System.EventHandler(this.textBox2_TextChanged);
+            this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
+            // 
+            // textBox1
+            // 
+            this.textBox1.Font = new System.Drawing.Font("新細明體", 12F);
+            this.textBox1.Location = new System.Drawing.Point(88, 26);
+            this.textBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(202, 31);
+            this.textBox1.TabIndex = 2;
+            this.textBox1.Text = "127.0.0.1";
+            this.textBox1.TextAlignChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox3.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.groupBox3.Controls.Add(this.listBox1);
+            this.groupBox3.Location = new System.Drawing.Point(884, 4);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.groupBox3.Size = new System.Drawing.Size(998, 870);
+            this.groupBox3.TabIndex = 11;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "記錄";
+            // 
+            // listBox1
+            // 
+            this.listBox1.ColumnWidth = 32767;
+            this.listBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.listBox1.FormattingEnabled = true;
+            this.listBox1.HorizontalExtent = 360;
+            this.listBox1.HorizontalScrollbar = true;
+            this.listBox1.ImeMode = System.Windows.Forms.ImeMode.Off;
+            this.listBox1.IntegralHeight = false;
+            this.listBox1.ItemHeight = 25;
+            this.listBox1.Location = new System.Drawing.Point(8, 18);
+            this.listBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.listBox1.MaximumSize = new System.Drawing.Size(12498, 12498);
+            this.listBox1.Name = "listBox1";
+            this.listBox1.ScrollAlwaysVisible = true;
+            this.listBox1.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple;
+            this.listBox1.Size = new System.Drawing.Size(985, 838);
+            this.listBox1.TabIndex = 1;
+            // 
+            // ReNewTimer
+            // 
+            this.ReNewTimer.Tick += new System.EventHandler(this.ReNewTimer_Tick);
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.AutoSize = true;
+            this.groupBox2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.groupBox2.Location = new System.Drawing.Point(-11, 20);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Size = new System.Drawing.Size(8, 7);
+            this.groupBox2.TabIndex = 10;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "圖表";
+            // 
+            // MenuStrip1
+            // 
+            this.MenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.MenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu,
+            this.Tool_Menu});
+            this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
+            this.MenuStrip1.Name = "MenuStrip1";
+            this.MenuStrip1.Padding = new System.Windows.Forms.Padding(6, 2, 0, 2);
+            this.MenuStrip1.Size = new System.Drawing.Size(1924, 28);
+            this.MenuStrip1.TabIndex = 14;
+            this.MenuStrip1.Text = "menuStrip1";
+            // 
+            // Set_Menu
+            // 
+            this.Set_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg,
+            this.Set_Menu_Cfg_RegularDelay,
+            this.Set_Menu_Cfg_TTL,
+            this.Set_Menu_Cfg_ForceV4,
+            this.Set_Menu_Cfg_ForceV6,
+            this.CustomPackSize_ToolStripMenuItem,
+            this.Set_Menu_Cfg_CanUnAsync,
+            this.Set_Menu_Cfg_RunMethod,
+            this.Set_Menu_Cfg_InStart,
+            this.Set_Menu_Cfg_Chart});
+            this.Set_Menu.Name = "Set_Menu";
+            this.Set_Menu.Size = new System.Drawing.Size(53, 24);
+            this.Set_Menu.Text = "設定";
+            // 
+            // Set_Menu_Cfg
+            // 
+            this.Set_Menu_Cfg.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_OutputCfg,
+            this.Set_Menu_IntputCfg});
+            this.Set_Menu_Cfg.Name = "Set_Menu_Cfg";
+            this.Set_Menu_Cfg.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg.Text = "設定檔";
+            // 
+            // Set_Menu_OutputCfg
+            // 
+            this.Set_Menu_OutputCfg.Name = "Set_Menu_OutputCfg";
+            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(167, 26);
+            this.Set_Menu_OutputCfg.Text = "輸出設定檔";
+            this.Set_Menu_OutputCfg.Click += new System.EventHandler(this.Set_Menu_OutputCfg_Click);
+            // 
+            // Set_Menu_IntputCfg
+            // 
+            this.Set_Menu_IntputCfg.Name = "Set_Menu_IntputCfg";
+            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(167, 26);
+            this.Set_Menu_IntputCfg.Text = "使用設定檔";
+            // 
+            // Set_Menu_Cfg_RegularDelay
+            // 
+            this.Set_Menu_Cfg_RegularDelay.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_RegularDelay_5000,
+            this.Set_Menu_Cfg_RegularDelay_1000,
+            this.Set_Menu_Cfg_RegularDelay_500,
+            this.Set_Menu_Cfg_RegularDelay_300,
+            this.Set_Menu_Cfg_RegularDelay_200,
+            this.Set_Menu_Cfg_RegularDelay_100,
+            this.Set_Menu_Cfg_RegularDelay_50,
+            this.Set_Menu_Cfg_RegularDelay_OnlySet,
+            this.Set_Menu_Cfg_RegularDelay_StopRegular});
+            this.Set_Menu_Cfg_RegularDelay.Name = "Set_Menu_Cfg_RegularDelay";
+            this.Set_Menu_Cfg_RegularDelay.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_RegularDelay.Text = "固定延遲";
+            // 
+            // Set_Menu_Cfg_RegularDelay_5000
+            // 
+            this.Set_Menu_Cfg_RegularDelay_5000.Name = "Set_Menu_Cfg_RegularDelay_5000";
+            this.Set_Menu_Cfg_RegularDelay_5000.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_5000.Text = "5000 ms";
+            this.Set_Menu_Cfg_RegularDelay_5000.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_5000_Click);
+            // 
+            // Set_Menu_Cfg_RegularDelay_1000
+            // 
+            this.Set_Menu_Cfg_RegularDelay_1000.Name = "Set_Menu_Cfg_RegularDelay_1000";
+            this.Set_Menu_Cfg_RegularDelay_1000.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_1000.Text = "1000 ms";
+            this.Set_Menu_Cfg_RegularDelay_1000.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_1000_Click);
+            // 
+            // Set_Menu_Cfg_RegularDelay_500
+            // 
+            this.Set_Menu_Cfg_RegularDelay_500.Name = "Set_Menu_Cfg_RegularDelay_500";
+            this.Set_Menu_Cfg_RegularDelay_500.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_500.Text = "500 ms";
+            this.Set_Menu_Cfg_RegularDelay_500.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_500_Click);
+            // 
+            // Set_Menu_Cfg_RegularDelay_300
+            // 
+            this.Set_Menu_Cfg_RegularDelay_300.Name = "Set_Menu_Cfg_RegularDelay_300";
+            this.Set_Menu_Cfg_RegularDelay_300.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_300.Text = " 300 ms";
+            this.Set_Menu_Cfg_RegularDelay_300.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_300_Click);
+            // 
+            // Set_Menu_Cfg_RegularDelay_200
+            // 
+            this.Set_Menu_Cfg_RegularDelay_200.Name = "Set_Menu_Cfg_RegularDelay_200";
+            this.Set_Menu_Cfg_RegularDelay_200.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_200.Text = "200 ms";
+            this.Set_Menu_Cfg_RegularDelay_200.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_200_Click);
+            // 
+            // Set_Menu_Cfg_RegularDelay_100
+            // 
+            this.Set_Menu_Cfg_RegularDelay_100.Name = "Set_Menu_Cfg_RegularDelay_100";
+            this.Set_Menu_Cfg_RegularDelay_100.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_100.Text = "100 ms";
+            this.Set_Menu_Cfg_RegularDelay_100.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_100_Click);
+            // 
+            // Set_Menu_Cfg_RegularDelay_50
+            // 
+            this.Set_Menu_Cfg_RegularDelay_50.Name = "Set_Menu_Cfg_RegularDelay_50";
+            this.Set_Menu_Cfg_RegularDelay_50.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_50.Text = "50 ms";
+            this.Set_Menu_Cfg_RegularDelay_50.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_50_Click);
+            // 
+            // Set_Menu_Cfg_RegularDelay_OnlySet
+            // 
+            this.Set_Menu_Cfg_RegularDelay_OnlySet.Name = "Set_Menu_Cfg_RegularDelay_OnlySet";
+            this.Set_Menu_Cfg_RegularDelay_OnlySet.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_OnlySet.Text = "僅固定";
+            this.Set_Menu_Cfg_RegularDelay_OnlySet.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_OnlySet_Click);
+            // 
+            // Set_Menu_Cfg_RegularDelay_StopRegular
+            // 
+            this.Set_Menu_Cfg_RegularDelay_StopRegular.Name = "Set_Menu_Cfg_RegularDelay_StopRegular";
+            this.Set_Menu_Cfg_RegularDelay_StopRegular.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_StopRegular.Text = "解除固定";
+            this.Set_Menu_Cfg_RegularDelay_StopRegular.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_StopRegular_Click);
+            // 
+            // Set_Menu_Cfg_TTL
+            // 
+            this.Set_Menu_Cfg_TTL.Name = "Set_Menu_Cfg_TTL";
+            this.Set_Menu_Cfg_TTL.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_TTL.Text = "固定TTL";
+            this.Set_Menu_Cfg_TTL.Click += new System.EventHandler(this.Set_Menu_Cfg_TTL_Click);
+            // 
+            // Set_Menu_Cfg_ForceV4
+            // 
+            this.Set_Menu_Cfg_ForceV4.Name = "Set_Menu_Cfg_ForceV4";
+            this.Set_Menu_Cfg_ForceV4.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_ForceV4.Text = "強制以IPV4輸出";
+            this.Set_Menu_Cfg_ForceV4.Click += new System.EventHandler(this.Set_Menu_Cfg_ForceV4_Click);
+            // 
+            // Set_Menu_Cfg_ForceV6
+            // 
+            this.Set_Menu_Cfg_ForceV6.Name = "Set_Menu_Cfg_ForceV6";
+            this.Set_Menu_Cfg_ForceV6.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_ForceV6.Text = "強制以IPV6輸出";
+            this.Set_Menu_Cfg_ForceV6.Click += new System.EventHandler(this.Set_Menu_Cfg_ForceV6_Click);
+            // 
+            // CustomPackSize_ToolStripMenuItem
+            // 
+            this.CustomPackSize_ToolStripMenuItem.Name = "CustomPackSize_ToolStripMenuItem";
+            this.CustomPackSize_ToolStripMenuItem.Size = new System.Drawing.Size(242, 26);
+            this.CustomPackSize_ToolStripMenuItem.Text = "自訂封包大小";
+            this.CustomPackSize_ToolStripMenuItem.Click += new System.EventHandler(this.CustomPackSize_ToolStripMenuItem_Click);
+            // 
+            // Set_Menu_Cfg_CanUnAsync
+            // 
+            this.Set_Menu_Cfg_CanUnAsync.Name = "Set_Menu_Cfg_CanUnAsync";
+            this.Set_Menu_Cfg_CanUnAsync.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_CanUnAsync.Text = "禁止封包分割傳送";
+            this.Set_Menu_Cfg_CanUnAsync.Click += new System.EventHandler(this.Set_Menu_Cfg_CanUnAsync_Click);
+            // 
+            // Set_Menu_Cfg_RunMethod
+            // 
+            this.Set_Menu_Cfg_RunMethod.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_RunMethod_Timer,
+            this.Set_Menu_Cfg_RunMethod_Counter});
+            this.Set_Menu_Cfg_RunMethod.Name = "Set_Menu_Cfg_RunMethod";
+            this.Set_Menu_Cfg_RunMethod.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_RunMethod.Text = "執行方式";
+            // 
+            // Set_Menu_Cfg_RunMethod_Timer
+            // 
+            this.Set_Menu_Cfg_RunMethod_Timer.Name = "Set_Menu_Cfg_RunMethod_Timer";
+            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(122, 26);
+            this.Set_Menu_Cfg_RunMethod_Timer.Text = "時間";
+            this.Set_Menu_Cfg_RunMethod_Timer.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Timer_Click);
+            // 
+            // Set_Menu_Cfg_RunMethod_Counter
+            // 
+            this.Set_Menu_Cfg_RunMethod_Counter.Checked = true;
+            this.Set_Menu_Cfg_RunMethod_Counter.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.Set_Menu_Cfg_RunMethod_Counter.Name = "Set_Menu_Cfg_RunMethod_Counter";
+            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(122, 26);
+            this.Set_Menu_Cfg_RunMethod_Counter.Text = "次數";
+            this.Set_Menu_Cfg_RunMethod_Counter.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Counter_Click);
+            // 
+            // Set_Menu_Cfg_InStart
+            // 
+            this.Set_Menu_Cfg_InStart.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_InStart_AutoClear,
+            this.Set_Menu_Cfg_InStart_AutoResetTime,
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs});
+            this.Set_Menu_Cfg_InStart.Name = "Set_Menu_Cfg_InStart";
+            this.Set_Menu_Cfg_InStart.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_InStart.Text = "每次執行時的附加動作";
+            // 
+            // Set_Menu_Cfg_InStart_AutoClear
+            // 
+            this.Set_Menu_Cfg_InStart_AutoClear.Name = "Set_Menu_Cfg_InStart_AutoClear";
+            this.Set_Menu_Cfg_InStart_AutoClear.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_InStart_AutoClear.Text = "自動清除所有資料";
+            this.Set_Menu_Cfg_InStart_AutoClear.Click += new System.EventHandler(this.Set_Menu_Cfg_AutoClear_Click);
+            // 
+            // Set_Menu_Cfg_InStart_AutoResetTime
+            // 
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Name = "Set_Menu_Cfg_InStart_AutoResetTime";
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Text = "自動重製經過時間";
+            this.Set_Menu_Cfg_InStart_AutoResetTime.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetTime_Click);
+            // 
+            // Set_Menu_Cfg_InStart_AutoResetDelayMs
+            // 
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Name = "Set_Menu_Cfg_InStart_AutoResetDelayMs";
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Text = "重製最高與最低延遲";
+            this.Set_Menu_Cfg_InStart_AutoResetDelayMs.Click += new System.EventHandler(this.Set_Menu_Cfg_InStart_AutoResetDelayMs_Click);
+            // 
+            // Set_Menu_Cfg_Chart
+            // 
+            this.Set_Menu_Cfg_Chart.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_Chart_SetXThickness,
+            this.Set_Menu_Cfg_Chart_SetYThickness,
+            this.Set_Menu_Cfg_Chart_SetXPoints,
+            this.Set_Menu_Cfg_Chart_SetYPoints,
+            this.Set_Menu_Cfg_Chart_LineSetting,
+            this.Set_Menu_Cfg_Chart_AllReset,
+            this.Set_Menu_Cfg_Chart_PointSummery});
+            this.Set_Menu_Cfg_Chart.Name = "Set_Menu_Cfg_Chart";
+            this.Set_Menu_Cfg_Chart.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_Chart.Text = "圖表";
+            // 
+            // Set_Menu_Cfg_Chart_SetXThickness
+            // 
+            this.Set_Menu_Cfg_Chart_SetXThickness.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem2,
+            this.SetXThicknessBox});
+            this.Set_Menu_Cfg_Chart_SetXThickness.Name = "Set_Menu_Cfg_Chart_SetXThickness";
+            this.Set_Menu_Cfg_Chart_SetXThickness.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_Chart_SetXThickness.Text = "豎軸的線體粗細";
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.Enabled = false;
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(267, 26);
+            this.toolStripMenuItem2.Text = "於下方空格填入數字(像素)";
+            // 
+            // SetXThicknessBox
+            // 
+            this.SetXThicknessBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
+            this.SetXThicknessBox.Name = "SetXThicknessBox";
+            this.SetXThicknessBox.Size = new System.Drawing.Size(182, 27);
+            this.SetXThicknessBox.Text = "1";
+            this.SetXThicknessBox.MouseLeave += new System.EventHandler(this.SetXThicknessBox_MouseLeave);
+            // 
+            // Set_Menu_Cfg_Chart_SetYThickness
+            // 
+            this.Set_Menu_Cfg_Chart_SetYThickness.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem3,
+            this.SetYThicknessBox});
+            this.Set_Menu_Cfg_Chart_SetYThickness.Name = "Set_Menu_Cfg_Chart_SetYThickness";
+            this.Set_Menu_Cfg_Chart_SetYThickness.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_Chart_SetYThickness.Text = "橫軸的線體粗細";
+            // 
+            // toolStripMenuItem3
+            // 
+            this.toolStripMenuItem3.Enabled = false;
+            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
+            this.toolStripMenuItem3.Size = new System.Drawing.Size(267, 26);
+            this.toolStripMenuItem3.Text = "於下方空格填入數字(像素)";
+            // 
+            // SetYThicknessBox
+            // 
+            this.SetYThicknessBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
+            this.SetYThicknessBox.Name = "SetYThicknessBox";
+            this.SetYThicknessBox.Size = new System.Drawing.Size(182, 27);
+            this.SetYThicknessBox.Text = "1";
+            this.SetYThicknessBox.MouseLeave += new System.EventHandler(this.SetYThicknessBox_MouseLeave);
+            // 
+            // Set_Menu_Cfg_Chart_SetXPoints
+            // 
+            this.Set_Menu_Cfg_Chart_SetXPoints.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_Chart_SetXPoints_Tip,
+            this.Cfg_SetXPointsBox});
+            this.Set_Menu_Cfg_Chart_SetXPoints.Name = "Set_Menu_Cfg_Chart_SetXPoints";
+            this.Set_Menu_Cfg_Chart_SetXPoints.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_Chart_SetXPoints.Text = "資料豎軸的顯示點數";
+            // 
+            // Set_Menu_Cfg_Chart_SetXPoints_Tip
+            // 
+            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Enabled = false;
+            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Name = "Set_Menu_Cfg_Chart_SetXPoints_Tip";
+            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Size = new System.Drawing.Size(327, 26);
+            this.Set_Menu_Cfg_Chart_SetXPoints_Tip.Text = "於下方空格填入數字(僅開始前有用)";
+            // 
+            // Cfg_SetXPointsBox
+            // 
+            this.Cfg_SetXPointsBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
+            this.Cfg_SetXPointsBox.Name = "Cfg_SetXPointsBox";
+            this.Cfg_SetXPointsBox.Size = new System.Drawing.Size(100, 27);
+            this.Cfg_SetXPointsBox.Text = "10";
+            this.Cfg_SetXPointsBox.MouseLeave += new System.EventHandler(this.Cfg_SetXPointsBox_MouseLeave);
+            // 
+            // Set_Menu_Cfg_Chart_SetYPoints
+            // 
+            this.Set_Menu_Cfg_Chart_SetYPoints.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_Chart_SetYPoints_Tip,
+            this.Cfg_SetYPointsBox});
+            this.Set_Menu_Cfg_Chart_SetYPoints.Name = "Set_Menu_Cfg_Chart_SetYPoints";
+            this.Set_Menu_Cfg_Chart_SetYPoints.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_Chart_SetYPoints.Text = "資料橫軸的顯示點數";
+            // 
+            // Set_Menu_Cfg_Chart_SetYPoints_Tip
+            // 
+            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Enabled = false;
+            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Name = "Set_Menu_Cfg_Chart_SetYPoints_Tip";
+            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Size = new System.Drawing.Size(327, 26);
+            this.Set_Menu_Cfg_Chart_SetYPoints_Tip.Text = "於下方空格填入數字(僅開始前有用)";
+            // 
+            // Cfg_SetYPointsBox
+            // 
+            this.Cfg_SetYPointsBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
+            this.Cfg_SetYPointsBox.Name = "Cfg_SetYPointsBox";
+            this.Cfg_SetYPointsBox.Size = new System.Drawing.Size(180, 27);
+            this.Cfg_SetYPointsBox.Text = "100";
+            this.Cfg_SetYPointsBox.MouseLeave += new System.EventHandler(this.Cfg_SetYPointsBox_MouseLeave);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay,
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay,
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine,
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine,
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine,
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine});
+            this.Set_Menu_Cfg_Chart_LineSetting.Name = "Set_Menu_Cfg_Chart_LineSetting";
+            this.Set_Menu_Cfg_Chart_LineSetting.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_Chart_LineSetting.Text = "線條顏色";
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_Delay
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Name = "Set_Menu_Cfg_Chart_LineSetting_Delay";
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Size = new System.Drawing.Size(197, 26);
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Text = "延遲線顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_Delay_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_AvgDelay
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Name = "Set_Menu_Cfg_Chart_LineSetting_AvgDelay";
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Size = new System.Drawing.Size(197, 26);
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Text = "平均延遲線顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_XLine
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Name = "Set_Menu_Cfg_Chart_LineSetting_XLine";
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Size = new System.Drawing.Size(197, 26);
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Text = "網格豎軸顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_XLine_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_YLine
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Name = "Set_Menu_Cfg_Chart_LineSetting_YLine";
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Size = new System.Drawing.Size(197, 26);
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Text = "網格橫軸顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_YLine_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_DataXLine
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Name = "Set_Menu_Cfg_Chart_LineSetting_DataXLine";
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Size = new System.Drawing.Size(197, 26);
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Text = "資料豎軸顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_DataXLine_Click);
+            // 
+            // Set_Menu_Cfg_Chart_LineSetting_DataYLine
+            // 
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Name = "Set_Menu_Cfg_Chart_LineSetting_DataYLine";
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Size = new System.Drawing.Size(197, 26);
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Text = "資料橫軸顏色";
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_DataYLine_Click);
+            // 
+            // Set_Menu_Cfg_Chart_AllReset
+            // 
+            this.Set_Menu_Cfg_Chart_AllReset.Name = "Set_Menu_Cfg_Chart_AllReset";
+            this.Set_Menu_Cfg_Chart_AllReset.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_Chart_AllReset.Text = "恢復預設值";
+            this.Set_Menu_Cfg_Chart_AllReset.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_AllReset_Click);
+            // 
+            // Set_Menu_Cfg_Chart_PointSummery
+            // 
+            this.Set_Menu_Cfg_Chart_PointSummery.Checked = true;
+            this.Set_Menu_Cfg_Chart_PointSummery.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.Set_Menu_Cfg_Chart_PointSummery.Name = "Set_Menu_Cfg_Chart_PointSummery";
+            this.Set_Menu_Cfg_Chart_PointSummery.Size = new System.Drawing.Size(227, 26);
+            this.Set_Menu_Cfg_Chart_PointSummery.Text = "圖表標點資訊";
+            this.Set_Menu_Cfg_Chart_PointSummery.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_PointSummery_Click);
+            // 
+            // Tool_Menu
+            // 
+            this.Tool_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Tool_Menu_GetInternet,
+            this.Tool_Menu_GetLocateIP,
+            this.Tool_Menu_OutputLogs,
+            this.PortTestTool_ToolStripMenuItem});
+            this.Tool_Menu.Name = "Tool_Menu";
+            this.Tool_Menu.Size = new System.Drawing.Size(53, 24);
+            this.Tool_Menu.Text = "工具";
+            // 
+            // Tool_Menu_GetInternet
+            // 
+            this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
+            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_GetInternet.Text = "網路卡資訊";
+            this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
+            // 
+            // Tool_Menu_GetLocateIP
+            // 
+            this.Tool_Menu_GetLocateIP.Name = "Tool_Menu_GetLocateIP";
+            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_GetLocateIP.Text = "取得本機位置";
+            this.Tool_Menu_GetLocateIP.Click += new System.EventHandler(this.Tool_Menu_GetLocateIP_Click);
+            // 
+            // Tool_Menu_OutputLogs
+            // 
+            this.Tool_Menu_OutputLogs.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.Tool_Menu_OutputLog_txt,
+            this.Tool_Menu_OutputLog_csv});
+            this.Tool_Menu_OutputLogs.Name = "Tool_Menu_OutputLogs";
+            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_OutputLogs.Text = "匯出記錄檔";
+            // 
+            // Tool_Menu_OutputLog_txt
+            // 
+            this.Tool_Menu_OutputLog_txt.Name = "Tool_Menu_OutputLog_txt";
+            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(166, 26);
+            this.Tool_Menu_OutputLog_txt.Text = "匯出成 .txt";
+            this.Tool_Menu_OutputLog_txt.Click += new System.EventHandler(this.Tool_Menu_OutputLog_txt_Click);
+            // 
+            // Tool_Menu_OutputLog_csv
+            // 
+            this.Tool_Menu_OutputLog_csv.Name = "Tool_Menu_OutputLog_csv";
+            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(166, 26);
+            this.Tool_Menu_OutputLog_csv.Text = "匯出成 .csv";
+            this.Tool_Menu_OutputLog_csv.Click += new System.EventHandler(this.Tool_Menu_OutputLog_csv_Click);
+            // 
             // PortTestTool_ToolStripMenuItem
             // 
             this.PortTestTool_ToolStripMenuItem.Name = "PortTestTool_ToolStripMenuItem";
-            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.PortTestTool_ToolStripMenuItem.Text = "端口測試工具";
+            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.PortTestTool_ToolStripMenuItem.Text = "本機端口測試工具";
             this.PortTestTool_ToolStripMenuItem.Click += new System.EventHandler(this.PortTestTool_ToolStripMenuItem_Click);
+            // 
+            // RunTimer
+            // 
+            this.RunTimer.Interval = 1000;
+            this.RunTimer.Tick += new System.EventHandler(this.RunTimer_Tick);
+            // 
+            // SetRunTimer
+            // 
+            this.SetRunTimer.Interval = 1000;
+            this.SetRunTimer.Tick += new System.EventHandler(this.SetRunTimer_Tick);
+            // 
+            // colorDialog1
+            // 
+            this.colorDialog1.AnyColor = true;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(1539, 745);
+            this.ClientSize = new System.Drawing.Size(1924, 931);
             this.Controls.Add(flowLayoutPanel1);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.MenuStrip1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.MenuStrip1;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Form1";
             this.Text = "網路延遲測試工具";
             flowLayoutPanel1.ResumeLayout(false);
             flowLayoutPanel1.PerformLayout();
             this.groupBox4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
             this.groupBox3.ResumeLayout(false);
             this.MenuStrip1.ResumeLayout(false);
             this.MenuStrip1.PerformLayout();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
