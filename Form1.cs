@@ -1189,7 +1189,7 @@ namespace NewPingTool
             SetRunTimer.Stop();
         }
 
-        private void Set_Menu_Cfg_AutoClear_Click(object sender, EventArgs e)
+        private void Set_Menu_Cfg_AutoClear_Click(object sender, EventArgs e)//自動清除資料
         {
             if (Set_Menu_Cfg_InStart_AutoClear.Checked)
             {
@@ -1203,7 +1203,7 @@ namespace NewPingTool
             }
         }
 
-        private void Set_Menu_Cfg_InStart_AutoResetTime_Click(object sender, EventArgs e)
+        private void Set_Menu_Cfg_InStart_AutoResetTime_Click(object sender, EventArgs e)//自動重製時間
         {
             if (Set_Menu_Cfg_InStart_AutoResetTime.Checked)
             {
@@ -1217,7 +1217,7 @@ namespace NewPingTool
             }
         }
 
-        private void Set_Menu_Cfg_Chart_AllReset_Click(object sender, EventArgs e)
+        private void Set_Menu_Cfg_Chart_AllReset_Click(object sender, EventArgs e) //恢復預設值
         {
             chart1.ChartAreas[0].AxisX.LineColor = Color.FromArgb(64, 64, 64, 64);
             chart1.ChartAreas[0].AxisY.LineColor = Color.FromArgb(64, 64, 64, 64);
@@ -1236,7 +1236,7 @@ namespace NewPingTool
             MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
         }
 
-        private void Set_Menu_Cfg_Chart_LineSetting_Delay_Click(object sender, EventArgs e)
+        private void Set_Menu_Cfg_Chart_LineSetting_Delay_Click(object sender, EventArgs e)//延遲標線顏色設定
         {
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
@@ -1244,7 +1244,7 @@ namespace NewPingTool
             }
         }
 
-        private void Set_Menu_Cfg_Chart_LineSetting_AvgDelay_Click(object sender, EventArgs e)
+        private void Set_Menu_Cfg_Chart_LineSetting_AvgDelay_Click(object sender, EventArgs e)//平均延遲邊線顏色設定
         {
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
@@ -1252,7 +1252,7 @@ namespace NewPingTool
             }
         }
 
-        private void Set_Menu_Cfg_Chart_LineSetting_XLine_Click(object sender, EventArgs e)
+        private void Set_Menu_Cfg_Chart_LineSetting_XLine_Click(object sender, EventArgs e)//資料豎軸顏色設定
         {
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
@@ -1260,7 +1260,7 @@ namespace NewPingTool
             }
         }
 
-        private void Set_Menu_Cfg_Chart_LineSetting_YLine_Click(object sender, EventArgs e)
+        private void Set_Menu_Cfg_Chart_LineSetting_YLine_Click(object sender, EventArgs e)//資料橫軸顏色設定
         {
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
@@ -1396,6 +1396,19 @@ namespace NewPingTool
         {
             Form2 NewForm = new Form2(textBox1.Text);
             NewForm.Show(); //顯示Form2
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            var result = MessageBox.Show("使用前說明:\n由於目前該工具部分功能與程式碼(例:端口測試)還不夠完善，其所得測試結果僅供參考，不建議用於需要高精度或安全之工作環境，若仍然使用本工具所出現之任何事故，由於已事先聲明風險，則作者既不會負擔任何法律責任也不會提供任何賠償，經使用者閱讀後按下ok及代表已遵守目前的使用條款。", "使用前注意事項:",MessageBoxButtons.OKCancel,MessageBoxIcon.Asterisk);
+            if (result == DialogResult.OK)
+            {
+                
+            }
+            if (result == DialogResult.Cancel)
+            {
+                Close();
+            }
         }
     }
 }

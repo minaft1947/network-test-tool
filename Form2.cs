@@ -1,28 +1,25 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
 using System.Net;
-using System.Net.Http;
 using System.Net.Sockets;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web;
 using System.Windows.Forms;
 using static System.Windows.Forms.AxHost;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace NewPingTool
 {
     public partial class Form2 : Form
     {
+        int Form ;
+        int To ;
+        int StartPort;
+        int RunAmount;
+        int i = -1;
         public Form2(string IPaddRess)// Form2建構子
         {
             InitializeComponent();
             IPtextBox.Text = IPaddRess; //將IPtextBox.Text設定為從From1傳過來的資料
+            SetListView();
         }
         private void checkBox1_CheckedChanged(object sender, EventArgs e) //單端口如果打勾的時候
         {
@@ -37,132 +34,286 @@ namespace NewPingTool
             }
 
             //檢查另一個
-            if (checkBox2.Checked == true) //如果多端口勾著
-            {
-                checkBox2.Checked = false;
-                MultipleTextBox1.ReadOnly = true;//使多端口的文字框唯讀
-                MultipleTextBox2.ReadOnly = true;//使多端口的文字框唯讀
-                return;
-            }
+            //if (checkBox2.Checked == true) //如果多端口勾著
+            //{
+            //    checkBox2.Checked = false;
+            //    Multiple_Form_textbox.ReadOnly = true;//使多端口的文字框唯讀
+            //    Multiple_To_textbox.ReadOnly = true;//使多端口的文字框唯讀
+            //    return;
+            //}
         }
         private void checkBox2_CheckedChanged(object sender, EventArgs e) //多端口如果打勾的時候
         {
             //控制readonly屬性
             if (checkBox2.Checked == true)
             {
-                MultipleTextBox1.ReadOnly = false;
-                MultipleTextBox2.ReadOnly = false;
+                Multiple_Form_textbox.ReadOnly = false;
+                Multiple_To_textbox.ReadOnly = false;
             }
             if (checkBox2.Checked == false)
             {
-                MultipleTextBox1.ReadOnly = true;
-                MultipleTextBox2.ReadOnly = true;
+                Multiple_Form_textbox.ReadOnly = true;
+                Multiple_To_textbox.ReadOnly = true;
 
             }
 
 
-            if (checkBox1.Checked == true) //如果單端口勾著
-            {
-                checkBox1.Checked = false; //取消勾選
-                SinglePorttextBox.ReadOnly = true;
-                return;
-            }
+            //if (checkBox1.Checked == true) //如果單端口勾著
+            //{
+            //    checkBox1.Checked = false; //取消勾選
+            //    SinglePorttextBox.ReadOnly = true;
+            //    return;
+            //}
 
         }
         private void StartButton_Click(object sender, EventArgs e)
         {
+            if (checkBox1.Checked == true && checkBox2.Checked == true) //如果兩個選項同時勾選，則預設勾選單port。
+            {
+                checkBox2.Checked = false;
+                MessageBox.Show("兩種端口範圍一次只能選擇一種", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                label_state.Text = "請先確認範圍格式!";
+                return;
+            }
             if (checkBox1.Checked == true)
             {
-                if (string.IsNullOrWhiteSpace(SinglePorttextBox.Text) || !SinglePorttextBox.Text.All(char.IsDigit) || Convert.ToInt32(SinglePorttextBox.Text) <= 1)
+                //檢查單一端口號的文字框
+                if (string.IsNullOrWhiteSpace(SinglePorttextBox.Text) || !SinglePorttextBox.Text.All(char.IsDigit) || Convert.ToInt32(SinglePorttextBox.Text) < 1)
                 {
-                    MessageBox.Show("間格不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    SinglePorttextBox.Text = "格式錯誤!";
+                    label_state.Text = "請修正端口號碼錯誤!";
                     return;
                 }
 
-                if (PingHost(IPtextBox.Text, Convert.ToInt32(SinglePorttextBox.Text)) == true)
+                //檢查延遲變數的值
+                if (string.IsNullOrWhiteSpace(Delay_textBox.Text) || !Delay_textBox.Text.All(char.IsDigit) || Convert.ToInt32(Delay_textBox.Text) < 1)
                 {
-                    MessageBox.Show("目標:" + IPtextBox.Text + "\n端口: " + SinglePorttextBox.Text + "可以連通", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    label_state.Text = "請修正延遲格式錯誤!";
+                    return;
+                }
+
+                //修改狀態
+                label_state.Text = "正在執行單端口測試...";
+                label_state.Refresh();
+
+                //執行作業
+                if (SinglePingHost(IPtextBox.Text, Convert.ToInt32(SinglePorttextBox.Text), Convert.ToInt32(Delay_textBox.Text)) == true)
+                {
+                    //debug
+                    //MessageBox.Show("目標:" + IPtextBox.Text + "\n端口: " + SinglePorttextBox.Text + "可以連通", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    label_state.Text = "執行完成(成功!)";
+
                 }
                 else
                 {
-                    MessageBox.Show("目標:" + IPtextBox.Text + "\n端口: " + SinglePorttextBox.Text + "不可連通\n", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    //debug
+                    //MessageBox.Show("目標:" + IPtextBox.Text + "\n端口: " + SinglePorttextBox.Text + "不可連通\n" + "原因: ", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    label_state.Text = "執行完成(失敗!)";
+                    MultPingHost(IPtextBox.Text, Convert.ToInt32(SinglePorttextBox.Text), Convert.ToInt32(Delay_textBox.Text));
+                }
+            }
+            else if (checkBox2.Checked == true)//如果多端口
+            {
+                //檢查form textbox的端口號的文字框
+                if (string.IsNullOrWhiteSpace(Multiple_Form_textbox.Text) || !Multiple_Form_textbox.Text.All(char.IsDigit) || Convert.ToInt32(Multiple_Form_textbox.Text) < 1)
+                {
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    Multiple_Form_textbox.Text = "格式錯誤!"; //提示使用者哪一個文字盒錯誤
+                    label_state.Text = "請修正起始端口號碼錯誤!";
+                    return;
+                }
+                //檢查to textbox的端口號的文字框
+                if (string.IsNullOrWhiteSpace(Multiple_To_textbox.Text) || !Multiple_To_textbox.Text.All(char.IsDigit) || Convert.ToInt32(Multiple_To_textbox.Text) < 1)
+                {
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    Multiple_To_textbox.Text = "格式錯誤!";//提示使用者哪一個文字盒錯誤
+                    label_state.Text = "請修正結束端口號碼錯誤!";
+                    return;
+                }
+                //檢查延遲變數的值
+                if (string.IsNullOrWhiteSpace(Delay_textBox.Text) || !Delay_textBox.Text.All(char.IsDigit) || Convert.ToInt32(Delay_textBox.Text) < 1)
+                {
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    label_state.Text = "請修正延遲格式錯誤!";
+                    return;
+                }
+                label_state.Text = "準備執行多端口測試...";
+                label_state.Refresh();
+
+                //檢查完成，開始判斷form與to大小在執行，避免迴圈錯誤。
+                Form = Convert.ToInt32(Multiple_Form_textbox.Text);
+                To = Convert.ToInt32(Multiple_To_textbox.Text);
+                MuitTimer.Interval = Convert.ToInt32(Delay_textBox.Text);
+                if (Form <= To && checkBox2.Checked == true)
+                {
+                    RunAmount = Convert.ToInt32(Multiple_To_textbox.Text) - Convert.ToInt32(Multiple_Form_textbox.Text)+1; //當form比to低時 to減form=執行次數
+                    StartPort = Convert.ToInt32(Multiple_Form_textbox.Text); //起始端口
+                    i = 0;
+                    MuitTimer.Start();
+                }
+                else if (Form >= To && checkBox2.Checked == true)
+                {
+                    RunAmount = Convert.ToInt32(Multiple_Form_textbox.Text) - Convert.ToInt32(Multiple_To_textbox.Text)+1; //當to比form低時 to減form=執行次數
+                    StartPort = Convert.ToInt32(Multiple_To_textbox.Text); //起始端口
+                    i = 0;
+                    MuitTimerRef.Start();
                 }
             }
         }
-        public static bool PingHost(string OrIPAddress, int Port) //port測試函式 (用法參考於網路)
+        public bool SinglePingHost(string OrIPAddress, int Port, int Delay) //單一port測試函式 (用法參考於網路) v202307029
         {
+            //儲存ip位置
             IPAddress ipHost;
-            if (IPAddress.TryParse(OrIPAddress,out ipHost) == true)
-            {
-                
-            }
-            else
+
+            if (IPAddress.TryParse(OrIPAddress, out ipHost) == true)
             {
                 try
                 {
                     ipHost = DoGetHostEntry(OrIPAddress);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message);
                 }
             }
-
             TcpClient tcpScanner = new TcpClient();
             try
             {
-                tcpScanner.SendTimeout = 3000;
-                tcpScanner.ReceiveTimeout = 3000;
-                tcpScanner.Connect(ipHost, Port);
-
-                if (tcpScanner.Connected)
+                if (!tcpScanner.ConnectAsync(OrIPAddress, Port).Wait(Delay))
                 {
-                    MessageBox.Show("位置: " + OrIPAddress + "(" + ipHost + ")" + "\n" + "端口: " + Port + "狀態: 成功", "結果: ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("目標: " + OrIPAddress + "(" + ipHost + ")" + "\n端口: " + Port + "\n結果: 不可連通\n", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    AddSubItems(OrIPAddress.ToString(), Port, false, "");//紀錄
+                    tcpScanner.Close();
+                    tcpScanner.Dispose();
+
+                    return false;
                 }
                 else
                 {
-                    MessageBox.Show("位置: " + OrIPAddress + "(" + ipHost + ")" + "\n" + "端口: " + Port + "狀態: 失敗", "結果: ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("目標: " + OrIPAddress + "(" + ipHost + ")" + "\n端口: " + Port + "\n結果: 可以連通", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    AddSubItems(OrIPAddress.ToString(), Port, true, "");//紀錄
+                    tcpScanner.Close();
+                    tcpScanner.Dispose();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show("目標: " + OrIPAddress + "(" + ipHost + ")" + "\n端口: " + Port + "\n結果: 測試過程中存在意外\n" + "原因: " + ex.Message, "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                AddSubItems(OrIPAddress.ToString(), Port, false, ex.Message);//紀錄
                 return false;
             }
+        }
+        public void MultPingHost(string OrIPAddress, int Port, int Delay) //範圍port測試函式 (用法參考於網路) v202307029
+        {
+            //儲存ip位置
+            IPAddress ipHost;
 
-            //try
-            //{
-            //    using (var client = new TcpClient(OrIPAddress, Port))
-            //        client.ReceiveTimeout = 1000;
-            //        return true;
-            //}
-            //catch (SocketException ex)
-            //{
-            //    MessageBox.Show("Error pinging host:\n" + ex.Message + OrIPAddress + ":" + Port.ToString() + "");
-            //    return false;
-            //}
-            //catch (Exception ex2)
-            //{
-            //    MessageBox.Show(ex2.Message, "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    return false;
-            //}
+            if (IPAddress.TryParse(OrIPAddress, out ipHost) == true)//解析主機位置(如果今天填入的是網域)
+            {
+                try
+                {
+                    ipHost = DoGetHostEntry(OrIPAddress);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+            TcpClient tcpScanner = new TcpClient();
+            try
+            {
+                if (!tcpScanner.ConnectAsync(OrIPAddress, Port).Wait(Delay))
+                {
+                    AddSubItems(OrIPAddress.ToString(), Port, false, "等待回應超時");//紀錄
+                    tcpScanner.Close();
+                    tcpScanner.Dispose();
+                    return;
+                }
+                else
+                {
+                    AddSubItems(OrIPAddress.ToString(), Port, true, "該端口有服務正在監聽");//紀錄
+                    tcpScanner.Close();
+                    tcpScanner.Dispose();
+                }
+            }
+            catch (Exception ex)
+            {
+                AddSubItems(OrIPAddress.ToString(), Port, false, ex.Message);//紀錄
+                return;
+            }
+        }
+        public void AddSubItems(string IpaddressData, int port, bool result, string reason)
+        {
+            string ResultRepleace;
+            if (result == false)
+            {
+                ResultRepleace = result.ToString().Replace("False", "失敗");
+            }
+            else
+            {
+                ResultRepleace = result.ToString().Replace("True", "成功");
+            }
 
+            var Data_Item = new ListViewItem(DateTime.Now.ToString("HH:mm:ss.ff"));//時間
+            Data_Item.UseItemStyleForSubItems = false;
+            Data_Item.SubItems.Add(IpaddressData);//端口
+            Data_Item.SubItems.Add(port.ToString());//端口
+            Data_Item.SubItems.Add(ResultRepleace);//成敗
+            Data_Item.SubItems.Add(reason.ToString());//原因
+            MultData_listView.Items.Add(Data_Item);//新增
         }
         public static IPAddress DoGetHostEntry(string hostname)
         {
             IPAddress GetEdIp = null;
             IPHostEntry host = Dns.GetHostEntry(hostname);
 
-            Console.WriteLine($"GetHostEntry({hostname}) returns:");
+            //Console.WriteLine($"GetHostEntry({hostname}) returns:");
 
             foreach (IPAddress address in host.AddressList)
             {
-                GetEdIp = address;
+                //GetEdIp = address;
                 return address;
             }
-            
+
             return GetEdIp;
+        }
+        public void SetListView() //list view設定建立
+        {
+            //MultData_listView.UseItemStyleForSubItems = false;
+        }
+
+        private void MuitTimer_Tick(object sender, EventArgs e)//計時器
+        {
+            MultPingHost(IPtextBox.Text, StartPort, Convert.ToInt32(Delay_textBox.Text));
+            StartPort++; //每執行一次就將端口+1
+            i++; //每執行一次就將次數+1
+            label_state.Text = "(" + StartPort + ")count:" + RunAmount + "(" + i + ")";
+            //label_state.Text = "正在執行多端口測試(" + StartPort + ")";
+            label_state.Refresh();
+
+            if (i >= RunAmount)
+            {
+                MuitTimer.Stop();
+            }
+        }
+
+        private void MuitTimerRef_Tick(object sender, EventArgs e)
+        {
+            MultPingHost(IPtextBox.Text, StartPort, Convert.ToInt32(Delay_textBox.Text));
+            StartPort++; //每執行一次就將端口+1
+            i++; //每執行一次就將次數+1
+            label_state.Text = "(" + StartPort + ")count:" + RunAmount + "(" + i + ")";
+            //label_state.Text = "正在執行多端口測試(" + StartPort + ")";
+            label_state.Refresh();
+
+            if (i >= RunAmount)
+            {
+                MuitTimerRef.Stop();
+            }
         }
     }
 }
+
