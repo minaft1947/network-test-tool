@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
@@ -110,7 +111,6 @@ namespace NewPingTool
                     //debug
                     //MessageBox.Show("目標:" + IPtextBox.Text + "\n端口: " + SinglePorttextBox.Text + "不可連通\n" + "原因: ", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     label_state.Text = "執行完成(失敗!)";
-                    MultPingHost(IPtextBox.Text, Convert.ToInt32(SinglePorttextBox.Text), Convert.ToInt32(Delay_textBox.Text));
                 }
             }
             else if (checkBox2.Checked == true)//如果多端口
@@ -141,7 +141,7 @@ namespace NewPingTool
                 label_state.Text = "準備執行多端口測試...";
                 label_state.Refresh();
 
-                //檢查完成，開始判斷form與to大小在執行，避免迴圈錯誤。
+                //檢查完成，開始判斷form與to大小在執行，避免造成無法停止的錯誤。
                 Form = Convert.ToInt32(Multiple_Form_textbox.Text);
                 To = Convert.ToInt32(Multiple_To_textbox.Text);
                 MuitTimer.Interval = Convert.ToInt32(Delay_textBox.Text);
@@ -183,7 +183,7 @@ namespace NewPingTool
                 if (!tcpScanner.ConnectAsync(OrIPAddress, Port).Wait(Delay))
                 {
                     MessageBox.Show("目標: " + OrIPAddress + "(" + ipHost + ")" + "\n端口: " + Port + "\n結果: 不可連通\n", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    AddSubItems(OrIPAddress.ToString(), Port, false, "");//紀錄
+                    AddSubItems(OrIPAddress.ToString(), Port, false, "等待回應超時");//紀錄
                     tcpScanner.Close();
                     tcpScanner.Dispose();
 
@@ -192,7 +192,7 @@ namespace NewPingTool
                 else
                 {
                     MessageBox.Show("目標: " + OrIPAddress + "(" + ipHost + ")" + "\n端口: " + Port + "\n結果: 可以連通", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    AddSubItems(OrIPAddress.ToString(), Port, true, "");//紀錄
+                    AddSubItems(OrIPAddress.ToString(), Port, true, "有服務正在監聽該端口");//紀錄
                     tcpScanner.Close();
                     tcpScanner.Dispose();
                 }
@@ -250,19 +250,51 @@ namespace NewPingTool
             if (result == false)
             {
                 ResultRepleace = result.ToString().Replace("False", "失敗");
+                
             }
             else
             {
                 ResultRepleace = result.ToString().Replace("True", "成功");
             }
 
-            var Data_Item = new ListViewItem(DateTime.Now.ToString("HH:mm:ss.ff"));//時間
-            Data_Item.UseItemStyleForSubItems = false;
-            Data_Item.SubItems.Add(IpaddressData);//端口
-            Data_Item.SubItems.Add(port.ToString());//端口
-            Data_Item.SubItems.Add(ResultRepleace);//成敗
-            Data_Item.SubItems.Add(reason.ToString());//原因
-            MultData_listView.Items.Add(Data_Item);//新增
+            
+            //宣告新的物件
+            var Data_MainItem_Time = new ListViewItem();//時間
+            var Data_Item_Ipaddress = new ListViewItem.ListViewSubItem();//目標
+            var Data_Item_Port = new ListViewItem.ListViewSubItem();//端口
+            var Data_Item_Result = new ListViewItem.ListViewSubItem();//成敗
+            var Data_Item_reason = new ListViewItem.ListViewSubItem();//原因
+
+            //設定物件內容
+            Data_MainItem_Time.Text = (DateTime.Now.ToString("HH:mm:ss.ff"));
+            Data_Item_Ipaddress.Text = IpaddressData;//端口
+            Data_Item_Port.Text = port.ToString();//端口
+            Data_Item_Result.Text = ResultRepleace;//成敗
+            Data_Item_reason.Text = reason.ToString();//原因
+
+            //設定顏色與判斷
+            Data_MainItem_Time.UseItemStyleForSubItems = false;//取消強制所有子項目的顏色
+            Data_MainItem_Time.ForeColor = Color.Black;
+
+            if (Data_Item_Result.Text == "失敗")//如果成敗的string=失敗
+            {
+                Data_Item_Result.ForeColor = Color.Red; //將文字變成紅色
+            }
+            else if (Data_Item_Result.Text == "成功")
+            {
+                Data_Item_Result.ForeColor = Color.Lime;
+            }
+
+            //新增物品
+            MultData_listView.Items.Add(Data_MainItem_Time);//新增主要物品
+            Data_MainItem_Time.SubItems.Add(Data_Item_Ipaddress);//子物品
+            Data_MainItem_Time.SubItems.Add(Data_Item_Port);//子物品
+            Data_MainItem_Time.SubItems.Add(Data_Item_Result);//子物品
+            Data_MainItem_Time.SubItems.Add(Data_Item_reason);//子物品
+
+            //設置焦點
+            MultData_listView.EnsureVisible(MultData_listView.Items.Count - 1);
+
         }
         public static IPAddress DoGetHostEntry(string hostname)
         {

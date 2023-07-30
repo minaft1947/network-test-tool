@@ -28,7 +28,7 @@ namespace NewPingTool
         int timeout; //毫秒
         int Ticks; //執行間隔
         int PingFail = 0; //失敗次數計數器
-        int PingRun = 0;//成功次數計數器
+        int PingRun = -1;//成功次數計數器
         int TTL = 128; //存活時間
         int ScaleView_X = 8; //圖表 X軸 一次應該顯示幾個點
         int ScaleView_Y = 100; //圖表 Y軸 一次應該顯示幾個點
@@ -114,9 +114,9 @@ namespace NewPingTool
             toolTip13.SetToolTip(textBox12, "此處為由(設定之TTL)-(回傳的TTL)計算出經過的路由數量\n※該值僅供實驗性參考，若自行修改過TTL值則該參數完全不可信(在預設值128之外的情況下)\n※該值僅適用於IPV6協議，勾選強制使用IPV4不會改變此值。");
             toolTip14.SetToolTip(textBox11, "此處設定TTL，改變數字才會更新TTL的值。\n※每次經過1個路由TTL值都會被-1。\n※一旦TTL值為0路由將會丟棄封包，並回傳訊息。\n※該值僅適用於IPV4協議，在pingIPV6時勾選強制使用IPV4不會改變此值。\n※windows中預設為128，除非必要否則不建議隨意修改。");
             toolTip15.SetToolTip(button5, "此按鈕將會調用cmd中的ping指令來驗證目標ip位址是否存在或者其他資訊\n※該按鈕會受到強制ipv4 or ipv6選項影響\n※該按鈕會同步使用指定的延遲(timeout)\n※封包大小也會同步輸入的值\n※該按鈕調用之指令僅會顯示參考資訊。");
-            toolTip16.SetToolTip(SetRunTimerBox, "紀錄執行的時間，它會被清除按鈕重製。");
+            toolTip16.SetToolTip(RunTimerBox, "紀錄執行的時間，它會被清除按鈕重製。");
             toolTip17.SetToolTip(TextBox13, "此處可以更改封包的大小，預設為32，除非要使用測試否則不建議修改他。");
-            toolTip18.SetToolTip(RunTimerBox, "在使用計時器時設定持續執行的時間。");
+            toolTip18.SetToolTip(SetRunTimerBox, "在使用計時器時設定持續執行的時間。");
             toolTip.ToolTipTitle = "目標位址填入區:";
             toolTip2.ToolTipTitle = "執行間隔填入區:";
             toolTip3.ToolTipTitle = "執行次數填入區:";
@@ -1400,7 +1400,7 @@ namespace NewPingTool
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            var result = MessageBox.Show("使用前說明:\n由於目前該工具部分功能與程式碼(例:端口測試)還不夠完善，其所得測試結果僅供參考，不建議用於需要高精度或安全之工作環境，若仍然使用本工具所出現之任何事故，由於已事先聲明風險，則作者既不會負擔任何法律責任也不會提供任何賠償，經使用者閱讀後按下ok及代表已遵守目前的使用條款。", "使用前注意事項:",MessageBoxButtons.OKCancel,MessageBoxIcon.Asterisk);
+            var result = MessageBox.Show("使用前說明:\n由於目前該工具部分功能與程式碼(例:端口測試)還不夠完善，其所得測試結果僅供參考，不建議用於需要高精度或安全之工作環境，另外也不允許將該工具用做任何違反法律條例之操作，若仍然使用本工具所出現之任何事故，由於已事先聲明風險，作者既不會負擔任何法律責任也不會提供任何賠償，經使用者閱讀後按下\"確認\"即代表已遵守目前的使用條款。", "使用前注意事項:",MessageBoxButtons.OKCancel,MessageBoxIcon.Asterisk);
             if (result == DialogResult.OK)
             {
                 
