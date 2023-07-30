@@ -419,10 +419,6 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: PT";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    //ReNewTimer.Stop();
-                    //RunTimer.Stop();
-                    //SetRunTimer.Stop();
-                    //MessageBox.Show("指定的封包字節太大", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else if (r.Status == IPStatus.IcmpError)
                 {
@@ -659,11 +655,11 @@ namespace NewPingTool
                 RunTimer.Start();
                 SetRunTimer.Start();
             }
-            if (AutoClear)
+            if (AutoClear==true)
             {
                 button2_Click(e, e);
             }
-            if (AutoResetTime)
+            if (AutoResetTime==true)
             {
                 TimerRunSec = -1;
             }

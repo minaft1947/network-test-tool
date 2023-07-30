@@ -52,6 +52,7 @@
             this.fail_reason = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.MuitTimer = new System.Windows.Forms.Timer(this.components);
             this.MuitTimerRef = new System.Windows.Forms.Timer(this.components);
+            this.ClearButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // checkBox1
@@ -103,7 +104,7 @@
             this.StartButton.Location = new System.Drawing.Point(9, 162);
             this.StartButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.StartButton.Name = "StartButton";
-            this.StartButton.Size = new System.Drawing.Size(238, 35);
+            this.StartButton.Size = new System.Drawing.Size(118, 35);
             this.StartButton.TabIndex = 6;
             this.StartButton.Text = "開始測試";
             this.StartButton.UseVisualStyleBackColor = true;
@@ -246,6 +247,18 @@
             this.MuitTimerRef.Interval = 1000;
             this.MuitTimerRef.Tick += new System.EventHandler(this.MuitTimerRef_Tick);
             // 
+            // ClearButton
+            // 
+            this.ClearButton.Font = new System.Drawing.Font("新細明體", 12F);
+            this.ClearButton.Location = new System.Drawing.Point(131, 162);
+            this.ClearButton.Margin = new System.Windows.Forms.Padding(2);
+            this.ClearButton.Name = "ClearButton";
+            this.ClearButton.Size = new System.Drawing.Size(118, 35);
+            this.ClearButton.TabIndex = 17;
+            this.ClearButton.Text = "清除紀錄";
+            this.ClearButton.UseVisualStyleBackColor = true;
+            this.ClearButton.Click += new System.EventHandler(this.ClearButton_Click);
+            // 
             // Form2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -253,6 +266,7 @@
             this.AutoScroll = true;
             this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(833, 208);
+            this.Controls.Add(this.ClearButton);
             this.Controls.Add(this.MultData_listView);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.Delay_textBox);
@@ -298,5 +312,6 @@
         private System.Windows.Forms.ColumnHeader Ipaddress_Data;
         private System.Windows.Forms.Timer MuitTimer;
         private System.Windows.Forms.Timer MuitTimerRef;
+        private System.Windows.Forms.Button ClearButton;
     }
 }
