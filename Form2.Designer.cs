@@ -158,7 +158,7 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Form2";
-            this.Text = "端口測試";
+            this.Text = "本機端口測試";
             this.ResumeLayout(false);
             this.PerformLayout();
 
