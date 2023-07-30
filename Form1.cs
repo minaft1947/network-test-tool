@@ -29,8 +29,8 @@ namespace NewPingTool
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//成功次數計數器
         int TTL = 128; //存活時間
-        int ScaleView_X = 10; //圖表 X軸 一次應該顯示幾個點
-        int ScaleView_Y = 100; //圖表 Y軸 一次應該顯示幾個點
+        //int ScaleView_X = 10; //圖表 X軸 一次應該顯示幾個點
+        //int ScaleView_Y = 100; //圖表 Y軸 一次應該顯示幾個點
         long MaxMs = 0; //最大延遲
         long MinMs = 0; //最小延遲
         long NowMs = 0; //現在延遲
@@ -62,9 +62,9 @@ namespace NewPingTool
             chart1.Series[1].Points.AddXY(0.0, 0.0);
             //chart1.Series[2].Points.AddXY(0.0, 0.0); //在這裡新增會導致未開始時就出現一個紅點
             chartArea.AxisX.Minimum = 0.0;
-            chartArea.AxisY.Minimum = 0.0;
-            chartArea.AxisX.ScaleView.Size = ScaleView_X;
-            chartArea.AxisY.ScaleView.Size = ScaleView_Y;
+            chartArea.AxisY.Minimum = -1.0;
+            chartArea.AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            chartArea.AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
             chartArea.AxisX.Interval = 1.0;
             chartArea.AxisX.IntervalAutoMode = IntervalAutoMode.VariableCount;
             chartArea.AxisY.IntervalAutoMode = IntervalAutoMode.VariableCount;
@@ -74,9 +74,9 @@ namespace NewPingTool
             //listBox1.HorizontalScrollbar = true;
             //listBox1.HorizontalExtent = 1500;
             chartArea.AxisX.LineColor = Color.FromArgb(64, 64, 64, 64);
-            chartArea.AxisX.LineWidth = 1;
+            chartArea.AxisX.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
             chartArea.AxisY.LineColor = Color.FromArgb(64, 64, 64, 64);
-            chartArea.AxisY.LineWidth = 1;
+            chartArea.AxisY.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
             chartArea.AxisX.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chartArea.AxisX.MajorGrid.LineWidth = 1;
             chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
@@ -197,6 +197,9 @@ namespace NewPingTool
                 RunTimer.Stop();
                 SetRunTimer.Stop();
                 MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                label_state.Text = "請填入正確的IP格式!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
 
@@ -256,9 +259,9 @@ namespace NewPingTool
                     float A1 = r.RoundtripTime;//延遲資料的Y軸高度
                     chart1.Series[0].Points.AddXY(ms_X, A1);
                     //檢查焦點
-                    if (ms_X > ScaleView_X - 1)
+                    if (ms_X > Convert.ToInt32(Cfg_SetXPointsBox.Text))
                     {
-                        //chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - 1 ;
+                        chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - Convert.ToInt32(Cfg_SetXPointsBox.Text);
                     }
 
                     AvgMS += r.RoundtripTime;
@@ -278,7 +281,9 @@ namespace NewPingTool
                         int ttl = r.Options.Ttl;
                         textBox12.Text = Convert.ToString(num - ttl);
                     }
-                    
+                    label_state.Text = "作業進行中...(Success)";
+                    label_state.ForeColor = Color.Green;
+                    label_state.Refresh();
 
                 }
                 else if (r.Status == IPStatus.TimedOut)
@@ -292,6 +297,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: TOut";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (Tout)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.BadDestination)
                 {
@@ -304,10 +313,14 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: IPNULL";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業已終止... (IP_NULL)";
+                    label_state.ForeColor = Color.Red;
+                    label_state.Refresh();
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
                     MessageBox.Show("目標的網域或者IP並不存在，請複查並修正'IP位置'的文字中框的內容後重試。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
                 else if (r.Status == IPStatus.DestinationPortUnreachable)
                 {
@@ -319,7 +332,11 @@ namespace NewPingTool
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DPU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    label_state.Text = "作業進行中... (DPU)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
                     ms_X++;
+                    return;
                 }
                 else if (r.Status == IPStatus.DestinationNetworkUnreachable)
                 {
@@ -332,10 +349,14 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DNU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業已終止... (DNU)";
+                    label_state.ForeColor = Color.Red;
+                    label_state.Refresh();
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
-                    MessageBox.Show("目標的網域或者IP並不存在，請複查後重試。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("目標的網域或者IP並不存在，請複查並修正後重試。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
                 else if (r.Status == IPStatus.BadHeader)
                 {
@@ -348,10 +369,14 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: BH";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業已終止... (BH)";
+                    label_state.ForeColor = Color.Red;
+                    label_state.Refresh();
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
-                    MessageBox.Show("該例外理論上不應該發生。", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("該例外理論上不應該發生，如果您有設置本軟體外的設定，請先檢查修正後再重式。", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
                 else if (r.Status == IPStatus.BadOption)
                 {
@@ -364,10 +389,14 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: BO";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業已終止... (BO)";
+                    label_state.ForeColor = Color.Red;
+                    label_state.Refresh();
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
-                    MessageBox.Show("該例外理論上不應該發生。", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("該例外理論上不應該發生，如果您有設置本軟體外的設定，請先檢查修正後再重式。", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
                 else if (r.Status == IPStatus.BadRoute)
                 {
@@ -380,6 +409,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: BR";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (BR)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.DestinationPortUnreachable)
                 {
@@ -391,7 +424,11 @@ namespace NewPingTool
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DPU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    label_state.Text = "作業進行中... (DPU)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
                     ms_X++;
+                    return;
                 }
                 else if (r.Status == IPStatus.DestinationProtocolUnreachable)
                 {
@@ -401,9 +438,13 @@ namespace NewPingTool
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
-                    textBox12.Text = "錯誤: DPU";
+                    textBox12.Text = "錯誤: DPRU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (DPRU)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.DestinationUnreachable)
                 {
@@ -416,6 +457,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (DU)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.PacketTooBig)
                 {
@@ -428,6 +473,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: PT";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (PT)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.IcmpError)
                 {
@@ -440,6 +489,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: IE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (IE)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.HardwareError)
                 {
@@ -452,6 +505,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: HE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (HE)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.DestinationScopeMismatch)
                 {
@@ -464,6 +521,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DS";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (DS)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.SourceQuench)
                 {
@@ -476,6 +537,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DS";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (DS)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.Unknown)
                 {
@@ -487,7 +552,11 @@ namespace NewPingTool
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: Unknown";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    label_state.Text = "作業進行中... (Unknown)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
                     ms_X++;
+                    return;
                 }
                 else if (r.Status == IPStatus.DestinationProhibited)
                 {
@@ -500,6 +569,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DP";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (NULL)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.TimeExceeded)
                 {
@@ -512,6 +585,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: TE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (TE)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.TtlExpired)
                 {
@@ -524,6 +601,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: TE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (TE)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.TtlReassemblyTimeExceeded)
                 {
@@ -536,6 +617,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: TT";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (TT)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.UnrecognizedNextHeader)
                 {
@@ -548,6 +633,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: UNH";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (UNH)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.NoResources)
                 {
@@ -560,6 +649,10 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: NR";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (NR)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
+                    return;
                 }
                 else if (r.Status == IPStatus.DestinationHostUnreachable)
                 {
@@ -572,6 +665,9 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DHU";
                     chart1.Series[3].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (DHU)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
                     return;
                 }
                 else
@@ -585,6 +681,9 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: NULL";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
+                    label_state.Text = "作業進行中... (NULL)";
+                    label_state.ForeColor = Color.Salmon;
+                    label_state.Refresh();
                     return;
                 }
                 //如果當前延遲大於圖表的資料豎軸，那就將資料豎軸最大值提升到目前的延遲。
@@ -605,6 +704,9 @@ namespace NewPingTool
                     int num2 = Convert.ToInt32(textBox3.Text);
                     if (Run_Counter >= num2 && !UseTimer)
                     {
+                        label_state.Text = "作業完成!";
+                        label_state.ForeColor = Color.Green;
+                        label_state.Refresh();
                         ReNewTimer.Stop();
                         RunTimer.Stop();
                         Run_Counter = 0;
@@ -617,18 +719,13 @@ namespace NewPingTool
             }
             catch (Exception ex)
             {
-                //ms_X = 1;
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
                 ReNewTimer.Enabled = false;
-                //chart1.Series[0].Points.Clear();
-                //chart1.Series[1].Points.Clear();
-                //chart1.Series[2].Points.Clear();
-                //chart1.Series[0].Points.AddXY(0.0, 0.0);
-                //chart1.Series[1].Points.AddXY(0.0, 0.0);
-                //chart1.Series[2].Points.AddXY(0.0, 0.0);
-                //chart1.ChartAreas[0].AxisX.ScaleView.Position = 0.0;
+                label_state.Text = "遭遇致命錯誤，已終止測試作業。";
+                label_state.ForeColor = Color.Salmon;
+                label_state.Refresh();
                 MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤\n2.輸入了不是網域或ip的內容\n3.若有其他疑問可至DC尋找1947#1844詢問", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
@@ -695,6 +792,10 @@ namespace NewPingTool
             {
                 Data_Item_DontFragment.ForeColor = Color.Green;
             }
+            else if (Data_Item_DontFragment.Text == "無")
+            {
+                Data_Item_DontFragment.ForeColor = Color.DarkGray;
+            }
             //延遲區段顏色設置(再上色設定被勾選的情況下)
             if (Delay < 1 && LogsColor.Checked == true)//極低 ~0ms
             {
@@ -706,7 +807,7 @@ namespace NewPingTool
             }
             else if (Delay > Convert.ToInt32(Color_LowArea_High.Text) && Delay < Convert.ToInt32(Color_MediumArea_High.Text) && LogsColor.Checked == true)//中等 - 高於100 低於500
             {
-                Data_Item_Delay.ForeColor = Color.Gold;
+                Data_Item_Delay.ForeColor = Color.DarkGoldenrod;
             }
             else if (Delay > Convert.ToInt32(Color_MediumArea_High.Text) && Delay < Convert.ToInt32(Color_HighArea_High) && LogsColor.Checked == true)//高 - 高於500 低於1000
             {
@@ -749,18 +850,27 @@ namespace NewPingTool
             if (string.IsNullOrWhiteSpace(textBox2.Text) || !textBox2.Text.All(char.IsDigit) || Convert.ToInt32(textBox2.Text) <= 0)
             {
                 MessageBox.Show("間格不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                label_state.Text = "請修正間格輸入格式錯誤!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
             if (string.IsNullOrWhiteSpace(textBox5.Text) || !textBox5.Text.All(char.IsDigit) || Convert.ToInt32(textBox5.Text) <= 0)
             {
                 MessageBox.Show("等待回應時間不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "1000";
+                label_state.Text = "等待回應時間格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
             if (string.IsNullOrWhiteSpace(TextBox13.Text) || !TextBox13.Text.All(char.IsDigit) || Convert.ToInt32(TextBox13.Text) <= 0 || Convert.ToInt32(TextBox13.Text) > 65500)
             {
                 MessageBox.Show("封包大小不可以留空或者非數字或者小於0或大於65500", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "32";
+                label_state.Text = "封包大小格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
             else if (Convert.ToInt32(TextBox13.Text) > 32750)
@@ -772,18 +882,30 @@ namespace NewPingTool
             {
                 MessageBox.Show("填入的值不能非數字或者小於1!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Color_LowArea_High.Text = "100";
+
+                label_state.Text = "最低延遲界限值格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
             else if (string.IsNullOrWhiteSpace(Color_MediumArea_High.Text) || !Color_MediumArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Color_MediumArea_High.Text) < Convert.ToInt32(Color_LowArea_High.Text))
             {
                 MessageBox.Show("填入的值不能非數字或者小於低延遲區間的值!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Color_MediumArea_High.Text = (Convert.ToInt32(Color_LowArea_High.Text) + 250).ToString();
+
+                label_state.Text = "中等延遲界限值格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
             else if (string.IsNullOrWhiteSpace(Color_HighArea_High.Text) || !Color_HighArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Color_HighArea_High.Text) < Convert.ToInt32(Color_MediumArea_High.Text))
             {
                 MessageBox.Show("填入的值不能非數字或者小於低延遲區間的值!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Color_HighArea_High.Text = (Convert.ToInt32(Color_MediumArea_High.Text) + 250).ToString();
+
+                label_state.Text = "最高延遲界限格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
 
@@ -794,6 +916,10 @@ namespace NewPingTool
                 {
                     MessageBox.Show("執行時間不可留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     SetRunTimerBox.Text = "60";
+
+                    label_state.Text = "執行時間格式錯誤，已自動修正!";
+                    label_state.ForeColor = Color.Red;
+                    label_state.Refresh();
                     return;
                 }
                 Ticks = Convert.ToInt32(textBox2.Text);
@@ -837,8 +963,8 @@ namespace NewPingTool
             ReNewTimer.Interval = Ticks;
             RunTimer.Enabled = true;
             RunTimer.Interval = 1000;
-            ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
-            ScaleView_Y = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            //ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            //ScaleView_Y = Convert.ToInt32(Cfg_SetXPointsBox.Text);
 
             //啟動計時器
             ReNewTimer.Start();
@@ -913,6 +1039,9 @@ namespace NewPingTool
             //chart1.Series[2].Points.AddXY(0.0, 0.0);//在這裡新增會導致未開始時就出現一個紅點
             chart1.ChartAreas[0].AxisX.ScaleView.Position = 0.0;
             //chart1.ChartAreas[0].AxisY.ScaleView.Size = 100.0;
+            label_state.Text = "已清除紀錄資料!";
+            label_state.ForeColor = Color.RoyalBlue;
+            label_state.Refresh();
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -956,6 +1085,11 @@ namespace NewPingTool
                 MessageBox.Show("存活值(TTL)不得為空，也不建議填入小於10之值!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 TTL = 128;
                 textBox11.Text = "128";
+
+                label_state.Text = "TTL格式錯誤，已自動修正並暫停作業!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
+
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
@@ -977,17 +1111,29 @@ namespace NewPingTool
                 MessageBox.Show("請指定有效的延遲!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "999";
                 timeout = Convert.ToInt32(textBox5.Text);
+
+                label_state.Text = "延遲格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
             }
             else if (string.IsNullOrWhiteSpace(textBox1.Text) || textBox1.Text == "")
             {
                 MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox1.Text = "127.0.0.1";
+
+                label_state.Text = "IP格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
             }
             else if (Set_Menu_Cfg_ForceV4.Checked & Set_Menu_Cfg_ForceV6.Checked)
             {
                 Set_Menu_Cfg_ForceV4.Checked = false;
                 Set_Menu_Cfg_ForceV6.Checked = false;
                 MessageBox.Show("驗證用的輸出協議一次只能選擇一種，否則將以預設輸出!", "參數錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+
+                label_state.Text = "IP轉換協議設定錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
             }
             else if (Set_Menu_Cfg_ForceV4.Checked)
             {
@@ -1074,15 +1220,25 @@ namespace NewPingTool
                 Set_Menu_Cfg_RegularDelay.Checked = true;
                 textBox5.Text = "5000";
                 textBox5.ReadOnly = true;
+
+                label_state.Text = "已固定最大等待時間為5000!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else if (textBox5.Text != "5000")
             {
                 textBox5.Text = "5000";
+                label_state.Text = "已固定最大等待時間為5000!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
+                label_state.Text = "已取消固定!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1093,15 +1249,24 @@ namespace NewPingTool
                 Set_Menu_Cfg_RegularDelay.Checked = true;
                 textBox5.Text = "1000";
                 textBox5.ReadOnly = true;
+                label_state.Text = "已固定最大等待時間為1000!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else if (textBox5.Text != "1000")
             {
                 textBox5.Text = "1000";
+                label_state.Text = "已固定最大等待時間為1000!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
+                label_state.Text = "已取消固定!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1112,15 +1277,24 @@ namespace NewPingTool
                 Set_Menu_Cfg_RegularDelay.Checked = true;
                 textBox5.Text = "500";
                 textBox5.ReadOnly = true;
+                label_state.Text = "已固定最大等待時間為500!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else if (textBox5.Text != "500")
             {
                 textBox5.Text = "500";
+                label_state.Text = "已固定最大等待時間為500!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
+                label_state.Text = "已取消固定!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1131,15 +1305,24 @@ namespace NewPingTool
                 Set_Menu_Cfg_RegularDelay.Checked = true;
                 textBox5.Text = "300";
                 textBox5.ReadOnly = true;
+                label_state.Text = "已固定最大等待時間為300!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else if (textBox5.Text != "300")
             {
+                label_state.Text = "已固定最大等待時間為300!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
                 textBox5.Text = "300";
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
+                label_state.Text = "已取消固定!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1150,15 +1333,24 @@ namespace NewPingTool
                 Set_Menu_Cfg_RegularDelay.Checked = true;
                 textBox5.Text = "200";
                 textBox5.ReadOnly = true;
+                label_state.Text = "已固定最大等待時間為200!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else if (textBox5.Text != "200")
             {
+                label_state.Text = "已固定最大等待時間為200!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
                 textBox5.Text = "200";
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
+                label_state.Text = "已取消固定!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1169,13 +1361,22 @@ namespace NewPingTool
                 Set_Menu_Cfg_RegularDelay.Checked = true;
                 textBox5.Text = "100";
                 textBox5.ReadOnly = true;
+                label_state.Text = "已固定最大等待時間為100!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else if (textBox5.Text != "100")
             {
+                label_state.Text = "已固定最大等待時間為100!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
                 textBox5.Text = "100";
             }
             else
             {
+                label_state.Text = "已取消固定!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
             }
@@ -1188,15 +1389,24 @@ namespace NewPingTool
                 Set_Menu_Cfg_RegularDelay.Checked = true;
                 textBox5.Text = "50";
                 textBox5.ReadOnly = true;
+                label_state.Text = "已固定最大等待時間為50!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else if (textBox5.Text != "50")
             {
                 textBox5.Text = "50";
+                label_state.Text = "已固定最大等待時間為50!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
+                label_state.Text = "已取消固定!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1204,12 +1414,19 @@ namespace NewPingTool
         {
             Set_Menu_Cfg_RegularDelay.Checked = true;
             textBox5.ReadOnly = true;
+            label_state.Text = "已固定最大等待時間!";
+            label_state.ForeColor = Color.RoyalBlue;
+            label_state.Refresh();
         }
 
         private void Set_Menu_Cfg_RegularDelay_StopRegular_Click(object sender, EventArgs e)
         {
             Set_Menu_Cfg_RegularDelay.Checked = false;
             textBox5.ReadOnly = false;
+            Set_Menu_Cfg_RegularDelay.Checked = true;
+            label_state.Text = "已取消固定最大等待時間!";
+            label_state.ForeColor = Color.RoyalBlue;
+            label_state.Refresh();
         }
 
         private void Set_Menu_Cfg_TTL_Click(object sender, EventArgs e)
@@ -1218,12 +1435,21 @@ namespace NewPingTool
             {
                 textBox11.ReadOnly = false;
                 Set_Menu_Cfg_TTL.Checked = false;
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+                label_state.Text = "已取消固定TTL!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 textBox11.Text = "128";
                 textBox11.ReadOnly = true;
                 Set_Menu_Cfg_TTL.Checked = true;
+                Set_Menu_Cfg_RegularDelay.Checked = true;
+
+                label_state.Text = "已固定TTL為128!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1232,6 +1458,7 @@ namespace NewPingTool
             if (Set_Menu_Cfg_ForceV4.Checked)
             {
                 Set_Menu_Cfg_ForceV4.Checked = false;
+                Set_Menu_Cfg_RegularDelay.Checked = true;
                 return;
             }
             if (Set_Menu_Cfg_ForceV6.Checked)
@@ -1239,6 +1466,9 @@ namespace NewPingTool
                 Set_Menu_Cfg_ForceV6.Checked = false;
             }
             Set_Menu_Cfg_ForceV4.Checked = true;
+            label_state.Text = "已強制輸出IP格式為IPV4!";
+            label_state.ForeColor = Color.RoyalBlue;
+            label_state.Refresh();
         }
 
         private void Set_Menu_Cfg_ForceV6_Click(object sender, EventArgs e)
@@ -1253,6 +1483,9 @@ namespace NewPingTool
                 Set_Menu_Cfg_ForceV4.Checked = false;
             }
             Set_Menu_Cfg_ForceV6.Checked = true;
+            label_state.Text = "已強制輸出IP格式為IPV6!";
+            label_state.ForeColor = Color.RoyalBlue;
+            label_state.Refresh();
         }
 
         private void Set_Menu_Cfg_CanUnAsync_Click(object sender, EventArgs e)
@@ -1261,11 +1494,18 @@ namespace NewPingTool
             {
                 DF = false;
                 Set_Menu_Cfg_CanUnAsync.Checked = false;
+
+                label_state.Text = "已允許封包分割!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 DF = true;
                 Set_Menu_Cfg_CanUnAsync.Checked = true;
+                label_state.Text = "已禁止封包分割!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1303,6 +1543,10 @@ namespace NewPingTool
                 SetRunTimerBox.Text = "填入時間...";
                 textBox3.ReadOnly = true;
                 UseTimer = true;
+
+                label_state.Text = "已將執行模式從次數改為時間!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1319,6 +1563,9 @@ namespace NewPingTool
                 textBox3.ReadOnly = false;
                 SetRunTimerBox.Text = "目前以計數執行";
                 UseTimer = false;
+                label_state.Text = "已將執行模式從時間改為次數!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1331,6 +1578,9 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
+                label_state.Text = "作業完成!";
+                label_state.ForeColor = Color.Green;
+                label_state.Refresh();
             }
             RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
         }
@@ -1340,6 +1590,9 @@ namespace NewPingTool
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
+            label_state.Text = "偵測到時間設定更改，已自動暫停作業!";
+            label_state.ForeColor = Color.Goldenrod;
+            label_state.Refresh();
         }
 
         private void Set_Menu_Cfg_AutoClear_Click(object sender, EventArgs e)//自動清除資料
@@ -1348,11 +1601,18 @@ namespace NewPingTool
             {
                 Set_Menu_Cfg_InStart_AutoClear.Checked = false;
                 AutoClear = false;
+                label_state.Text = "已取消每次開始時自動清除!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 Set_Menu_Cfg_InStart_AutoClear.Checked = true;
                 AutoClear = true;
+
+                label_state.Text = "已設定每次開始時自動清除!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1362,11 +1622,17 @@ namespace NewPingTool
             {
                 Set_Menu_Cfg_InStart_AutoResetTime.Checked = false;
                 AutoResetTime = false;
+                label_state.Text = "已取消每次開始時自動重製經過時間!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 Set_Menu_Cfg_InStart_AutoResetTime.Checked = true;
                 AutoResetTime = true;
+                label_state.Text = "已設定每次開始時自動重製經過時間!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
 
@@ -1377,16 +1643,22 @@ namespace NewPingTool
             chart1.Series[0].Color = Color.FromArgb(255, 136, 236, 247);
             chart1.Series[1].Color = Color.FromArgb(255, 255, 192, 128);
             chart1.ChartAreas[0].AxisX.LineWidth = 1;
+            SetYThicknessBox.Text = "1";
             chart1.ChartAreas[0].AxisY.LineWidth = 1;
+            SetXThicknessBox.Text = "1";
             chart1.ChartAreas[0].AxisX.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
             chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = 1;
-            Cfg_SetXPointsBox.Text = "10";
-            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
-            Cfg_SetYPointsBox.Text = "100";
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            Cfg_SetYPointsBox.Text = "10";
+            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            Cfg_SetXPointsBox.Text = "100";
+            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
             MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+
+            label_state.Text = "圖表已恢復到預設值!";
+            label_state.ForeColor = Color.RoyalBlue;
+            label_state.Refresh();
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_Delay_Click(object sender, EventArgs e)//延遲標線顏色設定
@@ -1426,13 +1698,19 @@ namespace NewPingTool
             if (string.IsNullOrWhiteSpace(Cfg_SetXPointsBox.Text) || !Cfg_SetXPointsBox.Text.All(char.IsDigit) || Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 0)
             {
                 MessageBox.Show("圖表X軸數列值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                Cfg_SetXPointsBox.Text = "90";
+
+                label_state.Text = "圖表X軸資料格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
+
                 return;
             }
             if (Convert.ToInt32(Cfg_SetXPointsBox.Text) > 20)
             {
                 MessageBox.Show("不建議將圖表X軸數列設定為大於20個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
         }
 
         private void Cfg_SetYPointsBox_MouseLeave(object sender, EventArgs e)
@@ -1440,13 +1718,17 @@ namespace NewPingTool
             if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) || !Cfg_SetYPointsBox.Text.All(char.IsDigit) || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
             {
                 MessageBox.Show("圖表Y軸數列值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                Cfg_SetYPointsBox.Text = "90";
+                label_state.Text = "圖表Y軸資料格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
             if (Convert.ToInt32(Cfg_SetYPointsBox.Text) > 1000)
             {
                 MessageBox.Show("不建議將圖表Y軸數列設定為大於1000個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
         }
 
         private void SetYThicknessBox_MouseLeave(object sender, EventArgs e)
@@ -1455,13 +1737,16 @@ namespace NewPingTool
             {
                 MessageBox.Show("圖表Y軸數列粗細不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 SetYThicknessBox.Text = "1";
+                label_state.Text = "圖表Y軸資料格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
             if (Convert.ToInt32(SetYThicknessBox.Text) > 5)
             {
                 MessageBox.Show("不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
+            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
         }
 
         private void SetXThicknessBox_MouseLeave(object sender, EventArgs e)
@@ -1469,14 +1754,17 @@ namespace NewPingTool
             if (string.IsNullOrWhiteSpace(SetXThicknessBox.Text) || !SetXThicknessBox.Text.All(char.IsDigit) || Convert.ToInt32(SetXThicknessBox.Text) <= 0)
             {
                 MessageBox.Show("圖表X軸數列粗細設定不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                SetXThicknessBox.Text = "1";
+                SetYThicknessBox.Text = "1";
+                label_state.Text = "圖表X軸資料格式錯誤，已自動修正!";
+                label_state.ForeColor = Color.Red;
+                label_state.Refresh();
                 return;
             }
             if (Convert.ToInt32(SetXThicknessBox.Text) > 5)
             {
                 MessageBox.Show("不建議將圖表X軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
+            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_DataXLine_Click(object sender, EventArgs e)
@@ -1569,10 +1857,16 @@ namespace NewPingTool
             if(LogsColor.Checked ==false)
             {
                 LogsColor.Checked = true;
+                label_state.Text = "現在起記錄區的部分值將會被上色!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
             else
             {
                 LogsColor.Checked = false;
+                label_state.Text = "現在起記錄區的部分值將會保持黑色!";
+                label_state.ForeColor = Color.RoyalBlue;
+                label_state.Refresh();
             }
         }
     }
