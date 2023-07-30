@@ -28,16 +28,30 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.ListViewItem listViewItem2 = new System.Windows.Forms.ListViewItem("");
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form2));
             this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.checkBox2 = new System.Windows.Forms.CheckBox();
             this.SinglePorttextBox = new System.Windows.Forms.TextBox();
-            this.MultipleTextBox1 = new System.Windows.Forms.TextBox();
+            this.Multiple_Form_textbox = new System.Windows.Forms.TextBox();
             this.StartButton = new System.Windows.Forms.Button();
-            this.MultipleTextBox2 = new System.Windows.Forms.TextBox();
+            this.Multiple_To_textbox = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.IPtextBox = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label_state = new System.Windows.Forms.Label();
+            this.Delay_textBox = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.MultData_listView = new System.Windows.Forms.ListView();
+            this.time = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Ipaddress_Data = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.port = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.result = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.fail_reason = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.MuitTimer = new System.Windows.Forms.Timer(this.components);
+            this.MuitTimerRef = new System.Windows.Forms.Timer(this.components);
             this.SuspendLayout();
             // 
             // checkBox1
@@ -73,47 +87,43 @@
             this.SinglePorttextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.SinglePorttextBox.Name = "SinglePorttextBox";
             this.SinglePorttextBox.ReadOnly = true;
-            this.SinglePorttextBox.Size = new System.Drawing.Size(187, 31);
+            this.SinglePorttextBox.Size = new System.Drawing.Size(198, 27);
             this.SinglePorttextBox.TabIndex = 4;
             // 
-            // MultipleTextBox1
+            // Multiple_Form_textbox
             // 
-            this.MultipleTextBox1.Font = new System.Drawing.Font("新細明體", 12F);
-            this.MultipleTextBox1.Location = new System.Drawing.Point(129, 99);
-            this.MultipleTextBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.MultipleTextBox1.Name = "MultipleTextBox1";
-            this.MultipleTextBox1.ReadOnly = true;
-            this.MultipleTextBox1.Size = new System.Drawing.Size(75, 31);
-            this.MultipleTextBox1.TabIndex = 5;
+            this.Multiple_Form_textbox.Font = new System.Drawing.Font("新細明體", 12F);
+            this.Multiple_Form_textbox.Location = new System.Drawing.Point(97, 79);
+            this.Multiple_Form_textbox.Name = "Multiple_Form_textbox";
+            this.Multiple_Form_textbox.ReadOnly = true;
+            this.Multiple_Form_textbox.Size = new System.Drawing.Size(86, 27);
+            this.Multiple_Form_textbox.TabIndex = 5;
             // 
             // StartButton
             // 
             this.StartButton.Font = new System.Drawing.Font("新細明體", 12F);
-            this.StartButton.Location = new System.Drawing.Point(16, 140);
-            this.StartButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.StartButton.Location = new System.Drawing.Point(12, 175);
             this.StartButton.Name = "StartButton";
-            this.StartButton.Size = new System.Drawing.Size(301, 55);
+            this.StartButton.Size = new System.Drawing.Size(283, 44);
             this.StartButton.TabIndex = 6;
             this.StartButton.Text = "開始測試";
             this.StartButton.UseVisualStyleBackColor = true;
             this.StartButton.Click += new System.EventHandler(this.StartButton_Click);
             // 
-            // MultipleTextBox2
+            // Multiple_To_textbox
             // 
-            this.MultipleTextBox2.Font = new System.Drawing.Font("新細明體", 12F);
-            this.MultipleTextBox2.Location = new System.Drawing.Point(241, 99);
-            this.MultipleTextBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.MultipleTextBox2.Name = "MultipleTextBox2";
-            this.MultipleTextBox2.ReadOnly = true;
-            this.MultipleTextBox2.Size = new System.Drawing.Size(75, 31);
-            this.MultipleTextBox2.TabIndex = 7;
+            this.Multiple_To_textbox.Font = new System.Drawing.Font("新細明體", 12F);
+            this.Multiple_To_textbox.Location = new System.Drawing.Point(210, 79);
+            this.Multiple_To_textbox.Name = "Multiple_To_textbox";
+            this.Multiple_To_textbox.ReadOnly = true;
+            this.Multiple_To_textbox.Size = new System.Drawing.Size(85, 27);
+            this.Multiple_To_textbox.TabIndex = 7;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label1.Location = new System.Drawing.Point(213, 104);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(189, 86);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(19, 19);
             this.label1.TabIndex = 8;
@@ -136,22 +146,119 @@
             this.IPtextBox.Location = new System.Drawing.Point(97, 15);
             this.IPtextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.IPtextBox.Name = "IPtextBox";
-            this.IPtextBox.ReadOnly = true;
-            this.IPtextBox.Size = new System.Drawing.Size(219, 31);
+            this.IPtextBox.Size = new System.Drawing.Size(222, 27);
             this.IPtextBox.TabIndex = 10;
             this.IPtextBox.Text = "127.0.0.1";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("新細明體", 12F);
+            this.label3.Location = new System.Drawing.Point(12, 151);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(79, 16);
+            this.label3.TabIndex = 11;
+            this.label3.Text = "目前狀態: ";
+            // 
+            // label_state
+            // 
+            this.label_state.AutoSize = true;
+            this.label_state.Font = new System.Drawing.Font("新細明體", 12F);
+            this.label_state.Location = new System.Drawing.Point(97, 151);
+            this.label_state.Name = "label_state";
+            this.label_state.Size = new System.Drawing.Size(167, 16);
+            this.label_state.TabIndex = 12;
+            this.label_state.Text = "等待配置並開始作業....";
+            // 
+            // Delay_textBox
+            // 
+            this.Delay_textBox.Font = new System.Drawing.Font("新細明體", 12F);
+            this.Delay_textBox.Location = new System.Drawing.Point(89, 113);
+            this.Delay_textBox.Name = "Delay_textBox";
+            this.Delay_textBox.Size = new System.Drawing.Size(206, 27);
+            this.Delay_textBox.TabIndex = 14;
+            this.Delay_textBox.Text = "1000";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("新細明體", 12F);
+            this.label4.Location = new System.Drawing.Point(12, 116);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(75, 16);
+            this.label4.TabIndex = 15;
+            this.label4.Text = "等待時間:";
+            // 
+            // MultData_listView
+            // 
+            this.MultData_listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.time,
+            this.Ipaddress_Data,
+            this.port,
+            this.result,
+            this.fail_reason});
+            this.MultData_listView.Font = new System.Drawing.Font("新細明體", 12F);
+            this.MultData_listView.HideSelection = false;
+            this.MultData_listView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
+            listViewItem2});
+            this.MultData_listView.Location = new System.Drawing.Point(301, 12);
+            this.MultData_listView.Name = "MultData_listView";
+            this.MultData_listView.Size = new System.Drawing.Size(552, 207);
+            this.MultData_listView.TabIndex = 16;
+            this.MultData_listView.UseCompatibleStateImageBehavior = false;
+            this.MultData_listView.View = System.Windows.Forms.View.Details;
+            // 
+            // time
+            // 
+            this.time.Text = "時間";
+            this.time.Width = 110;
+            // 
+            // Ipaddress_Data
+            // 
+            this.Ipaddress_Data.Text = "目標";
+            this.Ipaddress_Data.Width = 120;
+            // 
+            // port
+            // 
+            this.port.Text = "端口";
+            // 
+            // result
+            // 
+            this.result.Text = "成敗";
+            // 
+            // fail_reason
+            // 
+            this.fail_reason.Text = "原因(如果有)";
+            this.fail_reason.Width = 200;
+            // 
+            // MuitTimer
+            // 
+            this.MuitTimer.Interval = 1000;
+            this.MuitTimer.Tick += new System.EventHandler(this.MuitTimer_Tick);
+            // 
+            // MuitTimerRef
+            // 
+            this.MuitTimerRef.Interval = 1000;
+            this.MuitTimerRef.Tick += new System.EventHandler(this.MuitTimerRef_Tick);
             // 
             // Form2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(340, 211);
+            this.AutoScroll = true;
+            this.AutoSize = true;
+            this.ClientSize = new System.Drawing.Size(865, 231);
+            this.Controls.Add(this.MultData_listView);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.Delay_textBox);
+            this.Controls.Add(this.label_state);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.IPtextBox);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.MultipleTextBox2);
+            this.Controls.Add(this.Multiple_To_textbox);
             this.Controls.Add(this.StartButton);
-            this.Controls.Add(this.MultipleTextBox1);
+            this.Controls.Add(this.Multiple_Form_textbox);
             this.Controls.Add(this.SinglePorttextBox);
             this.Controls.Add(this.checkBox2);
             this.Controls.Add(this.checkBox1);
@@ -169,11 +276,23 @@
         private System.Windows.Forms.CheckBox checkBox1;
         private System.Windows.Forms.CheckBox checkBox2;
         private System.Windows.Forms.TextBox SinglePorttextBox;
-        private System.Windows.Forms.TextBox MultipleTextBox1;
+        private System.Windows.Forms.TextBox Multiple_Form_textbox;
         private System.Windows.Forms.Button StartButton;
-        private System.Windows.Forms.TextBox MultipleTextBox2;
+        private System.Windows.Forms.TextBox Multiple_To_textbox;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox IPtextBox;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label_state;
+        private System.Windows.Forms.TextBox Delay_textBox;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.ListView MultData_listView;
+        private System.Windows.Forms.ColumnHeader time;
+        private System.Windows.Forms.ColumnHeader port;
+        private System.Windows.Forms.ColumnHeader result;
+        private System.Windows.Forms.ColumnHeader fail_reason;
+        private System.Windows.Forms.ColumnHeader Ipaddress_Data;
+        private System.Windows.Forms.Timer MuitTimer;
+        private System.Windows.Forms.Timer MuitTimerRef;
     }
 }
