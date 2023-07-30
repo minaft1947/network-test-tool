@@ -10,28 +10,26 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Linq;
 using System.Drawing;
-//using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace NewPingTool
 {
     public partial class Form1 : Form
     {
         //全域變數與設定
-        int TimerRunSec = 0;
         int RunIngTimer = 0;
         int Timer_s = 0; //計時器-秒
         int Timer_m = 0; //計時器-分鐘
         int Timer_h = 0; //計時器-小時
         int Timer_d = 0; //計時器-天
-        float A1 = 0; //x軸計數器
-        int ms_X = 0; //x軸座標
+        //float A1 = 0; //
+        int ms_X = 0; //x軸座標(ping的次數)
         int Run_Counter = 0; //執行計數器
         int timeout; //毫秒
         int Ticks; //執行間隔
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//成功次數計數器
         int TTL = 128; //存活時間
-        int ScaleView_X = 8; //圖表 X軸 一次應該顯示幾個點
+        int ScaleView_X = 10; //圖表 X軸 一次應該顯示幾個點
         int ScaleView_Y = 100; //圖表 Y軸 一次應該顯示幾個點
         long MaxMs = 0; //最大延遲
         long MinMs = 0; //最小延遲
@@ -44,7 +42,7 @@ namespace NewPingTool
         string data;
         string ip1; //內網v4
         string ip2; //內網v6
-        string CustomByte = string.Empty;
+        readonly string CustomByte = string.Empty;
         double AvgT = 0;
         double AvgMS;
         bool DF = false; //是否允許分割封包
@@ -62,7 +60,7 @@ namespace NewPingTool
             //Logs_listView.DoubleBuffered = true;
             chart1.Series[0].Points.AddXY(0.0, 0.0);
             chart1.Series[1].Points.AddXY(0.0, 0.0);
-            chart1.Series[2].Points.AddXY(0.0, 0.0);
+            //chart1.Series[2].Points.AddXY(0.0, 0.0); //在這裡新增會導致未開始時就出現一個紅點
             chartArea.AxisX.Minimum = 0.0;
             chartArea.AxisY.Minimum = 0.0;
             chartArea.AxisX.ScaleView.Size = ScaleView_X;
@@ -190,10 +188,20 @@ namespace NewPingTool
         }
         private void ReNewTimer_Tick(object sender, EventArgs e)
         {
+            //取得ipaddress
+            locate = textBox1.Text;
+            //檢查ip位置
+            if (string.IsNullOrWhiteSpace(textBox1.Text) || textBox1.Text == "")
+            {
+                ReNewTimer.Stop();
+                RunTimer.Stop();
+                SetRunTimer.Stop();
+                MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                return;
+            }
+
             try
             {
-                //取得ipaddress
-                locate = textBox1.Text;
                 //設定ping參數
                 PingOptions options = new PingOptions
                 {
@@ -203,81 +211,63 @@ namespace NewPingTool
                 //依照位元大小填入的數字，填入指定數量的字元並轉換
                 data = CustomByte.PadLeft(Convert.ToInt32(TextBox13.Text), 'a');
                 byte[] bytes = Encoding.ASCII.GetBytes(data);
-
-                //檢查ip位置
-                if (string.IsNullOrWhiteSpace(textBox1.Text) || textBox1.Text == "")
-                {
-                    ReNewTimer.Stop();
-                    RunTimer.Stop();
-                    SetRunTimer.Stop();
-                    MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                    return;
-                }
                 r = p.Send(locate, timeout, bytes, options);
                 if (r.Status == IPStatus.Success)
                 {
-                    string iPAddress = Convert.ToString(r.Address.MapToIPv4());
-                    string iPAddress2 = Convert.ToString(r.Address.MapToIPv6());
-                    string iPAddress3 = r.Address.ToString();
+                    //按照強制ipv4或v6輸出否則按照預設輸出
                     if (Set_Menu_Cfg_ForceV4.Checked)
                     {
-                        IPAddress = iPAddress;
+                        IPAddress = Convert.ToString(r.Address.MapToIPv4()); ;
                     }
                     else if (Set_Menu_Cfg_ForceV6.Checked)
                     {
-                        IPAddress = iPAddress2;
+                        IPAddress = Convert.ToString(r.Address.MapToIPv6());
                     }
                     else
                     {
-                        IPAddress = iPAddress3;
+                        IPAddress = r.Address.ToString();
                     }
+
+
+                    //避免將可能產生例外的直接輸出資訊到函式
                     string text = r.RoundtripTime.ToString();
-                    //if (r.Options == null)
-                    //{
-                    //    TtlDis = "TTL: Null ";
-                    //    DfDis = "分割封包: Null";
-                    //    PackSize = "封包大小:" + Encoding.ASCII.GetByteCount(data);
-                    //}
-                    //else
-                    //{
-                    //    TtlDis = "TTL: " + Convert.ToString(r.Options.Ttl);
-                    //    DfDis = "禁止分割: " + r.Options.DontFragment;
-                    //    PackSize = "位元組:" + Encoding.ASCII.GetByteCount(data);
-                    //}
-                    AddLogsItems(locate.ToString() + "(" + IPAddress + ")", r.RoundtripTime, Encoding.ASCII.GetByteCount(data), r.Options.Ttl, r.Options.DontFragment, "");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " ,回覆: [" + IPAddress + "]  ,延遲: " + text + "ms ," + TtlDis + " ," + DfDis + " ," + PackSize + "");
-                    textBox9.Text = Convert.ToString(PingRun);
-                    A1 = Convert.ToInt32(text);
-                    chart1.Series[0].Points.AddXY(ms_X, A1);
-                    if (ms_X > ScaleView_X)
+                    string Ipaddress = locate + "(" + IPAddress + ")";
+                    long DelayTime = r.RoundtripTime;
+                    int PackSize = Encoding.ASCII.GetByteCount(data);
+                    string TTL = string.Empty;
+                    string DF;
+                    if (r.Options == null) //如果TTL不符合協議則回傳
                     {
-                        chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - ScaleView_X;
+                        TTL = "無";
+                        DF = "無";
                     }
+                    else
+                    {
+                        TTL = r.Options.Ttl.ToString();
+                        DF = r.Options.DontFragment.ToString();
+                    }
+                    //成功次數與X軸+1
+                    PingRun++;
+                    ms_X++;
+
+                    AddLogsItems(Ipaddress, DelayTime, PackSize, TTL, DF, "");//輸出log
+                    textBox9.Text = Convert.ToString(PingRun);//顯示成功次數計數器
+
+                    float A1 = r.RoundtripTime;//延遲資料的Y軸高度
+                    chart1.Series[0].Points.AddXY(ms_X, A1);
+                    //檢查焦點
+                    if (ms_X > ScaleView_X - 1)
+                    {
+                        //chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - 1 ;
+                    }
+
                     AvgMS += r.RoundtripTime;
                     AvgT = AvgMS / ms_X;
                     chart1.Series[1].Points.AddXY(ms_X, AvgT);
                     textBox7.Text = Convert.ToString(AvgT.ToString("0.00")) + "ms";
-                    NowMs = r.RoundtripTime;
-                    if (MaxMs < NowMs)
-                    {
-                        MaxMs = NowMs;
-                        textBox6.Text = Convert.ToString(NowMs);
-                    }
-                    else if (textBox6.Text == "N/A")
-                    {
-                        MaxMs = NowMs;
-                        textBox6.Text = Convert.ToString(NowMs);
-                    }
-                    if (MinMs > NowMs)
-                    {
-                        MinMs = NowMs;
-                        textBox8.Text = Convert.ToString(NowMs);
-                    }
-                    else if (textBox8.Text == "N/A")
-                    {
-                        MinMs = NowMs;
-                        textBox8.Text = Convert.ToString(NowMs);
-                    }
+
+                    NowMs = r.RoundtripTime;//設定NowMs的值
+                    RefreshDelay(NowMs);//刷新延遲
                     if (r.Options == null)
                     {
                         textBox12.Text = "Ipv4Only";
@@ -288,32 +278,32 @@ namespace NewPingTool
                         int ttl = r.Options.Ttl;
                         textBox12.Text = Convert.ToString(num - ttl);
                     }
-                    PingRun++;
-                    ms_X++;
+                    
+
                 }
                 else if (r.Status == IPStatus.TimedOut)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "等待超時(失敗)");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "等待超時(失敗)");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 等待超時(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: TOut";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.BadDestination)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "無效的目標位址");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "無效的目標位址");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 無效的目標位址");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: IPNULL";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
@@ -321,27 +311,27 @@ namespace NewPingTool
                 }
                 else if (r.Status == IPStatus.DestinationPortUnreachable)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "目標端口擁塞");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標端口擁塞");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 目標端口擁塞(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DPU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationNetworkUnreachable)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "無法連接到目標的網域");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "無法連接到目標的網域");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 無法連接到目標的網域(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DNU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
@@ -349,15 +339,15 @@ namespace NewPingTool
                 }
                 else if (r.Status == IPStatus.BadHeader)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, " 封包標頭錯誤(失敗)");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", " 封包標頭錯誤(失敗)");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 封包標頭錯誤(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: BH";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
@@ -365,15 +355,15 @@ namespace NewPingTool
                 }
                 else if (r.Status == IPStatus.BadOption)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, " 封包要求的參數不正確");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", " 封包要求的參數不正確");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 封包要求的參數不正確(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: BO";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
@@ -381,228 +371,230 @@ namespace NewPingTool
                 }
                 else if (r.Status == IPStatus.BadRoute)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "相互之間路由通道不順");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "相互之間路由通道不順");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 相互之間路由通道不順(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: BR";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationPortUnreachable)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "目標主機之通訊埠無法使用");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標主機之通訊埠無法使用");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 目標主機之通訊埠無法使用(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DPU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationProtocolUnreachable)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "目標無法依相應的通訊協定回傳要求[IPV4 ONLY]");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標無法依相應的通訊協定回傳要求[IPV4 ONLY]");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 目標無法依相應的通訊協定回傳要求(失敗)[IPV4 ONLY]");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DPU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationUnreachable)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "失敗原因不明");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "失敗原因不明");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 失敗原因不明(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.PacketTooBig)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "封包字節數超過MTU協議限制");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "封包字節數超過MTU協議限制");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 封包字節數超過MTU協議限制(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: PT";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.IcmpError)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "ICMP通訊協議包含錯誤");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "ICMP通訊協議包含錯誤");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " ICMP通訊協議包含錯誤(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: IE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.HardwareError)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "硬體錯誤");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "硬體錯誤");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 硬體錯誤(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: HE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationScopeMismatch)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "封包目地與來源資訊不相符");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "封包目地與來源資訊不相符");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 封包目地與來源資訊不相符(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DS";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.SourceQuench)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "本機輸出緩存不足或者目標無法及時處理請求");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "本機輸出緩存不足或者目標無法及時處理請求");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 本機輸出緩存不足或者目標無法及時處理請求(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DS";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.Unknown)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "失敗原因不明");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "失敗原因不明");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 失敗原因不明(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: Unknown";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationProhibited)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "連線被防火牆或管理員拒絕[IPV6 ONLY]");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "連線被防火牆或管理員拒絕[IPV6 ONLY]");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 連線被防火牆或管理員拒絕(失敗)[IPV6 ONLY]");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DP";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.TimeExceeded)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "留存時間已為0，封包被遺棄");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "留存時間已為0，封包被遺棄");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 留存時間已為0，封包被遺棄(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: TE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.TtlExpired)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "留存時間已為0，封包被遺棄");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "留存時間已為0，封包被遺棄");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 留存時間已為0，封包被遺棄(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: TE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.TtlReassemblyTimeExceeded)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "封包分段傳輸超過60秒");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "封包分段傳輸超過60秒");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 封包分段傳輸超過60秒(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: TT";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.UnrecognizedNextHeader)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "目標無法處理帶有字定義標頭封包");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標無法處理帶有字定義標頭封包");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 目標無法處理帶有字定義標頭封包(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: UNH";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.NoResources)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, "本機或目標網路擁塞");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "本機或目標網路擁塞");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 本機或目標網路擁塞(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: NR";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationHostUnreachable)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, " 無法與目標建立連線(失敗)");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", " 無法與目標建立連線(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 無法與目標建立連線(失敗)");
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DHU";
                     chart1.Series[3].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                     return;
                 }
                 else
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, -1, false, " 沒有對應的異常可以解析，無法與目標建立通訊(失敗)");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", " 沒有對應的異常可以解析，無法與目標建立通訊(失敗)");
                     PingFail++;
                     PingRun++;
-                    ms_X++;
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 沒有對應的異常可以解析，無法與目標建立通訊(失敗)");
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: NULL";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
+                    ms_X++;
                     return;
                 }
-                //listBox1.SelectedIndex = listBox1.Items.Count - 1;
+                //如果當前延遲大於圖表的資料豎軸，那就將資料豎軸最大值提升到目前的延遲。
                 if (MaxMs > chart1.ChartAreas[0].AxisY.ScaleView.Size)
                 {
                     chart1.ChartAreas[0].AxisY.ScaleView.Size = MaxMs;
                 }
-                string text2 = "0";
+
+                //如果在執行次數填入-1
+                string text2 = "-1";
                 if (textBox3.Text == text2 || textBox3.Text == string.Empty)
                 {
                     Run_Counter++;
@@ -630,28 +622,55 @@ namespace NewPingTool
                 RunTimer.Stop();
                 SetRunTimer.Stop();
                 ReNewTimer.Enabled = false;
-                chart1.Series[0].Points.Clear();
-                chart1.Series[1].Points.Clear();
-                chart1.Series[2].Points.Clear();
-                chart1.Series[0].Points.AddXY(0.0, 0.0);
-                chart1.Series[1].Points.AddXY(0.0, 0.0);
-                chart1.Series[2].Points.AddXY(0.0, 0.0);
-                chart1.ChartAreas[0].AxisX.ScaleView.Position = 0.0;
+                //chart1.Series[0].Points.Clear();
+                //chart1.Series[1].Points.Clear();
+                //chart1.Series[2].Points.Clear();
+                //chart1.Series[0].Points.AddXY(0.0, 0.0);
+                //chart1.Series[1].Points.AddXY(0.0, 0.0);
+                //chart1.Series[2].Points.AddXY(0.0, 0.0);
+                //chart1.ChartAreas[0].AxisX.ScaleView.Position = 0.0;
                 MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤\n2.輸入了不是網域或ip的內容\n3.若有其他疑問可至DC尋找1947#1844詢問", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
-        public void AddLogsItems(string IPaddressData, long Delay, int Packsize, int TTL, bool DontFragment, string Reason)
+        public void RefreshDelay(long NowMs)
+        {
+            if (MaxMs < NowMs)//如果當前延遲大於最大延遲
+            {
+                MaxMs = NowMs;
+                textBox6.Text = Convert.ToString(NowMs);
+            }
+            else if (textBox6.Text == "N/A")//如果當前最大值是N/A
+            {
+                MaxMs = NowMs;
+                textBox6.Text = Convert.ToString(NowMs);
+            }
+            if (MinMs > NowMs)//如果最小延遲小於當前延遲
+            {
+                MinMs = NowMs;
+                textBox8.Text = Convert.ToString(NowMs);
+            }
+            else if (textBox8.Text == "N/A")//如果當前最小延遲是N/A
+            {
+                MinMs = NowMs;
+                textBox8.Text = Convert.ToString(NowMs);
+            }
+        }
+        public void AddLogsItems(string IPaddressData, long Delay, int Packsize, string TTL, string DontFragment, string Reason)
         {
             string DontFragmentRepleace;
             //文字替換處理
-            if (DontFragment == false)
+            if (DontFragment == "False")
             {
-                DontFragmentRepleace = DontFragment.ToString().Replace("False", "否");
+                DontFragmentRepleace = DontFragment.Replace("False", "否");
 
+            }
+            else if (DontFragment == "True")
+            {
+                DontFragmentRepleace = DontFragment.Replace("True", "是");
             }
             else
             {
-                DontFragmentRepleace = DontFragment.ToString().Replace("True", "是");
+                DontFragmentRepleace = DontFragment;
             }
 
 
@@ -676,26 +695,30 @@ namespace NewPingTool
             {
                 Data_Item_DontFragment.ForeColor = Color.Green;
             }
-            //延遲區段顏色設置
-            if (Delay == 0)//極低 0ms
+            //延遲區段顏色設置(再上色設定被勾選的情況下)
+            if (Delay < 1 && LogsColor.Checked == true)//極低 ~0ms
             {
-                Data_Item_Delay.ForeColor = Color.Blue;
+                Data_Item_Delay.ForeColor = Color.RoyalBlue;
             }
-            else if (Delay < 100 || Delay > 0)//低 - 低於100ms
+            else if (Delay < Convert.ToInt32(Color_LowArea_High.Text) && Delay > 0 && LogsColor.Checked == true)//低 - 低於100ms
             {
                 Data_Item_Delay.ForeColor = Color.Green;
             }
-            else if (Delay > 100 || Delay < 500)//中等 - 高於100 低於500
+            else if (Delay > Convert.ToInt32(Color_LowArea_High.Text) && Delay < Convert.ToInt32(Color_MediumArea_High.Text) && LogsColor.Checked == true)//中等 - 高於100 低於500
             {
-                Data_Item_Delay.ForeColor = Color.Yellow;
+                Data_Item_Delay.ForeColor = Color.Gold;
             }
-            else if (Delay > 300 || Delay < 1000)//高 - 高於500 低於1000
+            else if (Delay > Convert.ToInt32(Color_MediumArea_High.Text) && Delay < Convert.ToInt32(Color_HighArea_High) && LogsColor.Checked == true)//高 - 高於500 低於1000
             {
-                Data_Item_Delay.ForeColor = Color.Red;
+                Data_Item_Delay.ForeColor = Color.Salmon;
             }
-            else if (Delay > 1000) //極高 
+            else if (Delay > Convert.ToInt32(Color_HighArea_High.Text) && LogsColor.Checked == true) //極高 
             {
-                Data_Item_Delay.ForeColor = Color.DarkRed;
+                Data_Item_Delay.ForeColor = Color.Firebrick;
+            }
+            else
+            {
+                Data_Item_Delay.ForeColor = Color.Black;
             }
 
             //設定物件內容
@@ -718,7 +741,6 @@ namespace NewPingTool
 
             //設置焦點
             Logs_listView.EnsureVisible(Logs_listView.Items.Count - 1);
-
         }
 
         private void button1_Click(object sender, EventArgs e)//開始按鈕
@@ -741,12 +763,28 @@ namespace NewPingTool
                 textBox5.Text = "32";
                 return;
             }
-            else
+            else if (Convert.ToInt32(TextBox13.Text) > 32750)
             {
-                if (Convert.ToInt32(TextBox13.Text) > 32750)
-                {
-                    MessageBox.Show("封包大小不建議過大。\n※在ipv6中過大的封包可能會被自動捨棄。\n※在ipv4中過大的封包將會被自動分割傳送，若是標頭不正常或禁止分割傳輸超過MTU限制也會導致封包被捨棄。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                MessageBox.Show("封包大小不建議過大。\n※在ipv6中過大的封包可能會被自動捨棄。\n※在ipv4中過大的封包將會被自動分割傳送，若是標頭不正常或禁止分割傳輸超過MTU限制也會導致封包被捨棄。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+            if (string.IsNullOrWhiteSpace(Color_LowArea_High.Text) || !Color_LowArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Color_LowArea_High.Text) < 1)
+            {
+                MessageBox.Show("填入的值不能非數字或者小於1!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                Color_LowArea_High.Text = "100";
+                return;
+            }
+            else if (string.IsNullOrWhiteSpace(Color_MediumArea_High.Text) || !Color_MediumArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Color_MediumArea_High.Text) < Convert.ToInt32(Color_LowArea_High.Text))
+            {
+                MessageBox.Show("填入的值不能非數字或者小於低延遲區間的值!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                Color_MediumArea_High.Text = (Convert.ToInt32(Color_LowArea_High.Text) + 250).ToString();
+                return;
+            }
+            else if (string.IsNullOrWhiteSpace(Color_HighArea_High.Text) || !Color_HighArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Color_HighArea_High.Text) < Convert.ToInt32(Color_MediumArea_High.Text))
+            {
+                MessageBox.Show("填入的值不能非數字或者小於低延遲區間的值!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                Color_HighArea_High.Text = (Convert.ToInt32(Color_MediumArea_High.Text) + 250).ToString();
+                return;
             }
 
             //如果使用計時器執行
@@ -776,7 +814,10 @@ namespace NewPingTool
             //自動重製經過時間
             if (AutoResetTime == true)
             {
-                TimerRunSec = 0;
+                Timer_s = 0; //重製-秒
+                Timer_m = 0; //重製-分鐘
+                Timer_h = 0; //重製-小時
+                Timer_d = 0; //重製-天
             }
             //自動重製最高與最低延遲
             if (Set_Menu_Cfg_InStart_AutoResetDelayMs.Checked)
@@ -796,6 +837,8 @@ namespace NewPingTool
             ReNewTimer.Interval = Ticks;
             RunTimer.Enabled = true;
             RunTimer.Interval = 1000;
+            ScaleView_X = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            ScaleView_Y = Convert.ToInt32(Cfg_SetXPointsBox.Text);
 
             //啟動計時器
             ReNewTimer.Start();
@@ -835,18 +878,17 @@ namespace NewPingTool
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object sender, EventArgs e)//清除按鈕
         {
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
             ms_X = 0;
             Run_Counter = 0;
-            TimerRunSec = 0;
             AvgMS = 0.0;
             PingFail = 0;
             PingRun = 0;
-            TimerRunSec = 0;
+            //TimerRunSec = 0;
             Logs_listView.Items.Clear();
             textBox4.Text = "0";
             textBox6.Text = "N/A";
@@ -868,9 +910,9 @@ namespace NewPingTool
             chart1.Series[2].Points.Clear();
             chart1.Series[0].Points.AddXY(0.0, 0.0);
             chart1.Series[1].Points.AddXY(0.0, 0.0);
-            chart1.Series[2].Points.AddXY(0.0, 0.0);
+            //chart1.Series[2].Points.AddXY(0.0, 0.0);//在這裡新增會導致未開始時就出現一個紅點
             chart1.ChartAreas[0].AxisX.ScaleView.Position = 0.0;
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = 100.0;
+            //chart1.ChartAreas[0].AxisY.ScaleView.Size = 100.0;
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -1227,10 +1269,6 @@ namespace NewPingTool
             }
         }
 
-        private void RunTimerBox_TextChanged(object sender, EventArgs e)
-        {
-        }
-
         private void RunTimer_Tick(object sender, EventArgs e)
         {
             Timer_s++;
@@ -1286,7 +1324,6 @@ namespace NewPingTool
 
         private void SetRunTimer_Tick(object sender, EventArgs e)
         {
-            TimerRunSec++;
             RunIngTimer++;
             int num = Convert.ToInt32(SetRunTimerBox.Text);
             if (RunIngTimer >= num)
@@ -1524,6 +1561,18 @@ namespace NewPingTool
             if (result == DialogResult.Cancel)
             {
                 Close();
+            }
+        }
+
+        private void LogsColor_Click(object sender, EventArgs e)
+        {
+            if(LogsColor.Checked ==false)
+            {
+                LogsColor.Checked = true;
+            }
+            else
+            {
+                LogsColor.Checked = false;
             }
         }
     }

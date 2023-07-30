@@ -40,6 +40,8 @@ namespace NewPingTool
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label_state = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
             this.TextBox13 = new System.Windows.Forms.TextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.SetRunTimerBox = new System.Windows.Forms.TextBox();
@@ -74,6 +76,13 @@ namespace NewPingTool
             this.textBox2 = new System.Windows.Forms.TextBox();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.Logs_listView = new System.Windows.Forms.ListView();
+            this.Log_ReponseIPaddress = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Logs_Delay = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Logs_Packsize = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Logs_TTL = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Logs_DF = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Logs_Reason = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.ReNewTimer = new System.Windows.Forms.Timer(this.components);
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.MenuStrip1 = new System.Windows.Forms.MenuStrip();
@@ -133,35 +142,19 @@ namespace NewPingTool
             this.Tool_Menu_OutputLog_csv = new System.Windows.Forms.ToolStripMenuItem();
             this.PortTestTool_ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.紀錄ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.在紀錄時自動填入顏色ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.LogsColor = new System.Windows.Forms.ToolStripMenuItem();
             this.設定低延遲的區段ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.設定最低延遲的區段ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.Color_LowArea_Low = new System.Windows.Forms.ToolStripTextBox();
             this.設定低延遲最高值下方輸入ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.Color_LowArea_High = new System.Windows.Forms.ToolStripMenuItem();
+            this.Color_LowArea_High = new System.Windows.Forms.ToolStripTextBox();
             this.設定高延遲的區段ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem7 = new System.Windows.Forms.ToolStripMenuItem();
-            this.Color_MediumArea_Low = new System.Windows.Forms.ToolStripTextBox();
             this.toolStripMenuItem8 = new System.Windows.Forms.ToolStripMenuItem();
-            this.Color_MediumArea_High = new System.Windows.Forms.ToolStripMenuItem();
+            this.Color_MediumArea_High = new System.Windows.Forms.ToolStripTextBox();
             this.設定高延遲的區段ToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem12 = new System.Windows.Forms.ToolStripMenuItem();
-            this.Color_HighArea_Low = new System.Windows.Forms.ToolStripTextBox();
             this.toolStripMenuItem11 = new System.Windows.Forms.ToolStripMenuItem();
-            this.Color_HighArea_High = new System.Windows.Forms.ToolStripMenuItem();
-            this.設定PING失敗的顏色ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.Color_HighArea_High = new System.Windows.Forms.ToolStripTextBox();
             this.RunTimer = new System.Windows.Forms.Timer(this.components);
             this.SetRunTimer = new System.Windows.Forms.Timer(this.components);
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-            this.Logs_listView = new System.Windows.Forms.ListView();
-            this.Log_ReponseIPaddress = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.Logs_Delay = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.Logs_Packsize = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.Logs_TTL = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.Logs_DF = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.Logs_Reason = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.label14 = new System.Windows.Forms.Label();
-            this.label_state = new System.Windows.Forms.Label();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -196,7 +189,6 @@ namespace NewPingTool
             // 
             // chart1
             // 
-            this.chart1.AntiAliasing = System.Windows.Forms.DataVisualization.Charting.AntiAliasingStyles.Text;
             this.chart1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.chart1.BackHatchStyle = System.Windows.Forms.DataVisualization.Charting.ChartHatchStyle.BackwardDiagonal;
             this.chart1.BackImageTransparentColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -240,7 +232,8 @@ namespace NewPingTool
             series2.MarkerSize = 10;
             series2.Name = "MsAvg_Series";
             series3.ChartArea = "ChartArea1";
-            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Point;
+            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.FastPoint;
+            series3.CustomProperties = "IsXAxisQuantitative=True";
             series3.Legend = "Legend1";
             series3.LegendText = "ping失敗";
             series3.LegendToolTip = "本次嘗試ping失敗";
@@ -250,9 +243,10 @@ namespace NewPingTool
             this.chart1.Series.Add(series2);
             this.chart1.Series.Add(series3);
             this.chart1.Size = new System.Drawing.Size(685, 403);
-            this.chart1.TabIndex = 1;
+            this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
             this.chart1.TextAntiAliasingQuality = System.Windows.Forms.DataVisualization.Charting.TextAntiAliasingQuality.SystemDefault;
+            this.chart1.UseWaitCursor = true;
             // 
             // groupBox1
             // 
@@ -300,6 +294,30 @@ namespace NewPingTool
             this.groupBox1.TabIndex = 9;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "設置與輸出控制與回傳值";
+            // 
+            // label_state
+            // 
+            this.label_state.AutoSize = true;
+            this.label_state.Font = new System.Drawing.Font("新細明體", 12F);
+            this.label_state.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.label_state.Location = new System.Drawing.Point(467, 115);
+            this.label_state.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label_state.Name = "label_state";
+            this.label_state.Size = new System.Drawing.Size(163, 16);
+            this.label_state.TabIndex = 43;
+            this.label_state.Text = "等待配置並開始作業...";
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("新細明體", 12F);
+            this.label14.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.label14.Location = new System.Drawing.Point(389, 114);
+            this.label14.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(75, 16);
+            this.label14.TabIndex = 42;
+            this.label14.Text = "當前狀態:";
             // 
             // TextBox13
             // 
@@ -356,7 +374,6 @@ namespace NewPingTool
             this.RunTimerBox.Size = new System.Drawing.Size(139, 27);
             this.RunTimerBox.TabIndex = 37;
             this.RunTimerBox.Text = "N/A";
-            this.RunTimerBox.TextChanged += new System.EventHandler(this.RunTimerBox_TextChanged);
             // 
             // label11
             // 
@@ -656,7 +673,7 @@ namespace NewPingTool
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(109, 27);
             this.textBox2.TabIndex = 3;
-            this.textBox2.Text = "2000";
+            this.textBox2.Text = "1000";
             this.textBox2.TextAlignChanged += new System.EventHandler(this.textBox2_TextChanged);
             this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
             // 
@@ -686,6 +703,54 @@ namespace NewPingTool
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "記錄";
             // 
+            // Logs_listView
+            // 
+            this.Logs_listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.Log_ReponseIPaddress,
+            this.Logs_Delay,
+            this.Logs_Packsize,
+            this.Logs_TTL,
+            this.Logs_DF,
+            this.Logs_Reason});
+            this.Logs_listView.Font = new System.Drawing.Font("新細明體", 12F);
+            this.Logs_listView.HideSelection = false;
+            this.Logs_listView.Location = new System.Drawing.Point(6, 21);
+            this.Logs_listView.Name = "Logs_listView";
+            this.Logs_listView.Size = new System.Drawing.Size(675, 643);
+            this.Logs_listView.TabIndex = 1;
+            this.Logs_listView.UseCompatibleStateImageBehavior = false;
+            this.Logs_listView.View = System.Windows.Forms.View.Details;
+            // 
+            // Log_ReponseIPaddress
+            // 
+            this.Log_ReponseIPaddress.Text = "請求與回覆位址";
+            this.Log_ReponseIPaddress.Width = 150;
+            // 
+            // Logs_Delay
+            // 
+            this.Logs_Delay.Text = "延遲";
+            this.Logs_Delay.Width = 50;
+            // 
+            // Logs_Packsize
+            // 
+            this.Logs_Packsize.Text = "位元組";
+            this.Logs_Packsize.Width = 78;
+            // 
+            // Logs_TTL
+            // 
+            this.Logs_TTL.Text = "TTL";
+            this.Logs_TTL.Width = 40;
+            // 
+            // Logs_DF
+            // 
+            this.Logs_DF.Text = "禁止分割";
+            this.Logs_DF.Width = 98;
+            // 
+            // Logs_Reason
+            // 
+            this.Logs_Reason.Text = "失敗原因(如果有)";
+            this.Logs_Reason.Width = 184;
+            // 
             // ReNewTimer
             // 
             this.ReNewTimer.Interval = 1000;
@@ -697,7 +762,7 @@ namespace NewPingTool
             this.groupBox2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.groupBox2.Location = new System.Drawing.Point(-9, 16);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(6, 5);
+            this.groupBox2.Size = new System.Drawing.Size(6, 21);
             this.groupBox2.TabIndex = 10;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "圖表";
@@ -1008,7 +1073,7 @@ namespace NewPingTool
             this.Cfg_SetXPointsBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
             this.Cfg_SetXPointsBox.Name = "Cfg_SetXPointsBox";
             this.Cfg_SetXPointsBox.Size = new System.Drawing.Size(100, 23);
-            this.Cfg_SetXPointsBox.Text = "10";
+            this.Cfg_SetXPointsBox.Text = "50";
             this.Cfg_SetXPointsBox.MouseLeave += new System.EventHandler(this.Cfg_SetXPointsBox_MouseLeave);
             // 
             // Set_Menu_Cfg_Chart_SetYPoints
@@ -1032,7 +1097,7 @@ namespace NewPingTool
             this.Cfg_SetYPointsBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
             this.Cfg_SetYPointsBox.Name = "Cfg_SetYPointsBox";
             this.Cfg_SetYPointsBox.Size = new System.Drawing.Size(180, 23);
-            this.Cfg_SetYPointsBox.Text = "100";
+            this.Cfg_SetYPointsBox.Text = "10";
             this.Cfg_SetYPointsBox.MouseLeave += new System.EventHandler(this.Cfg_SetYPointsBox_MouseLeave);
             // 
             // Set_Menu_Cfg_Chart_LineSetting
@@ -1164,142 +1229,89 @@ namespace NewPingTool
             // 紀錄ToolStripMenuItem
             // 
             this.紀錄ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.在紀錄時自動填入顏色ToolStripMenuItem,
+            this.LogsColor,
             this.設定低延遲的區段ToolStripMenuItem,
             this.設定高延遲的區段ToolStripMenuItem,
-            this.設定高延遲的區段ToolStripMenuItem1,
-            this.設定PING失敗的顏色ToolStripMenuItem});
+            this.設定高延遲的區段ToolStripMenuItem1});
             this.紀錄ToolStripMenuItem.Name = "紀錄ToolStripMenuItem";
             this.紀錄ToolStripMenuItem.Size = new System.Drawing.Size(43, 20);
             this.紀錄ToolStripMenuItem.Text = "紀錄";
             // 
-            // 在紀錄時自動填入顏色ToolStripMenuItem
+            // LogsColor
             // 
-            this.在紀錄時自動填入顏色ToolStripMenuItem.Checked = true;
-            this.在紀錄時自動填入顏色ToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.在紀錄時自動填入顏色ToolStripMenuItem.Name = "在紀錄時自動填入顏色ToolStripMenuItem";
-            this.在紀錄時自動填入顏色ToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.在紀錄時自動填入顏色ToolStripMenuItem.Text = "在紀錄時自動填入顏色";
+            this.LogsColor.Name = "LogsColor";
+            this.LogsColor.Size = new System.Drawing.Size(194, 22);
+            this.LogsColor.Text = "在紀錄時自動填入顏色";
+            this.LogsColor.Click += new System.EventHandler(this.LogsColor_Click);
             // 
             // 設定低延遲的區段ToolStripMenuItem
             // 
             this.設定低延遲的區段ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.設定最低延遲的區段ToolStripMenuItem,
-            this.Color_LowArea_Low,
             this.設定低延遲最高值下方輸入ToolStripMenuItem,
             this.Color_LowArea_High});
             this.設定低延遲的區段ToolStripMenuItem.Name = "設定低延遲的區段ToolStripMenuItem";
             this.設定低延遲的區段ToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
             this.設定低延遲的區段ToolStripMenuItem.Text = "設定低延遲區段";
             // 
-            // 設定最低延遲的區段ToolStripMenuItem
-            // 
-            this.設定最低延遲的區段ToolStripMenuItem.Enabled = false;
-            this.設定最低延遲的區段ToolStripMenuItem.Name = "設定最低延遲的區段ToolStripMenuItem";
-            this.設定最低延遲的區段ToolStripMenuItem.Size = new System.Drawing.Size(262, 22);
-            this.設定最低延遲的區段ToolStripMenuItem.Text = "設定延遲最低(下方輸入)";
-            // 
-            // Color_LowArea_Low
-            // 
-            this.Color_LowArea_Low.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.Color_LowArea_Low.Name = "Color_LowArea_Low";
-            this.Color_LowArea_Low.Size = new System.Drawing.Size(202, 23);
-            this.Color_LowArea_Low.Text = "1";
-            // 
             // 設定低延遲最高值下方輸入ToolStripMenuItem
             // 
             this.設定低延遲最高值下方輸入ToolStripMenuItem.Enabled = false;
             this.設定低延遲最高值下方輸入ToolStripMenuItem.Name = "設定低延遲最高值下方輸入ToolStripMenuItem";
-            this.設定低延遲最高值下方輸入ToolStripMenuItem.Size = new System.Drawing.Size(262, 22);
+            this.設定低延遲最高值下方輸入ToolStripMenuItem.Size = new System.Drawing.Size(286, 22);
             this.設定低延遲最高值下方輸入ToolStripMenuItem.Text = "設定低延遲最高值(下方輸入)";
             // 
             // Color_LowArea_High
             // 
+            this.Color_LowArea_High.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
             this.Color_LowArea_High.Name = "Color_LowArea_High";
-            this.Color_LowArea_High.Size = new System.Drawing.Size(262, 22);
+            this.Color_LowArea_High.Size = new System.Drawing.Size(226, 23);
             this.Color_LowArea_High.Text = "100";
             // 
             // 設定高延遲的區段ToolStripMenuItem
             // 
             this.設定高延遲的區段ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem7,
-            this.Color_MediumArea_Low,
             this.toolStripMenuItem8,
             this.Color_MediumArea_High});
             this.設定高延遲的區段ToolStripMenuItem.Name = "設定高延遲的區段ToolStripMenuItem";
             this.設定高延遲的區段ToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
             this.設定高延遲的區段ToolStripMenuItem.Text = "設定中等延遲區段";
             // 
-            // toolStripMenuItem7
-            // 
-            this.toolStripMenuItem7.Enabled = false;
-            this.toolStripMenuItem7.Name = "toolStripMenuItem7";
-            this.toolStripMenuItem7.Size = new System.Drawing.Size(262, 22);
-            this.toolStripMenuItem7.Text = "設中等低延遲最低值(下方輸入)";
-            // 
-            // Color_MediumArea_Low
-            // 
-            this.Color_MediumArea_Low.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.Color_MediumArea_Low.Name = "Color_MediumArea_Low";
-            this.Color_MediumArea_Low.Size = new System.Drawing.Size(202, 23);
-            this.Color_MediumArea_Low.Text = "100";
-            // 
             // toolStripMenuItem8
             // 
             this.toolStripMenuItem8.Enabled = false;
             this.toolStripMenuItem8.Name = "toolStripMenuItem8";
-            this.toolStripMenuItem8.Size = new System.Drawing.Size(262, 22);
+            this.toolStripMenuItem8.Size = new System.Drawing.Size(286, 22);
             this.toolStripMenuItem8.Text = "設定中等延遲最高(下方輸入)";
             // 
             // Color_MediumArea_High
             // 
+            this.Color_MediumArea_High.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
             this.Color_MediumArea_High.Name = "Color_MediumArea_High";
-            this.Color_MediumArea_High.Size = new System.Drawing.Size(262, 22);
-            this.Color_MediumArea_High.Text = "500";
+            this.Color_MediumArea_High.Size = new System.Drawing.Size(226, 23);
+            this.Color_MediumArea_High.Text = "300";
             // 
             // 設定高延遲的區段ToolStripMenuItem1
             // 
             this.設定高延遲的區段ToolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem12,
-            this.Color_HighArea_Low,
             this.toolStripMenuItem11,
             this.Color_HighArea_High});
             this.設定高延遲的區段ToolStripMenuItem1.Name = "設定高延遲的區段ToolStripMenuItem1";
             this.設定高延遲的區段ToolStripMenuItem1.Size = new System.Drawing.Size(194, 22);
             this.設定高延遲的區段ToolStripMenuItem1.Text = "設定高延遲區段";
             // 
-            // toolStripMenuItem12
-            // 
-            this.toolStripMenuItem12.Enabled = false;
-            this.toolStripMenuItem12.Name = "toolStripMenuItem12";
-            this.toolStripMenuItem12.Size = new System.Drawing.Size(262, 22);
-            this.toolStripMenuItem12.Text = "設定延遲最低(下方輸入)";
-            // 
-            // Color_HighArea_Low
-            // 
-            this.Color_HighArea_Low.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.Color_HighArea_Low.Name = "Color_HighArea_Low";
-            this.Color_HighArea_Low.Size = new System.Drawing.Size(202, 23);
-            this.Color_HighArea_Low.Text = "500";
-            // 
             // toolStripMenuItem11
             // 
             this.toolStripMenuItem11.Enabled = false;
             this.toolStripMenuItem11.Name = "toolStripMenuItem11";
-            this.toolStripMenuItem11.Size = new System.Drawing.Size(262, 22);
+            this.toolStripMenuItem11.Size = new System.Drawing.Size(286, 22);
             this.toolStripMenuItem11.Text = "設定低延遲最高值(下方輸入)";
             // 
             // Color_HighArea_High
             // 
+            this.Color_HighArea_High.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
             this.Color_HighArea_High.Name = "Color_HighArea_High";
-            this.Color_HighArea_High.Size = new System.Drawing.Size(262, 22);
-            this.Color_HighArea_High.Text = "1000";
-            // 
-            // 設定PING失敗的顏色ToolStripMenuItem
-            // 
-            this.設定PING失敗的顏色ToolStripMenuItem.Name = "設定PING失敗的顏色ToolStripMenuItem";
-            this.設定PING失敗的顏色ToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.設定PING失敗的顏色ToolStripMenuItem.Text = "設定PING失敗的顏色";
+            this.Color_HighArea_High.Size = new System.Drawing.Size(226, 23);
+            this.Color_HighArea_High.Text = "500";
             // 
             // RunTimer
             // 
@@ -1315,75 +1327,6 @@ namespace NewPingTool
             // 
             this.colorDialog1.AnyColor = true;
             // 
-            // Logs_listView
-            // 
-            this.Logs_listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.Log_ReponseIPaddress,
-            this.Logs_Delay,
-            this.Logs_Packsize,
-            this.Logs_TTL,
-            this.Logs_DF,
-            this.Logs_Reason});
-            this.Logs_listView.Font = new System.Drawing.Font("新細明體", 11F);
-            this.Logs_listView.Location = new System.Drawing.Point(6, 21);
-            this.Logs_listView.Name = "Logs_listView";
-            this.Logs_listView.Size = new System.Drawing.Size(675, 643);
-            this.Logs_listView.TabIndex = 1;
-            this.Logs_listView.UseCompatibleStateImageBehavior = false;
-            this.Logs_listView.View = System.Windows.Forms.View.Details;
-            // 
-            // Log_ReponseIPaddress
-            // 
-            this.Log_ReponseIPaddress.Text = "請求與回覆位址";
-            this.Log_ReponseIPaddress.Width = 150;
-            // 
-            // Logs_Delay
-            // 
-            this.Logs_Delay.Text = "延遲";
-            this.Logs_Delay.Width = 50;
-            // 
-            // Logs_Packsize
-            // 
-            this.Logs_Packsize.Text = "字節大小";
-            this.Logs_Packsize.Width = 78;
-            // 
-            // Logs_TTL
-            // 
-            this.Logs_TTL.Text = "TTL";
-            this.Logs_TTL.Width = 40;
-            // 
-            // Logs_DF
-            // 
-            this.Logs_DF.Text = "禁止分割";
-            this.Logs_DF.Width = 98;
-            // 
-            // Logs_Reason
-            // 
-            this.Logs_Reason.Text = "失敗原因(如果有)";
-            this.Logs_Reason.Width = 184;
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("新細明體", 12F);
-            this.label14.Location = new System.Drawing.Point(389, 114);
-            this.label14.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(75, 16);
-            this.label14.TabIndex = 42;
-            this.label14.Text = "當前狀態:";
-            // 
-            // label_state
-            // 
-            this.label_state.AutoSize = true;
-            this.label_state.Font = new System.Drawing.Font("新細明體", 12F);
-            this.label_state.Location = new System.Drawing.Point(467, 115);
-            this.label_state.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label_state.Name = "label_state";
-            this.label_state.Size = new System.Drawing.Size(147, 16);
-            this.label_state.TabIndex = 43;
-            this.label_state.Text = "沒有任何作業執行...";
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -1394,7 +1337,6 @@ namespace NewPingTool
             this.Controls.Add(flowLayoutPanel1);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.MenuStrip1);
-            this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.MenuStrip1;
@@ -1516,23 +1458,13 @@ namespace NewPingTool
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.ToolStripMenuItem PortTestTool_ToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem 紀錄ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem 在紀錄時自動填入顏色ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem LogsColor;
         private System.Windows.Forms.ToolStripMenuItem 設定低延遲的區段ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem 設定最低延遲的區段ToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem 設定高延遲的區段ToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem 設定高延遲的區段ToolStripMenuItem1;
-        private System.Windows.Forms.ToolStripMenuItem 設定PING失敗的顏色ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripTextBox Color_LowArea_Low;
         private System.Windows.Forms.ToolStripMenuItem 設定低延遲最高值下方輸入ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem Color_LowArea_High;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem7;
-        private System.Windows.Forms.ToolStripTextBox Color_MediumArea_Low;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem8;
-        private System.Windows.Forms.ToolStripMenuItem Color_MediumArea_High;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem12;
-        private System.Windows.Forms.ToolStripTextBox Color_HighArea_Low;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem11;
-        private System.Windows.Forms.ToolStripMenuItem Color_HighArea_High;
         private System.Windows.Forms.ListView Logs_listView;
         private System.Windows.Forms.ColumnHeader Log_ReponseIPaddress;
         private System.Windows.Forms.ColumnHeader Logs_Delay;
@@ -1542,6 +1474,9 @@ namespace NewPingTool
         private System.Windows.Forms.ColumnHeader Logs_Reason;
         private System.Windows.Forms.Label label_state;
         private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.ToolStripTextBox Color_LowArea_High;
+        private System.Windows.Forms.ToolStripTextBox Color_MediumArea_High;
+        private System.Windows.Forms.ToolStripTextBox Color_HighArea_High;
     }
 }
 
