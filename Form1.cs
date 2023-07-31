@@ -300,7 +300,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (Tout)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.BadDestination)
                 {
@@ -320,7 +319,6 @@ namespace NewPingTool
                     RunTimer.Stop();
                     SetRunTimer.Stop();
                     MessageBox.Show("目標的網域或者IP並不存在，請複查並修正'IP位置'的文字中框的內容後重試。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
                 }
                 else if (r.Status == IPStatus.DestinationPortUnreachable)
                 {
@@ -336,7 +334,6 @@ namespace NewPingTool
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
                     ms_X++;
-                    return;
                 }
                 else if (r.Status == IPStatus.DestinationNetworkUnreachable)
                 {
@@ -356,7 +353,6 @@ namespace NewPingTool
                     RunTimer.Stop();
                     SetRunTimer.Stop();
                     MessageBox.Show("目標的網域或者IP並不存在，請複查並修正後重試。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
                 }
                 else if (r.Status == IPStatus.BadHeader)
                 {
@@ -376,7 +372,6 @@ namespace NewPingTool
                     RunTimer.Stop();
                     SetRunTimer.Stop();
                     MessageBox.Show("該例外理論上不應該發生，如果您有設置本軟體外的設定，請先檢查修正後再重式。", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
                 }
                 else if (r.Status == IPStatus.BadOption)
                 {
@@ -396,7 +391,6 @@ namespace NewPingTool
                     RunTimer.Stop();
                     SetRunTimer.Stop();
                     MessageBox.Show("該例外理論上不應該發生，如果您有設置本軟體外的設定，請先檢查修正後再重式。", "發生意外:", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
                 }
                 else if (r.Status == IPStatus.BadRoute)
                 {
@@ -412,7 +406,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (BR)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.DestinationPortUnreachable)
                 {
@@ -428,7 +421,6 @@ namespace NewPingTool
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
                     ms_X++;
-                    return;
                 }
                 else if (r.Status == IPStatus.DestinationProtocolUnreachable)
                 {
@@ -444,7 +436,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (DPRU)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.DestinationUnreachable)
                 {
@@ -460,7 +451,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (DU)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.PacketTooBig)
                 {
@@ -476,7 +466,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (PT)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.IcmpError)
                 {
@@ -492,7 +481,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (IE)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.HardwareError)
                 {
@@ -508,7 +496,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (HE)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.DestinationScopeMismatch)
                 {
@@ -524,7 +511,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (DS)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.SourceQuench)
                 {
@@ -540,7 +526,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (DS)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.Unknown)
                 {
@@ -556,7 +541,6 @@ namespace NewPingTool
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
                     ms_X++;
-                    return;
                 }
                 else if (r.Status == IPStatus.DestinationProhibited)
                 {
@@ -572,7 +556,7 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (NULL)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
+
                 }
                 else if (r.Status == IPStatus.TimeExceeded)
                 {
@@ -588,7 +572,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (TE)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.TtlExpired)
                 {
@@ -604,7 +587,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (TE)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.TtlReassemblyTimeExceeded)
                 {
@@ -620,7 +602,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (TT)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.UnrecognizedNextHeader)
                 {
@@ -636,7 +617,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (UNH)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else if (r.Status == IPStatus.NoResources)
                 {
@@ -652,7 +632,7 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (NR)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
+                    
                 }
                 else if (r.Status == IPStatus.DestinationHostUnreachable)
                 {
@@ -668,7 +648,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (DHU)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 else
                 {
@@ -684,7 +663,6 @@ namespace NewPingTool
                     label_state.Text = "作業進行中... (NULL)";
                     label_state.ForeColor = Color.Salmon;
                     label_state.Refresh();
-                    return;
                 }
                 //如果當前延遲大於圖表的資料豎軸，那就將資料豎軸最大值提升到目前的延遲。
                 if (MaxMs > chart1.ChartAreas[0].AxisY.ScaleView.Size)
@@ -719,6 +697,7 @@ namespace NewPingTool
             }
             catch (Exception ex)
             {
+                Run_Counter++;
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
@@ -767,7 +746,7 @@ namespace NewPingTool
             }
             else
             {
-                DontFragmentRepleace = DontFragment;
+                DontFragmentRepleace = DontFragment; //維持原樣
             }
 
 
@@ -801,15 +780,15 @@ namespace NewPingTool
             {
                 Data_Item_Delay.ForeColor = Color.RoyalBlue;
             }
-            else if (Delay < Convert.ToInt32(Color_LowArea_High.Text) && Delay > 0 && LogsColor.Checked == true)//低 - 低於100ms
+            else if (Delay < Convert.ToInt32(Color_LowArea_High.Text) && Delay > 0 && LogsColor.Checked == true)//低 - 
             {
                 Data_Item_Delay.ForeColor = Color.Green;
             }
-            else if (Delay > Convert.ToInt32(Color_LowArea_High.Text) && Delay < Convert.ToInt32(Color_MediumArea_High.Text) && LogsColor.Checked == true)//中等 - 高於100 低於500
+            else if (Delay > Convert.ToInt32(Color_LowArea_High.Text) && Delay < Convert.ToInt32(Color_MediumArea_High.Text) && LogsColor.Checked == true)//中等
             {
                 Data_Item_Delay.ForeColor = Color.DarkGoldenrod;
             }
-            else if (Delay > Convert.ToInt32(Color_MediumArea_High.Text) && Delay < Convert.ToInt32(Color_HighArea_High) && LogsColor.Checked == true)//高 - 高於500 低於1000
+            else if (Delay > Convert.ToInt32(Color_MediumArea_High.Text) && Delay < Convert.ToInt32(Color_HighArea_High) && LogsColor.Checked == true)//高
             {
                 Data_Item_Delay.ForeColor = Color.Salmon;
             }
@@ -817,7 +796,7 @@ namespace NewPingTool
             {
                 Data_Item_Delay.ForeColor = Color.Firebrick;
             }
-            else
+            else //未定義
             {
                 Data_Item_Delay.ForeColor = Color.Black;
             }
