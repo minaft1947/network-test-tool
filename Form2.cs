@@ -75,6 +75,13 @@ namespace NewPingTool
                 label_state.Text = "請先確認範圍格式!";
                 return;
             }
+            if (checkBox1.Checked == false && checkBox2.Checked == false) //如果兩個選項同時勾選，則預設勾選單port。
+            {
+                checkBox2.Checked = false;
+                MessageBox.Show("兩種端口範圍一次只能選擇一種", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                label_state.Text = "請先確認範圍格式!";
+                return;
+            }
             if (checkBox1.Checked == true)
             {
                 //檢查單一端口號的文字框
@@ -171,10 +178,14 @@ namespace NewPingTool
                 try
                 {
                     ipHost = DoGetHostEntry(OrIPAddress);
+                    if (ipHost == IPAddress.None)
+                    {
+                        ipHost = IPAddress.None;
+                    }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message);
+                    MessageBox.Show("在解析主機時發生意外:\n" + ex.Message);
                 }
             }
             TcpClient tcpScanner = new TcpClient();
@@ -301,20 +312,25 @@ namespace NewPingTool
             MultData_listView.EnsureVisible(MultData_listView.Items.Count - 1);
 
         }
-        public static IPAddress DoGetHostEntry(string hostname)
+        public static IPAddress DoGetHostEntry(string hostname)//取得主機位置
         {
             IPAddress GetEdIp = null;
-            IPHostEntry host = Dns.GetHostEntry(hostname);
-
-            //Console.WriteLine($"GetHostEntry({hostname}) returns:");
-
-            foreach (IPAddress address in host.AddressList)
+            try
             {
-                //GetEdIp = address;
-                return address;
-            }
+                IPHostEntry host = Dns.GetHostEntry(hostname);
 
+                //Console.WriteLine($"GetHostEntry({hostname}) returns:");
+
+                foreach (IPAddress address in host.AddressList)
+                {
+                    GetEdIp = address;
+                }
+                return GetEdIp;
+            }
+            catch
+            {
             return GetEdIp;
+            }
         }
         public void SetListView() //list view設定建立
         {

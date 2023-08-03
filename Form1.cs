@@ -973,8 +973,8 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
-                label_state.Text = "已停止做業!";
-                label_state.ForeColor = Color.Goldenrod;
+                label_state.Text = "已停止作業!";
+                label_state.ForeColor = Color.DarkGoldenrod;
                 label_state.Refresh();
             }
             else
@@ -987,7 +987,7 @@ namespace NewPingTool
                 PingFail = 0;
                 PingRun = 0;
                 label_state.Text = "已停止做業!";
-                label_state.ForeColor = Color.Goldenrod;
+                label_state.ForeColor = Color.DarkGoldenrod;
                 label_state.Refresh();
             }
         }
