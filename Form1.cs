@@ -952,6 +952,9 @@ namespace NewPingTool
 
         private void button4_Click(object sender, EventArgs e)
         {
+            label_state.Text = "已暫停作業!";
+            label_state.ForeColor = Color.DarkGoldenrod;
+            label_state.Refresh();
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
@@ -970,6 +973,9 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
+                label_state.Text = "已停止做業!";
+                label_state.ForeColor = Color.Goldenrod;
+                label_state.Refresh();
             }
             else
             {
@@ -980,6 +986,9 @@ namespace NewPingTool
                 AvgMS = 0.0;
                 PingFail = 0;
                 PingRun = 0;
+                label_state.Text = "已停止做業!";
+                label_state.ForeColor = Color.Goldenrod;
+                label_state.Refresh();
             }
         }
 
@@ -1025,6 +1034,9 @@ namespace NewPingTool
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
+            label_state.Text = "偵測到位置設定更改，已自動暫停作業!";
+            label_state.ForeColor = Color.Goldenrod;
+            label_state.Refresh();
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
@@ -1043,8 +1055,11 @@ namespace NewPingTool
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
             int.TryParse(textBox2.Text, out var result);
-            if (textBox2.Text == string.Empty || result == 0)
+            if (textBox2.Text == string.Empty || result == 0 && RunTimer.Enabled)
             {
+                label_state.Text = "偵測到間隔設定更改異常，\n已自動暫停作業!";
+                label_state.ForeColor = Color.Goldenrod;
+                label_state.Refresh();
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
@@ -1059,13 +1074,13 @@ namespace NewPingTool
         private void textBox11_TextChanged(object sender, EventArgs e)
         {
             int.TryParse(textBox11.Text, out var result);
-            if (textBox11.Text == string.Empty || result == 0)
+            if (textBox11.Text == string.Empty && RunTimer.Enabled || result == 0 && RunTimer.Enabled)
             {
                 MessageBox.Show("存活值(TTL)不得為空，也不建議填入小於10之值!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 TTL = 128;
                 textBox11.Text = "128";
 
-                label_state.Text = "TTL格式錯誤，已自動修正並暫停作業!";
+                label_state.Text = "TTL格式錯誤，\n已自動修正並暫停作業!";
                 label_state.ForeColor = Color.Red;
                 label_state.Refresh();
 
@@ -1091,7 +1106,7 @@ namespace NewPingTool
                 textBox5.Text = "999";
                 timeout = Convert.ToInt32(textBox5.Text);
 
-                label_state.Text = "延遲格式錯誤，已自動修正!";
+                label_state.Text = "延遲格式錯誤，\n已自動修正!";
                 label_state.ForeColor = Color.Red;
                 label_state.Refresh();
             }
@@ -1100,7 +1115,7 @@ namespace NewPingTool
                 MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox1.Text = "127.0.0.1";
 
-                label_state.Text = "IP格式錯誤，已自動修正!";
+                label_state.Text = "IP格式錯誤，\n已自動修正!";
                 label_state.ForeColor = Color.Red;
                 label_state.Refresh();
             }
@@ -1110,7 +1125,7 @@ namespace NewPingTool
                 Set_Menu_Cfg_ForceV6.Checked = false;
                 MessageBox.Show("驗證用的輸出協議一次只能選擇一種，否則將以預設輸出!", "參數錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
 
-                label_state.Text = "IP轉換協議設定錯誤，已自動修正!";
+                label_state.Text = "IP轉換協議設定錯誤，\n已自動修正!";
                 label_state.ForeColor = Color.Red;
                 label_state.Refresh();
             }
@@ -1569,7 +1584,7 @@ namespace NewPingTool
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
-            label_state.Text = "偵測到時間設定更改，已自動暫停作業!";
+            label_state.Text = "偵測到時間設定更改，\n已自動暫停作業!";
             label_state.ForeColor = Color.Goldenrod;
             label_state.Refresh();
         }
@@ -1820,15 +1835,15 @@ namespace NewPingTool
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            var result = MessageBox.Show("使用前說明:\n由於目前該工具部分功能與程式碼(例:端口測試)還不夠完善，其所得測試結果僅供參考，不建議用於需要高精度或安全之工作環境，另外也不允許將該工具用做任何違反法律條例之操作，若仍然使用本工具所出現之任何事故，由於已事先聲明風險，作者既不會負擔任何法律責任也不會提供任何賠償，經使用者閱讀後按下\"確認\"即代表已遵守目前的使用條款。", "使用前注意事項:", MessageBoxButtons.OKCancel, MessageBoxIcon.Asterisk);
-            if (result == DialogResult.OK)
-            {
+            //var result = MessageBox.Show("使用前說明:\n由於目前該工具部分功能與程式碼(例:端口測試)還不夠完善，其所得測試結果僅供參考，不建議用於需要高精度或安全之工作環境，另外也不允許將該工具用做任何違反法律條例之操作，若仍然使用本工具所出現之任何事故，由於已事先聲明風險，作者既不會負擔任何法律責任也不會提供任何賠償，經使用者閱讀後按下\"確認\"即代表已遵守目前的使用條款。", "使用前注意事項:", MessageBoxButtons.OKCancel, MessageBoxIcon.Asterisk);
+            //if (result == DialogResult.OK)
+            //{
 
-            }
-            if (result == DialogResult.Cancel)
-            {
-                Close();
-            }
+            //}
+            //if (result == DialogResult.Cancel)
+            //{
+            //    Close();
+            //}
         }
 
         private void LogsColor_Click(object sender, EventArgs e)
