@@ -47,6 +47,7 @@ namespace NewPingTool
         bool AutoResetTime = false;
         bool PointSummry = false;
         bool completed = false;
+        bool PrecisionDeviationTips = false;//經度偏差提示
         Color info = Color.RoyalBlue;
         Color Normal = Color.ForestGreen;
         Color Warn = Color.DarkGoldenrod;
@@ -980,6 +981,11 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
+            }
+            else if(textBox2.Text != "1000" && PrecisionDeviationTips == false)
+            {
+                MessageBox.Show("若是執行間格非1秒整(1000)，則執行時間與次數將會出現差值，如果要求精準的次數控制，那麼我不建議調整該數值。\n\n舉例: 理論上200毫秒間隔在1秒內只會執行5次ping，但實際上它可能是6次甚至7次，由於這是多計時器與程式碼執行阻塞的微小時間差導致，同時也有可能是邏輯漏洞，但是目前未發現解方。\n\n※在軟體每次重開後該提示都只會出現一次。","提示:",MessageBoxButtons.OK,MessageBoxIcon.Question);
+                PrecisionDeviationTips =true;
             }
             else
             {

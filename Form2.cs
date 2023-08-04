@@ -134,7 +134,7 @@ namespace NewPingTool
                 {
                     //debug
                     //MessageBox.Show("目標:" + IPtextBox.Text + "\n端口: " + SinglePorttextBox.Text + "可以連通", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    Status_Bar_FunctionReturn.Text = "錯誤: 結果: 執行完成(成功!)";
+                    Status_Bar_FunctionReturn.Text = "結果: 執行完成(成功!)";
                     Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
                     Status_Bar_Button.Text = "動作: 開始按鈕執行完成!";
                     Status_Bar_RunStatus.Text = "執行狀態: 結束!";

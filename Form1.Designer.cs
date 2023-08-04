@@ -208,7 +208,7 @@ namespace NewPingTool
             this.groupBox4.Controls.Add(this.chart1);
             this.groupBox4.Location = new System.Drawing.Point(3, 3);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(697, 445);
+            this.groupBox4.Size = new System.Drawing.Size(697, 447);
             this.groupBox4.TabIndex = 12;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "圖表";
@@ -268,7 +268,7 @@ namespace NewPingTool
             this.chart1.Series.Add(series1);
             this.chart1.Series.Add(series2);
             this.chart1.Series.Add(series3);
-            this.chart1.Size = new System.Drawing.Size(685, 403);
+            this.chart1.Size = new System.Drawing.Size(685, 405);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
             this.chart1.UseWaitCursor = true;
@@ -309,7 +309,7 @@ namespace NewPingTool
             this.groupBox1.Controls.Add(this.button2);
             this.groupBox1.Controls.Add(this.textBox2);
             this.groupBox1.Controls.Add(this.textBox1);
-            this.groupBox1.Location = new System.Drawing.Point(2, 453);
+            this.groupBox1.Location = new System.Drawing.Point(2, 455);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
@@ -698,7 +698,7 @@ namespace NewPingTool
             this.groupBox3.Location = new System.Drawing.Point(706, 3);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.groupBox3.Size = new System.Drawing.Size(721, 674);
+            this.groupBox3.Size = new System.Drawing.Size(721, 669);
             this.groupBox3.TabIndex = 11;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "記錄";
@@ -719,7 +719,7 @@ namespace NewPingTool
             listViewItem2});
             this.Logs_listView.Location = new System.Drawing.Point(6, 21);
             this.Logs_listView.Name = "Logs_listView";
-            this.Logs_listView.Size = new System.Drawing.Size(709, 643);
+            this.Logs_listView.Size = new System.Drawing.Size(709, 642);
             this.Logs_listView.TabIndex = 1;
             this.Logs_listView.UseCompatibleStateImageBehavior = false;
             this.Logs_listView.View = System.Windows.Forms.View.Details;
