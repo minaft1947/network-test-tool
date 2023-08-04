@@ -10,6 +10,8 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Linq;
 using System.Drawing;
+using ChartArea = System.Windows.Forms.DataVisualization.Charting.ChartArea; //強調引用
+using IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode; //強調引用
 
 namespace NewPingTool
 {
@@ -21,7 +23,6 @@ namespace NewPingTool
         int Timer_m = 0; //計時器-分鐘
         int Timer_h = 0; //計時器-小時
         int Timer_d = 0; //計時器-天
-        //float A1 = 0; //
         int ms_X = 0; //x軸座標(ping的次數)
         int Run_Counter = 0; //執行計數器
         int timeout; //毫秒
@@ -29,16 +30,11 @@ namespace NewPingTool
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//成功次數計數器
         int TTL = 128; //存活時間
-        //int ScaleView_X = 10; //圖表 X軸 一次應該顯示幾個點
-        //int ScaleView_Y = 100; //圖表 Y軸 一次應該顯示幾個點
         long MaxMs = 0; //最大延遲
         long MinMs = 0; //最小延遲
         long NowMs = 0; //現在延遲
         string locate;//目標位置
         string IPAddress; //顯示用目標位置
-        //string DfDis; //用於ipv6時分割封包旗標返回null時顯示內容
-        //string TtlDis;//用於ipv6時ttl值回傳null時顯示內容
-        //string PackSize; //用於回傳封包大小的字串
         string data;
         string ip1; //內網v4
         string ip2; //內網v6
@@ -50,6 +46,12 @@ namespace NewPingTool
         bool AutoClear = false;
         bool AutoResetTime = false;
         bool PointSummry = false;
+        bool completed = false;
+        Color info = Color.RoyalBlue;
+        Color Normal = Color.ForestGreen;
+        Color Warn = Color.DarkGoldenrod;
+        Color Error = Color.Crimson;
+        Color SeriousError = Color.DarkRed;
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
@@ -71,8 +73,6 @@ namespace NewPingTool
             chartArea.AxisX.ScrollBar.ButtonStyle = ScrollBarButtonStyles.None;
             chartArea.AxisY.ScrollBar.ButtonStyle = ScrollBarButtonStyles.None;
             chart1.ChartAreas[0] = chartArea;
-            //listBox1.HorizontalScrollbar = true;
-            //listBox1.HorizontalExtent = 1500;
             chartArea.AxisX.LineColor = Color.FromArgb(64, 64, 64, 64);
             chartArea.AxisX.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
             chartArea.AxisY.LineColor = Color.FromArgb(64, 64, 64, 64);
@@ -185,6 +185,8 @@ namespace NewPingTool
             toolTip14.AutoPopDelay = 600000;
             toolTip15.AutoPopDelay = 600000;
             toolTip16.AutoPopDelay = 600000;
+            Logs_listView.Items.Clear();//清除開發範例用之item
+            ChangeStatus("當前沒有任何作業正在執行!", info, "空閒中...", info);//狀態列更新
         }
         private void ReNewTimer_Tick(object sender, EventArgs e)
         {
@@ -197,9 +199,7 @@ namespace NewPingTool
                 RunTimer.Stop();
                 SetRunTimer.Stop();
                 MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                label_state.Text = "請填入正確的IP格式!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("測試作業被中斷!", Warn, "請更換或修正IP位置，因為該目標不可通!", Error);
                 return;
             }
 
@@ -258,12 +258,12 @@ namespace NewPingTool
 
                     float A1 = r.RoundtripTime;//延遲資料的Y軸高度
                     chart1.Series[0].Points.AddXY(ms_X, A1);
-                    //檢查焦點
+                    //檢查並更新焦點
                     if (ms_X > Convert.ToInt32(Cfg_SetXPointsBox.Text))
                     {
                         chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - Convert.ToInt32(Cfg_SetXPointsBox.Text);
                     }
-
+                    //計算平均值
                     AvgMS += r.RoundtripTime;
                     AvgT = AvgMS / ms_X;
                     chart1.Series[1].Points.AddXY(ms_X, AvgT);
@@ -281,14 +281,12 @@ namespace NewPingTool
                         int ttl = r.Options.Ttl;
                         textBox12.Text = Convert.ToString(num - ttl);
                     }
-                    label_state.Text = "作業進行中...(Success)";
-                    label_state.ForeColor = Color.Green;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "成功...", Normal);
 
                 }
                 else if (r.Status == IPStatus.TimedOut)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "等待超時(失敗)");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "等待回應超時");
                     //listBox1.Items.Add("請求: " + locate.ToString() + " 等待超時(失敗)");
                     PingFail++;
                     PingRun++;
@@ -297,9 +295,7 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: TOut";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (Tout)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "等待超時，失敗...(Tout)。", Error);
                 }
                 else if (r.Status == IPStatus.BadDestination)
                 {
@@ -312,9 +308,7 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: IPNULL";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業已終止... (IP_NULL)";
-                    label_state.ForeColor = Color.Red;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業因為意外而終止!", Warn, "無效的目標位址，嚴重失敗...(IP_NULL)。", SeriousError );
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
@@ -323,22 +317,17 @@ namespace NewPingTool
                 else if (r.Status == IPStatus.DestinationPortUnreachable)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標端口擁塞");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 目標端口擁塞(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DPU";
-                    chart1.Series[2].Points.AddXY(ms_X, 1.0);
-                    label_state.Text = "作業進行中... (DPU)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "目標端口擁塞，失敗...(DPU)。", Error);
                     ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationNetworkUnreachable)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "無法連接到目標的網域");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 無法連接到目標的網域(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -346,18 +335,16 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DNU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業已終止... (DNU)";
-                    label_state.ForeColor = Color.Red;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業因為意外而終止!", Warn, "無法連接到目標的網域，嚴重失敗...(DNU)。", SeriousError);
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
+                    if (ms_X > Convert.ToInt32(Cfg_SetXPointsBox.Text))
                     MessageBox.Show("目標的網域或者IP並不存在，請複查並修正後重試。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else if (r.Status == IPStatus.BadHeader)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", " 封包標頭錯誤(失敗)");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 封包標頭錯誤(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -365,9 +352,7 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: BH";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業已終止... (BH)";
-                    label_state.ForeColor = Color.Red;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業因為意外而終止!", Warn, "封包標頭錯誤，嚴重失敗...(BH)。", SeriousError);
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
@@ -376,7 +361,6 @@ namespace NewPingTool
                 else if (r.Status == IPStatus.BadOption)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", " 封包要求的參數不正確");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 封包要求的參數不正確(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -384,9 +368,7 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: BO";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業已終止... (BO)";
-                    label_state.ForeColor = Color.Red;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業因為意外而終止!", Warn, " 封包要求的參數不正確，嚴重失敗...(BO)。", SeriousError);
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
@@ -395,7 +377,6 @@ namespace NewPingTool
                 else if (r.Status == IPStatus.BadRoute)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "相互之間路由通道不順");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 相互之間路由通道不順(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -403,29 +384,23 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: BR";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (BR)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "相互之間路由通道不順，失敗...(BR)。", Error);
                 }
                 else if (r.Status == IPStatus.DestinationPortUnreachable)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標主機之通訊埠無法使用");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 目標主機之通訊埠無法使用(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DPU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
-                    label_state.Text = "作業進行中... (DPU)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "目標主機之通訊埠無法使用，失敗...(DPU)", Error);
                     ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationProtocolUnreachable)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標無法依相應的通訊協定回傳要求[IPV4 ONLY]");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 目標無法依相應的通訊協定回傳要求(失敗)[IPV4 ONLY]");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -433,14 +408,11 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DPRU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (DPRU)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "目標無法依相應的通訊協定回傳要求[IPV4 ONLY]，失敗...(DRPU)。", Error);
                 }
                 else if (r.Status == IPStatus.DestinationUnreachable)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "失敗原因不明");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 失敗原因不明(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -448,14 +420,11 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DU";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (DU)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "失敗原因不明，失敗...(DU)", Error);
                 }
                 else if (r.Status == IPStatus.PacketTooBig)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "封包字節數超過MTU協議限制");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 封包字節數超過MTU協議限制(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -463,14 +432,11 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: PT";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (PT)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "封包字節數超過MTU協議限制，失敗...(PT)。", Error);
                 }
                 else if (r.Status == IPStatus.IcmpError)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "ICMP通訊協議包含錯誤");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " ICMP通訊協議包含錯誤(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -478,14 +444,11 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: IE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (IE)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "ICMP通訊協議包含錯誤，失敗...(IE)。", Error);
                 }
                 else if (r.Status == IPStatus.HardwareError)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "硬體錯誤");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 硬體錯誤(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -493,59 +456,47 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: HE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (HE)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "硬體錯誤，失敗...(HE)。", Error);
                 }
                 else if (r.Status == IPStatus.DestinationScopeMismatch)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "封包目地與來源資訊不相符");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 封包目地與來源資訊不相符(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
-                    textBox12.Text = "錯誤: DS";
+                    textBox12.Text = "錯誤: DSM";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (DS)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "封包目地與來源資訊不相符，失敗...(DSM)。", Error);
                 }
                 else if (r.Status == IPStatus.SourceQuench)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "本機輸出緩存不足或者目標無法及時處理請求");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 本機輸出緩存不足或者目標無法及時處理請求(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
-                    textBox12.Text = "錯誤: DS";
+                    textBox12.Text = "錯誤: SQ";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (DS)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "本機輸出緩存不足或者目標無法及時處理請求，失敗...(SQ)。", Error);
                 }
                 else if (r.Status == IPStatus.Unknown)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "失敗原因不明");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 失敗原因不明(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: Unknown";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
-                    label_state.Text = "作業進行中... (Unknown)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "失敗原因不明，失敗...(Unknown)。", Error);
                     ms_X++;
                 }
                 else if (r.Status == IPStatus.DestinationProhibited)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "連線被防火牆或管理員拒絕[IPV6 ONLY]");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 連線被防火牆或管理員拒絕(失敗)[IPV6 ONLY]");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -553,45 +504,36 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: DP";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (NULL)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "連線被防火牆或管理員拒絕[IPV6 ONLY]，失敗...(DP)。", Error);
 
                 }
                 else if (r.Status == IPStatus.TimeExceeded)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "留存時間已為0，封包被遺棄");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 留存時間已為0，封包被遺棄(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
-                    textBox12.Text = "錯誤: TE";
+                    textBox12.Text = "錯誤: TiE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (TE)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "留存時間已為0，封包被遺棄，失敗...(TiE)。", Error);
                 }
                 else if (r.Status == IPStatus.TtlExpired)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "留存時間已為0，封包被遺棄");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 留存時間已為0，封包被遺棄(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
-                    textBox12.Text = "錯誤: TE";
+                    textBox12.Text = "錯誤: TtE";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (TE)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "留存時間已為0，封包被遺棄，失敗...(TtE)。", Error);
                 }
                 else if (r.Status == IPStatus.TtlReassemblyTimeExceeded)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "封包分段傳輸超過60秒");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 封包分段傳輸超過60秒(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -599,14 +541,11 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: TT";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (TT)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "封包分段傳輸超過60秒，失敗...(TT)。", Error);
                 }
                 else if (r.Status == IPStatus.UnrecognizedNextHeader)
                 {
-                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標無法處理帶有字定義標頭封包");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 目標無法處理帶有字定義標頭封包(失敗)");
+                    AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "目標無法處理帶有自定義標頭封包");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -614,14 +553,11 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: UNH";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (UNH)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "目標無法處理帶有自定義標頭封包，失敗...(UNH)。", Error);
                 }
                 else if (r.Status == IPStatus.NoResources)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "本機或目標網路擁塞");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 本機或目標網路擁塞(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
@@ -629,40 +565,32 @@ namespace NewPingTool
                     textBox12.Text = "錯誤: NR";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (NR)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
-                    
+                    ChangeStatus("測試作業進行中!", Normal, "本機或目標網路擁塞，失敗...(NR)。", Error);
+
                 }
                 else if (r.Status == IPStatus.DestinationHostUnreachable)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", " 無法與目標建立連線(失敗)");
                     PingFail++;
                     PingRun++;
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 無法與目標建立連線(失敗)");
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: DHU";
                     chart1.Series[3].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (DHU)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "無法與目標建立連線，失敗...(DHU)。", Error);
                 }
                 else
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", " 沒有對應的異常可以解析，無法與目標建立通訊(失敗)");
                     PingFail++;
                     PingRun++;
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 沒有對應的異常可以解析，無法與目標建立通訊(失敗)");
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: NULL";
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
-                    label_state.Text = "作業進行中... (NULL)";
-                    label_state.ForeColor = Color.Salmon;
-                    label_state.Refresh();
+                    ChangeStatus("測試作業進行中!", Normal, "沒有對應的異常可以解析，無法與目標建立通訊，失敗...(NULL)。", Error);
                 }
                 //如果當前延遲大於圖表的資料豎軸，那就將資料豎軸最大值提升到目前的延遲。
                 if (MaxMs > chart1.ChartAreas[0].AxisY.ScaleView.Size)
@@ -675,22 +603,22 @@ namespace NewPingTool
                 if (textBox3.Text == text2 || textBox3.Text == string.Empty)
                 {
                     Run_Counter++;
-                    textBox4.Text = Run_Counter.ToString();
+                    textBox4.Text = Run_Counter.ToString();//+1並刷新執行紀錄次數
                 }
                 else
                 {
                     int num2 = Convert.ToInt32(textBox3.Text);
-                    if (Run_Counter >= num2 && !UseTimer)
+                    Run_Counter++;
+                    if (Run_Counter >= num2 && UseTimer==false)
                     {
-                        label_state.Text = "作業完成!";
-                        label_state.ForeColor = Color.Green;
-                        label_state.Refresh();
+                        textBox4.Text = Run_Counter.ToString();
+                        ChangeStatus("測試作業已完成!", Normal, "作業完成!", info);
                         ReNewTimer.Stop();
                         RunTimer.Stop();
+                        completed =true;
                         Run_Counter = 0;
                         return;
                     }
-                    Run_Counter++;
                     textBox4.Text = Run_Counter.ToString();
                 }
                 RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
@@ -702,9 +630,8 @@ namespace NewPingTool
                 RunTimer.Stop();
                 SetRunTimer.Stop();
                 ReNewTimer.Enabled = false;
-                label_state.Text = "遭遇致命錯誤，已終止測試作業。";
-                label_state.ForeColor = Color.Salmon;
-                label_state.Refresh();
+                textBox4.Text = Run_Counter.ToString();
+                ChangeStatus("測試作業已自動終止!", Error, "在測試作業中出現例外錯誤!", SeriousError);
                 MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤\n2.輸入了不是網域或ip的內容\n3.若有其他疑問可至DC尋找1947#1844詢問", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
@@ -730,6 +657,14 @@ namespace NewPingTool
                 MinMs = NowMs;
                 textBox8.Text = Convert.ToString(NowMs);
             }
+        }
+        public void ChangeStatus(string button,Color S_Button_color, string status, Color S_Status_color)
+        {
+            Status_Bar_Button.Text = button;
+            Status_Bar_Button.ForeColor = S_Button_color;
+            Status_Bar_RunStatus.Text = status;
+            Status_Bar_RunStatus.ForeColor = S_Status_color;
+            StatusStrip.Refresh();
         }
         public void AddLogsItems(string IPaddressData, long Delay, int Packsize, string TTL, string DontFragment, string Reason)
         {
@@ -780,19 +715,19 @@ namespace NewPingTool
             {
                 Data_Item_Delay.ForeColor = Color.RoyalBlue;
             }
-            else if (Delay < Convert.ToInt32(Color_LowArea_High.Text) && Delay > 0 && LogsColor.Checked == true)//低 - 
+            else if (Delay < Convert.ToInt32(Value_LowArea_High.Text) && Delay > 0 && LogsColor.Checked == true)//低 - 
             {
                 Data_Item_Delay.ForeColor = Color.Green;
             }
-            else if (Delay > Convert.ToInt32(Color_LowArea_High.Text) && Delay < Convert.ToInt32(Color_MediumArea_High.Text) && LogsColor.Checked == true)//中等
+            else if (Delay > Convert.ToInt32(Value_LowArea_High.Text) && Delay < Convert.ToInt32(Value_MediumArea_High.Text) && LogsColor.Checked == true)//中等
             {
                 Data_Item_Delay.ForeColor = Color.DarkGoldenrod;
             }
-            else if (Delay > Convert.ToInt32(Color_MediumArea_High.Text) && Delay < Convert.ToInt32(Color_HighArea_High) && LogsColor.Checked == true)//高
+            else if (Delay > Convert.ToInt32(Value_MediumArea_High.Text) && Delay < Convert.ToInt32(Value_HighArea_High) && LogsColor.Checked == true)//高
             {
                 Data_Item_Delay.ForeColor = Color.Salmon;
             }
-            else if (Delay > Convert.ToInt32(Color_HighArea_High.Text) && LogsColor.Checked == true) //極高 
+            else if (Delay > Convert.ToInt32(Value_HighArea_High.Text) && LogsColor.Checked == true) //極高 
             {
                 Data_Item_Delay.ForeColor = Color.Firebrick;
             }
@@ -803,7 +738,7 @@ namespace NewPingTool
 
             //設定物件內容
             Data_MainItem_Ipaddress.Text = IPaddressData;//ip
-            Data_Item_Delay.Text = Delay.ToString("0.00");//延遲
+            Data_Item_Delay.Text = Delay.ToString() + "ms";//延遲
             Data_Item_Packsize.Text = Packsize.ToString();//位元組
             Data_Item_TTL.Text = TTL.ToString();//TTL
             Data_Item_DontFragment.Text = DontFragmentRepleace;//禁止封包分割
@@ -829,62 +764,47 @@ namespace NewPingTool
             if (string.IsNullOrWhiteSpace(textBox2.Text) || !textBox2.Text.All(char.IsDigit) || Convert.ToInt32(textBox2.Text) <= 0)
             {
                 MessageBox.Show("間格不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                label_state.Text = "請修正間格輸入格式錯誤!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("初始化作業已自動終止!", Error, "請修正\"間隔\"資料框中的格式錯誤!", SeriousError);
                 return;
             }
             if (string.IsNullOrWhiteSpace(textBox5.Text) || !textBox5.Text.All(char.IsDigit) || Convert.ToInt32(textBox5.Text) <= 0)
             {
                 MessageBox.Show("等待回應時間不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "1000";
-                label_state.Text = "等待回應時間格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"等待回應\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
             if (string.IsNullOrWhiteSpace(TextBox13.Text) || !TextBox13.Text.All(char.IsDigit) || Convert.ToInt32(TextBox13.Text) <= 0 || Convert.ToInt32(TextBox13.Text) > 65500)
             {
                 MessageBox.Show("封包大小不可以留空或者非數字或者小於0或大於65500", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "32";
-                label_state.Text = "封包大小格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"封包大小\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
             else if (Convert.ToInt32(TextBox13.Text) > 32750)
             {
-                MessageBox.Show("封包大小不建議過大。\n※在ipv6中過大的封包可能會被自動捨棄。\n※在ipv4中過大的封包將會被自動分割傳送，若是標頭不正常或禁止分割傳輸超過MTU限制也會導致封包被捨棄。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("封包大小不建議過大。\n※在ipv6中過大的封包可能會被自動捨棄。\n※在ipv4中過大的封包將會被自動分割傳送，若是標頭不正常或禁止分割導致傳輸超過MTU限制則封包將被捨棄。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
-            if (string.IsNullOrWhiteSpace(Color_LowArea_High.Text) || !Color_LowArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Color_LowArea_High.Text) < 1)
+            if (string.IsNullOrWhiteSpace(Value_LowArea_High.Text) || !Value_LowArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Value_LowArea_High.Text) < 1)
             {
                 MessageBox.Show("填入的值不能非數字或者小於1!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                Color_LowArea_High.Text = "100";
-
-                label_state.Text = "最低延遲界限值格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                Value_LowArea_High.Text = "50";
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"設定低延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
-            else if (string.IsNullOrWhiteSpace(Color_MediumArea_High.Text) || !Color_MediumArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Color_MediumArea_High.Text) < Convert.ToInt32(Color_LowArea_High.Text))
+            else if (string.IsNullOrWhiteSpace(Value_MediumArea_High.Text) || !Value_MediumArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Value_MediumArea_High.Text) < Convert.ToInt32(Value_LowArea_High.Text))
             {
                 MessageBox.Show("填入的值不能非數字或者小於低延遲區間的值!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                Color_MediumArea_High.Text = (Convert.ToInt32(Color_LowArea_High.Text) + 250).ToString();
-
-                label_state.Text = "中等延遲界限值格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                Value_MediumArea_High.Text = (Convert.ToInt32(Value_LowArea_High.Text) + 50).ToString();
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"設定中等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
-            else if (string.IsNullOrWhiteSpace(Color_HighArea_High.Text) || !Color_HighArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Color_HighArea_High.Text) < Convert.ToInt32(Color_MediumArea_High.Text))
+            else if (string.IsNullOrWhiteSpace(Value_HighArea_High.Text) || !Value_HighArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Value_HighArea_High.Text) < Convert.ToInt32(Value_MediumArea_High.Text))
             {
                 MessageBox.Show("填入的值不能非數字或者小於低延遲區間的值!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                Color_HighArea_High.Text = (Convert.ToInt32(Color_MediumArea_High.Text) + 250).ToString();
-
-                label_state.Text = "最高延遲界限格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                Value_HighArea_High.Text = (Convert.ToInt32(Value_MediumArea_High.Text) + 50).ToString();
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"設定高延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
 
@@ -895,11 +815,14 @@ namespace NewPingTool
                 {
                     MessageBox.Show("執行時間不可留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     SetRunTimerBox.Text = "60";
-
-                    label_state.Text = "執行時間格式錯誤，已自動修正!";
-                    label_state.ForeColor = Color.Red;
-                    label_state.Refresh();
+                    ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"持續執行(秒)\"的值，因為資料框中的格式錯誤!", SeriousError);
                     return;
+                }
+                if (completed == true)
+                {
+                    RunIngTimer = 0;
+                    Run_Counter = 0;
+                    completed = false;
                 }
                 Ticks = Convert.ToInt32(textBox2.Text);
                 timeout = Convert.ToInt32(textBox5.Text);
@@ -952,15 +875,13 @@ namespace NewPingTool
 
         private void button4_Click(object sender, EventArgs e)
         {
-            label_state.Text = "已暫停作業!";
-            label_state.ForeColor = Color.DarkGoldenrod;
-            label_state.Refresh();
+            ChangeStatus("測試作業已暫停!", Warn, "測試作業已被使用者暫停", info);
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void button3_Click(object sender, EventArgs e)//停止按鈕
         {
             if (ReNewTimer.Enabled)
             {
@@ -973,9 +894,7 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
-                label_state.Text = "已停止作業!";
-                label_state.ForeColor = Color.DarkGoldenrod;
-                label_state.Refresh();
+                ChangeStatus("測試作業已停止!", Warn, "測試作業已被使用者停止", info);
             }
             else
             {
@@ -986,9 +905,7 @@ namespace NewPingTool
                 AvgMS = 0.0;
                 PingFail = 0;
                 PingRun = 0;
-                label_state.Text = "已停止做業!";
-                label_state.ForeColor = Color.DarkGoldenrod;
-                label_state.Refresh();
+                ChangeStatus("測試作業已經被停止!", Warn, "當前沒有正在執行的作業可以被停止!", Error);
             }
         }
 
@@ -997,12 +914,12 @@ namespace NewPingTool
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
-            ms_X = 0;
-            Run_Counter = 0;
+            ms_X = 0; //焦點
+            Run_Counter = 0; //次數計數器
+            RunIngTimer = 0; //時間計數器
             AvgMS = 0.0;
             PingFail = 0;
             PingRun = 0;
-            //TimerRunSec = 0;
             Logs_listView.Items.Clear();
             textBox4.Text = "0";
             textBox6.Text = "N/A";
@@ -1026,20 +943,22 @@ namespace NewPingTool
             chart1.Series[1].Points.AddXY(0.0, 0.0);
             //chart1.Series[2].Points.AddXY(0.0, 0.0);//在這裡新增會導致未開始時就出現一個紅點
             chart1.ChartAreas[0].AxisX.ScaleView.Position = 0.0;
-            //chart1.ChartAreas[0].AxisY.ScaleView.Size = 100.0;
-            label_state.Text = "已清除紀錄資料!";
-            label_state.ForeColor = Color.RoyalBlue;
-            label_state.Refresh();
+            ChangeStatus("已重製所有資料!", Warn, "測試作業的資料已被清除並重製!", info);
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            label_state.Text = "偵測到位置設定更改，已自動暫停作業!";
-            label_state.ForeColor = Color.Goldenrod;
-            label_state.Refresh();
-            ReNewTimer.Stop();
-            RunTimer.Stop();
-            SetRunTimer.Stop();
+            if(ReNewTimer.Enabled)
+            {
+                ChangeStatus("初始化作業已自動終止!", Warn, "偵測到測試目標被更改!", Error);
+                ReNewTimer.Stop();
+                RunTimer.Stop();
+                SetRunTimer.Stop();
+            }
+            else
+            {
+                ChangeStatus("設定初始化作業基本資訊中...", Normal, "正在依據輸入調整中...", info);
+            }
             if (textBox1.Text.StartsWith("https://"))
             {
                 textBox1.Text = textBox1.Text.Replace("https://", "");
@@ -1057,9 +976,7 @@ namespace NewPingTool
             int.TryParse(textBox2.Text, out var result);
             if (textBox2.Text == string.Empty || result == 0 && RunTimer.Enabled)
             {
-                label_state.Text = "偵測到間隔設定更改異常，\n已自動暫停作業!";
-                label_state.ForeColor = Color.Goldenrod;
-                label_state.Refresh();
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"間隔\"的值，因為資料框中的格式錯誤!", SeriousError);
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
@@ -1068,6 +985,7 @@ namespace NewPingTool
             {
                 Ticks = Convert.ToInt32(textBox2.Text);
                 ReNewTimer.Interval = Ticks;
+                ChangeStatus("同步修改初始化作業基本資訊中...", Normal, "正在依據輸入同步調整中...", info);
             }
         }
 
@@ -1079,10 +997,7 @@ namespace NewPingTool
                 MessageBox.Show("存活值(TTL)不得為空，也不建議填入小於10之值!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 TTL = 128;
                 textBox11.Text = "128";
-
-                label_state.Text = "TTL格式錯誤，\n已自動修正並暫停作業!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"TTL\"的值，因為資料框中的格式錯誤!", SeriousError);
 
                 ReNewTimer.Stop();
                 RunTimer.Stop();
@@ -1091,59 +1006,53 @@ namespace NewPingTool
             else
             {
                 TTL = Convert.ToInt32(textBox11.Text);
+                ChangeStatus("同步修改初始化作業基本資訊中...", Normal, "正在依據輸入同步調整中...", info);
             }
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
-            if (textBox4.Text == "0")
-            {
-                MessageBox.Show("在驗證前，請至少先執行過一次ping!", "執行意外", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-            }
-            else if (string.IsNullOrWhiteSpace(textBox5.Text))
+            locate = textBox1.Text;
+            if (string.IsNullOrWhiteSpace(textBox5.Text))
             {
                 MessageBox.Show("請指定有效的延遲!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "999";
                 timeout = Convert.ToInt32(textBox5.Text);
 
-                label_state.Text = "延遲格式錯誤，\n已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"延遲\"的值，因為資料框中的格式錯誤!", SeriousError);
             }
             else if (string.IsNullOrWhiteSpace(textBox1.Text) || textBox1.Text == "")
             {
                 MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox1.Text = "127.0.0.1";
 
-                label_state.Text = "IP格式錯誤，\n已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"目標\"的值，因為資料框中的格式錯誤!", SeriousError);
             }
             else if (Set_Menu_Cfg_ForceV4.Checked & Set_Menu_Cfg_ForceV6.Checked)
             {
                 Set_Menu_Cfg_ForceV4.Checked = false;
                 Set_Menu_Cfg_ForceV6.Checked = false;
                 MessageBox.Show("驗證用的輸出協議一次只能選擇一種，否則將以預設輸出!", "參數錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-
-                label_state.Text = "IP轉換協議設定錯誤，\n已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"強制ip協議轉換\"的勾選，因為兩者不可同時並存!", SeriousError);
             }
             else if (Set_Menu_Cfg_ForceV4.Checked)
             {
                 locate = textBox1.Text;
+                timeout = timeout = Convert.ToInt32(textBox5.Text);
                 string arguments = "/K ping " + locate + " -4 -w " + timeout + " -l " + Convert.ToInt32(TextBox13.Text) + " -n 10&&pause&&exit";
                 Process.Start("CMD.exe", arguments);
             }
             else if (Set_Menu_Cfg_ForceV6.Checked)
             {
                 locate = textBox1.Text;
+                timeout = timeout = Convert.ToInt32(textBox5.Text);
                 string arguments2 = "/K ping " + locate + " -6 -w " + timeout + " -l " + Convert.ToInt32(TextBox13.Text) + " -n 10&&pause&&exit";
                 Process.Start("CMD.exe", arguments2);
             }
             else
             {
                 locate = textBox1.Text;
+                timeout = Convert.ToInt32(textBox5.Text);
                 string arguments3 = "/K ping " + locate + " -w " + timeout + " -l " + Convert.ToInt32(TextBox13.Text) + " -n 10&&pause&&exit";
                 Process.Start("CMD.exe", arguments3);
             }
@@ -1209,218 +1118,189 @@ namespace NewPingTool
 
         private void Set_Menu_Cfg_RegularDelay_5000_Click(object sender, EventArgs e)
         {
-            if (!Set_Menu_Cfg_RegularDelay.Checked)
+            if (Set_Menu_Cfg_RegularDelay_5000.Checked == false)
             {
                 Set_Menu_Cfg_RegularDelay.Checked = true;
+                Set_Menu_Cfg_RegularDelay_5000.Checked = true;
                 textBox5.Text = "5000";
                 textBox5.ReadOnly = true;
-
-                label_state.Text = "已固定最大等待時間為5000!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-            }
-            else if (textBox5.Text != "5000")
-            {
-                textBox5.Text = "5000";
-                label_state.Text = "已固定最大等待時間為5000!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "已固定最大等待時間為5000!", info);
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
+                Set_Menu_Cfg_RegularDelay_5000.Checked = false;
                 textBox5.ReadOnly = false;
-                label_state.Text = "已取消固定!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "已取消鎖定最大等待時間!", info);
             }
+            Set_Menu_Cfg_RegularDelay_1000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_500.Checked = false;
+            Set_Menu_Cfg_RegularDelay_300.Checked = false;
+            Set_Menu_Cfg_RegularDelay_200.Checked = false;
+            Set_Menu_Cfg_RegularDelay_100.Checked = false;
+            Set_Menu_Cfg_RegularDelay_OnlySet.Checked = false;
+            Set_Menu_Cfg_RegularDelay_StopRegular.Checked = false;
         }
 
         private void Set_Menu_Cfg_RegularDelay_1000_Click(object sender, EventArgs e)
         {
-            if (!Set_Menu_Cfg_RegularDelay.Checked)
+            if (Set_Menu_Cfg_RegularDelay_1000.Checked == false)
             {
                 Set_Menu_Cfg_RegularDelay.Checked = true;
+                Set_Menu_Cfg_RegularDelay_1000.Checked = true;
                 textBox5.Text = "1000";
                 textBox5.ReadOnly = true;
-                label_state.Text = "已固定最大等待時間為1000!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-            }
-            else if (textBox5.Text != "1000")
-            {
-                textBox5.Text = "1000";
-                label_state.Text = "已固定最大等待時間為1000!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "已固定最大等待時間為1000!", info); ;
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
+                Set_Menu_Cfg_RegularDelay_1000.Checked = false;
                 textBox5.ReadOnly = false;
-                label_state.Text = "已取消固定!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "已取消鎖定最大等待時間!", info);
             }
+            Set_Menu_Cfg_RegularDelay_5000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_500.Checked = false;
+            Set_Menu_Cfg_RegularDelay_300.Checked = false;
+            Set_Menu_Cfg_RegularDelay_200.Checked = false;
+            Set_Menu_Cfg_RegularDelay_100.Checked = false;
+            Set_Menu_Cfg_RegularDelay_OnlySet.Checked = false;
+            Set_Menu_Cfg_RegularDelay_StopRegular.Checked = false;
         }
 
         private void Set_Menu_Cfg_RegularDelay_500_Click(object sender, EventArgs e)
         {
-            if (!Set_Menu_Cfg_RegularDelay.Checked)
+            if (Set_Menu_Cfg_RegularDelay_500.Checked == false)
             {
                 Set_Menu_Cfg_RegularDelay.Checked = true;
+                Set_Menu_Cfg_RegularDelay_500.Checked = true;
                 textBox5.Text = "500";
                 textBox5.ReadOnly = true;
-                label_state.Text = "已固定最大等待時間為500!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-            }
-            else if (textBox5.Text != "500")
-            {
-                textBox5.Text = "500";
-                label_state.Text = "已固定最大等待時間為500!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "已固定最大等待時間為500!", info);
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
+                Set_Menu_Cfg_RegularDelay_500.Checked = false;
                 textBox5.ReadOnly = false;
-                label_state.Text = "已取消固定!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "已取消鎖定最大等待時間!", info);
             }
+            Set_Menu_Cfg_RegularDelay_5000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_1000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_300.Checked = false;
+            Set_Menu_Cfg_RegularDelay_200.Checked = false;
+            Set_Menu_Cfg_RegularDelay_100.Checked = false;
+            Set_Menu_Cfg_RegularDelay_OnlySet.Checked = false;
+            Set_Menu_Cfg_RegularDelay_StopRegular.Checked = false;
         }
 
         private void Set_Menu_Cfg_RegularDelay_300_Click(object sender, EventArgs e)
         {
-            if (!Set_Menu_Cfg_RegularDelay.Checked)
+            if (Set_Menu_Cfg_RegularDelay_300.Checked == false)
             {
                 Set_Menu_Cfg_RegularDelay.Checked = true;
+                Set_Menu_Cfg_RegularDelay_300.Checked = true;
                 textBox5.Text = "300";
                 textBox5.ReadOnly = true;
-                label_state.Text = "已固定最大等待時間為300!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-            }
-            else if (textBox5.Text != "300")
-            {
-                label_state.Text = "已固定最大等待時間為300!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-                textBox5.Text = "300";
+                ChangeStatus("已設定!", Normal, "已固定最大等待時間為300!", info);
             }
             else
             {
+                Set_Menu_Cfg_RegularDelay_300.Checked = false;
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
-                label_state.Text = "已取消固定!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "已取消鎖定最大等待時間!", info);
             }
+            Set_Menu_Cfg_RegularDelay_5000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_1000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_500.Checked = false;
+            Set_Menu_Cfg_RegularDelay_200.Checked = false;
+            Set_Menu_Cfg_RegularDelay_100.Checked = false;
+            Set_Menu_Cfg_RegularDelay_OnlySet.Checked = false;
+            Set_Menu_Cfg_RegularDelay_StopRegular.Checked = false;
         }
 
         private void Set_Menu_Cfg_RegularDelay_200_Click(object sender, EventArgs e)
         {
-            if (!Set_Menu_Cfg_RegularDelay.Checked)
+            if (Set_Menu_Cfg_RegularDelay_200.Checked)
             {
                 Set_Menu_Cfg_RegularDelay.Checked = true;
+                Set_Menu_Cfg_RegularDelay_200.Checked = true;
                 textBox5.Text = "200";
                 textBox5.ReadOnly = true;
-                label_state.Text = "已固定最大等待時間為200!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-            }
-            else if (textBox5.Text != "200")
-            {
-                label_state.Text = "已固定最大等待時間為200!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-                textBox5.Text = "200";
+                ChangeStatus("已設定!", Normal, "已固定最大等待時間為200!", info);
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
+                Set_Menu_Cfg_RegularDelay_200.Checked = false;
                 textBox5.ReadOnly = false;
-                label_state.Text = "已取消固定!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "已取消鎖定最大等待時間!", info);
             }
+            Set_Menu_Cfg_RegularDelay_5000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_1000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_500.Checked = false;
+            Set_Menu_Cfg_RegularDelay_300.Checked = false;
+            Set_Menu_Cfg_RegularDelay_100.Checked = false;
+            Set_Menu_Cfg_RegularDelay_OnlySet.Checked = false;
+            Set_Menu_Cfg_RegularDelay_StopRegular.Checked = false;
         }
 
         private void Set_Menu_Cfg_RegularDelay_100_Click(object sender, EventArgs e)
         {
-            if (!Set_Menu_Cfg_RegularDelay.Checked)
+            if (Set_Menu_Cfg_RegularDelay_100.Checked == false)
             {
                 Set_Menu_Cfg_RegularDelay.Checked = true;
+                Set_Menu_Cfg_RegularDelay_100.Checked = true;
                 textBox5.Text = "100";
                 textBox5.ReadOnly = true;
-                label_state.Text = "已固定最大等待時間為100!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-            }
-            else if (textBox5.Text != "100")
-            {
-                label_state.Text = "已固定最大等待時間為100!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-                textBox5.Text = "100";
-            }
-            else
-            {
-                label_state.Text = "已取消固定!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-                Set_Menu_Cfg_RegularDelay.Checked = false;
-                textBox5.ReadOnly = false;
-            }
-        }
-
-        private void Set_Menu_Cfg_RegularDelay_50_Click(object sender, EventArgs e)
-        {
-            if (!Set_Menu_Cfg_RegularDelay.Checked)
-            {
-                Set_Menu_Cfg_RegularDelay.Checked = true;
-                textBox5.Text = "50";
-                textBox5.ReadOnly = true;
-                label_state.Text = "已固定最大等待時間為50!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
-            }
-            else if (textBox5.Text != "50")
-            {
-                textBox5.Text = "50";
-                label_state.Text = "已固定最大等待時間為50!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "已固定最大等待時間為100!", info);
             }
             else
             {
                 Set_Menu_Cfg_RegularDelay.Checked = false;
                 textBox5.ReadOnly = false;
-                label_state.Text = "已取消固定!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                Set_Menu_Cfg_RegularDelay_100.Checked = false;
+                ChangeStatus("已恢復設定!", Normal, "已取消鎖定最大等待時間!", info);
             }
+            //如果其他的有設定，不要讓它重複。
+            Set_Menu_Cfg_RegularDelay_5000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_1000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_500.Checked = false;
+            Set_Menu_Cfg_RegularDelay_300.Checked = false;
+            Set_Menu_Cfg_RegularDelay_200.Checked = false;
+            Set_Menu_Cfg_RegularDelay_OnlySet.Checked = false;
+            Set_Menu_Cfg_RegularDelay_StopRegular.Checked = false;
         }
 
         private void Set_Menu_Cfg_RegularDelay_OnlySet_Click(object sender, EventArgs e)
         {
             Set_Menu_Cfg_RegularDelay.Checked = true;
             textBox5.ReadOnly = true;
-            label_state.Text = "已固定最大等待時間!";
-            label_state.ForeColor = Color.RoyalBlue;
-            label_state.Refresh();
+            Set_Menu_Cfg_RegularDelay_OnlySet.Checked = true;
+            ChangeStatus("已設定!", Normal, "已鎖定最大等待時間!", info);
+            Set_Menu_Cfg_RegularDelay_5000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_1000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_500.Checked = false;
+            Set_Menu_Cfg_RegularDelay_300.Checked = false;
+            Set_Menu_Cfg_RegularDelay_200.Checked = false;
+            Set_Menu_Cfg_RegularDelay_100.Checked = false;
+            Set_Menu_Cfg_RegularDelay_StopRegular.Checked = false;
         }
 
         private void Set_Menu_Cfg_RegularDelay_StopRegular_Click(object sender, EventArgs e)
         {
             Set_Menu_Cfg_RegularDelay.Checked = false;
             textBox5.ReadOnly = false;
-            Set_Menu_Cfg_RegularDelay.Checked = true;
-            label_state.Text = "已取消固定最大等待時間!";
-            label_state.ForeColor = Color.RoyalBlue;
-            label_state.Refresh();
+            Set_Menu_Cfg_RegularDelay_StopRegular.Checked = true;
+            ChangeStatus("已恢復設定!", Normal, "已取消鎖定最大等待時間!", info);
+            Set_Menu_Cfg_RegularDelay_5000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_1000.Checked = false;
+            Set_Menu_Cfg_RegularDelay_500.Checked = false;
+            Set_Menu_Cfg_RegularDelay_300.Checked = false;
+            Set_Menu_Cfg_RegularDelay_200.Checked = false;
+            Set_Menu_Cfg_RegularDelay_100.Checked = false;
+            Set_Menu_Cfg_RegularDelay_OnlySet.Checked = false;
         }
 
         private void Set_Menu_Cfg_TTL_Click(object sender, EventArgs e)
@@ -1429,21 +1309,14 @@ namespace NewPingTool
             {
                 textBox11.ReadOnly = false;
                 Set_Menu_Cfg_TTL.Checked = false;
-                Set_Menu_Cfg_RegularDelay.Checked = true;
-                label_state.Text = "已取消固定TTL!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "已取消鎖定TTL資料!", info);
             }
             else
             {
                 textBox11.Text = "128";
                 textBox11.ReadOnly = true;
                 Set_Menu_Cfg_TTL.Checked = true;
-                Set_Menu_Cfg_RegularDelay.Checked = true;
-
-                label_state.Text = "已固定TTL為128!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "已鎖定TTL的值為128!", info);
             }
         }
 
@@ -1453,6 +1326,7 @@ namespace NewPingTool
             {
                 Set_Menu_Cfg_ForceV4.Checked = false;
                 Set_Menu_Cfg_RegularDelay.Checked = true;
+                ChangeStatus("已恢復設定!", Normal, "已取消強制IPV4協議轉換!", info);
                 return;
             }
             if (Set_Menu_Cfg_ForceV6.Checked)
@@ -1460,9 +1334,7 @@ namespace NewPingTool
                 Set_Menu_Cfg_ForceV6.Checked = false;
             }
             Set_Menu_Cfg_ForceV4.Checked = true;
-            label_state.Text = "已強制輸出IP格式為IPV4!";
-            label_state.ForeColor = Color.RoyalBlue;
-            label_state.Refresh();
+            ChangeStatus("已設定!", Normal, "已將測試協議強制定義成IPV4版本!", info);
         }
 
         private void Set_Menu_Cfg_ForceV6_Click(object sender, EventArgs e)
@@ -1470,6 +1342,7 @@ namespace NewPingTool
             if (Set_Menu_Cfg_ForceV6.Checked)
             {
                 Set_Menu_Cfg_ForceV6.Checked = false;
+                ChangeStatus("已恢復設定!", Normal, "已取消強制IPV6協議轉換!", info);
                 return;
             }
             if (Set_Menu_Cfg_ForceV4.Checked)
@@ -1477,9 +1350,7 @@ namespace NewPingTool
                 Set_Menu_Cfg_ForceV4.Checked = false;
             }
             Set_Menu_Cfg_ForceV6.Checked = true;
-            label_state.Text = "已強制輸出IP格式為IPV6!";
-            label_state.ForeColor = Color.RoyalBlue;
-            label_state.Refresh();
+            ChangeStatus("已設定!", Normal, "已將測試協議強制定義成IPV6版本!", info);
         }
 
         private void Set_Menu_Cfg_CanUnAsync_Click(object sender, EventArgs e)
@@ -1488,18 +1359,13 @@ namespace NewPingTool
             {
                 DF = false;
                 Set_Menu_Cfg_CanUnAsync.Checked = false;
-
-                label_state.Text = "已允許封包分割!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "已允許分割傳送太大的封包!", info);
             }
             else
             {
                 DF = true;
                 Set_Menu_Cfg_CanUnAsync.Checked = true;
-                label_state.Text = "已禁止封包分割!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "現在起封包將不會被分割傳送，不論位元組大小!", info);
             }
         }
 
@@ -1526,67 +1392,61 @@ namespace NewPingTool
 
         private void Set_Menu_Cfg_RunMethod_Timer_Click(object sender, EventArgs e)
         {
-            if (!Set_Menu_Cfg_RunMethod_Timer.Checked)
+            Set_Menu_Cfg_RunMethod_Timer.Checked = true;
+            SetRunTimerBox.ReadOnly = false;
+            SetRunTimerBox.Text = "填入時間...";
+            textBox3.ReadOnly = true;
+            UseTimer = true;
+            ChangeStatus("已設定!", Normal, "現在起使用計時器來執行而不是次數!", info);
+            if (Set_Menu_Cfg_RunMethod_Counter.Checked == true)
             {
-                if (Set_Menu_Cfg_RunMethod_Counter.Checked)
-                {
-                    Set_Menu_Cfg_RunMethod_Counter.Checked = false;
-                }
-                Set_Menu_Cfg_RunMethod_Timer.Checked = true;
-                SetRunTimerBox.ReadOnly = false;
-                SetRunTimerBox.Text = "填入時間...";
-                textBox3.ReadOnly = true;
-                UseTimer = true;
-
-                label_state.Text = "已將執行模式從次數改為時間!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                Set_Menu_Cfg_RunMethod_Counter.Checked = false;
             }
         }
 
         private void Set_Menu_Cfg_RunMethod_Counter_Click(object sender, EventArgs e)
         {
-            if (!Set_Menu_Cfg_RunMethod_Counter.Checked)
+            Set_Menu_Cfg_RunMethod_Counter.Checked = true;
+            SetRunTimerBox.ReadOnly = true;
+            textBox3.ReadOnly = false;
+            SetRunTimerBox.Text = "目前以計數執行";
+            UseTimer = false;
+            ChangeStatus("已設定!", Normal, "現在起使用次數來執行而不是計時器!", info);
+            if (Set_Menu_Cfg_RunMethod_Timer.Checked == true)
             {
-                if (Set_Menu_Cfg_RunMethod_Timer.Checked)
-                {
-                    Set_Menu_Cfg_RunMethod_Timer.Checked = false;
-                }
-                Set_Menu_Cfg_RunMethod_Counter.Checked = true;
-                SetRunTimerBox.ReadOnly = true;
-                textBox3.ReadOnly = false;
-                SetRunTimerBox.Text = "目前以計數執行";
-                UseTimer = false;
-                label_state.Text = "已將執行模式從時間改為次數!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                Set_Menu_Cfg_RunMethod_Timer.Checked = false;
             }
         }
 
         private void SetRunTimer_Tick(object sender, EventArgs e)
         {
-            RunIngTimer++;
             int num = Convert.ToInt32(SetRunTimerBox.Text);
             if (RunIngTimer >= num)
             {
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
-                label_state.Text = "作業完成!";
-                label_state.ForeColor = Color.Green;
-                label_state.Refresh();
+                RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";//停止時再修改
+                completed = true;
+                ChangeStatus("作業完成!", Normal, "已到達計時器設定之值，作業已自動暫停!", info);
             }
             RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
+            RunIngTimer++;
         }
 
         private void SetRunTimerBox_TextChanged(object sender, EventArgs e)
         {
-            ReNewTimer.Stop();
-            RunTimer.Stop();
-            SetRunTimer.Stop();
-            label_state.Text = "偵測到時間設定更改，\n已自動暫停作業!";
-            label_state.ForeColor = Color.Goldenrod;
-            label_state.Refresh();
+            if (ReNewTimer.Enabled)
+            {
+                ChangeStatus("初始化作業已自動終止!", Warn, "偵測到測試目標被更改!", Error);
+                ReNewTimer.Stop();
+                RunTimer.Stop();
+                SetRunTimer.Stop();
+            }
+            else
+            {
+                ChangeStatus("設定初始化作業基本資訊中...", Normal, "正在依據輸入調整中...", info);
+            }
         }
 
         private void Set_Menu_Cfg_AutoClear_Click(object sender, EventArgs e)//自動清除資料
@@ -1595,18 +1455,13 @@ namespace NewPingTool
             {
                 Set_Menu_Cfg_InStart_AutoClear.Checked = false;
                 AutoClear = false;
-                label_state.Text = "已取消每次開始時自動清除!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "將不再自動清除資料!", info);
             }
             else
             {
                 Set_Menu_Cfg_InStart_AutoClear.Checked = true;
                 AutoClear = true;
-
-                label_state.Text = "已設定每次開始時自動清除!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "現在起每次重新開始或繼續時將會自動清除資料!", info);
             }
         }
 
@@ -1616,17 +1471,13 @@ namespace NewPingTool
             {
                 Set_Menu_Cfg_InStart_AutoResetTime.Checked = false;
                 AutoResetTime = false;
-                label_state.Text = "已取消每次開始時自動重製經過時間!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已恢復設定!", Normal, "將不再重製經過時間!", info);
             }
             else
             {
                 Set_Menu_Cfg_InStart_AutoResetTime.Checked = true;
                 AutoResetTime = true;
-                label_state.Text = "已設定每次開始時自動重製經過時間!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "現在起每次重新開始或繼續時將會重製經過時間!", info);
             }
         }
 
@@ -1650,40 +1501,72 @@ namespace NewPingTool
             chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
             MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 
-            label_state.Text = "圖表已恢復到預設值!";
-            label_state.ForeColor = Color.RoyalBlue;
-            label_state.Refresh();
+            ChangeStatus("已設定!", Normal, "已將圖表的所有設定回復到預設值!", info);
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_Delay_Click(object sender, EventArgs e)//延遲標線顏色設定
         {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
                 chart1.Series[0].Color = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
             }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
+            }
+            
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_AvgDelay_Click(object sender, EventArgs e)//平均延遲邊線顏色設定
         {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
+
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
                 chart1.Series[1].Color = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
             }
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_XLine_Click(object sender, EventArgs e)//資料豎軸顏色設定
         {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
                 chart1.ChartAreas[0].AxisX.LineColor = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
             }
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_YLine_Click(object sender, EventArgs e)//資料橫軸顏色設定
         {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
                 chart1.ChartAreas[0].AxisY.LineColor = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
             }
         }
 
@@ -1691,74 +1574,69 @@ namespace NewPingTool
         {
             if (string.IsNullOrWhiteSpace(Cfg_SetXPointsBox.Text) || !Cfg_SetXPointsBox.Text.All(char.IsDigit) || Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 0)
             {
-                MessageBox.Show("圖表X軸數列值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("圖表顯示次數資料數(X軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Cfg_SetXPointsBox.Text = "90";
-
-                label_state.Text = "圖表X軸資料格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示次數資料數(X軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
 
                 return;
             }
             if (Convert.ToInt32(Cfg_SetXPointsBox.Text) > 20)
             {
-                MessageBox.Show("不建議將圖表X軸數列設定為大於20個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                MessageBox.Show("為了視覺效果，不建議將圖表X軸數列設定為大於20個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            ChangeStatus("已設定!", Normal, "已將\"圖表顯示次數資料數(X軸)\"預設值改為填入的值", info);
         }
 
         private void Cfg_SetYPointsBox_MouseLeave(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) || !Cfg_SetYPointsBox.Text.All(char.IsDigit) || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
             {
-                MessageBox.Show("圖表Y軸數列值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("圖表顯示延遲資料數(Y軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Cfg_SetYPointsBox.Text = "90";
-                label_state.Text = "圖表Y軸資料格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示延遲資料數(Y軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
-            if (Convert.ToInt32(Cfg_SetYPointsBox.Text) > 1000)
+            if (Convert.ToInt32(Cfg_SetYPointsBox.Text) > 200)
             {
-                MessageBox.Show("不建議將圖表Y軸數列設定為大於1000個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於200個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            ChangeStatus("已設定!", Normal, "已將\"圖表顯示延遲資料數(Y軸)\"預設值改為填入的值", info);
         }
 
         private void SetYThicknessBox_MouseLeave(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(SetYThicknessBox.Text) || !SetYThicknessBox.Text.All(char.IsDigit) || Convert.ToInt32(SetYThicknessBox.Text) <= 0)
             {
-                MessageBox.Show("圖表Y軸數列粗細不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("圖表左邊延遲(Y軸)線體粗細的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 SetYThicknessBox.Text = "1";
-                label_state.Text = "圖表Y軸資料格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表左邊延遲(Y軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
             if (Convert.ToInt32(SetYThicknessBox.Text) > 5)
             {
-                MessageBox.Show("不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
+            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
+            ChangeStatus("已設定!", Normal, "已將\"圖表左邊延遲(Y軸)線體粗細\"預設值改為填入的值", info);
         }
 
         private void SetXThicknessBox_MouseLeave(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(SetXThicknessBox.Text) || !SetXThicknessBox.Text.All(char.IsDigit) || Convert.ToInt32(SetXThicknessBox.Text) <= 0)
             {
-                MessageBox.Show("圖表X軸數列粗細設定不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("圖表底部延遲(X軸)線體粗細的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 SetYThicknessBox.Text = "1";
-                label_state.Text = "圖表X軸資料格式錯誤，已自動修正!";
-                label_state.ForeColor = Color.Red;
-                label_state.Refresh();
+                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表底部延遲(X軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
             if (Convert.ToInt32(SetXThicknessBox.Text) > 5)
             {
                 MessageBox.Show("不建議將圖表X軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
+            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
+            ChangeStatus("已設定!", Normal, "已將\"圖表底部延遲(X軸)線體粗細\"預設值改為填入的值", info);
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_DataXLine_Click(object sender, EventArgs e)
@@ -1767,13 +1645,33 @@ namespace NewPingTool
             {
                 chart1.ChartAreas[0].AxisX.MajorGrid.LineColor = colorDialog1.Color;
             }
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                chart1.ChartAreas[0].AxisY.LineColor = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
+            }
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_DataYLine_Click(object sender, EventArgs e)
         {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
                 chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
             }
         }
 
@@ -1782,10 +1680,12 @@ namespace NewPingTool
             if (!Set_Menu_Cfg_InStart_AutoResetDelayMs.Checked)
             {
                 Set_Menu_Cfg_InStart_AutoResetDelayMs.Checked = true;
+                ChangeStatus("已設定!", Normal, "現在起每次開始或繼續時將自動重製最大與最小延遲!", info);
             }
             else
             {
                 Set_Menu_Cfg_InStart_AutoResetDelayMs.Checked = false;
+                ChangeStatus("已恢復設定!", Normal, "現在起將不再自動重製最大與最小延遲", info);
             }
         }
 
@@ -1819,11 +1719,14 @@ namespace NewPingTool
             {
                 TextBox13.ReadOnly = true;
                 CustomPackSize_ToolStripMenuItem.Checked = false;
+                ChangeStatus("已設定!", Normal, "現在起允許自訂封包位元組大小!", info);
             }
             else
             {
                 TextBox13.ReadOnly = false;
+                TextBox13.Text = "32";
                 CustomPackSize_ToolStripMenuItem.Checked = true;
+                ChangeStatus("已恢復設定!", Normal, "已固定封包大小", info);
             }
         }
 
@@ -1851,17 +1754,137 @@ namespace NewPingTool
             if(LogsColor.Checked ==false)
             {
                 LogsColor.Checked = true;
-                label_state.Text = "現在起記錄區的部分值將會被上色!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "現在起新增至紀錄框內資料若符合定義的值域時將被上色!", info);
             }
             else
             {
                 LogsColor.Checked = false;
-                label_state.Text = "現在起記錄區的部分值將會保持黑色!";
-                label_state.ForeColor = Color.RoyalBlue;
-                label_state.Refresh();
+                ChangeStatus("已設定!", Normal, "現在起新增至紀錄框內的資料將保持黑色!", info);
             }
+        }
+
+        private void StatusBar_MessageColor_Set_Click(object sender, EventArgs e) //顏色設定
+        {
+            if (StatusBar_MessageColor_Set.Checked == false)
+            {
+                info = Color.RoyalBlue;
+                Normal = Color.ForestGreen;
+                Warn = Color.DarkGoldenrod;
+                Error = Color.Crimson;
+                SeriousError = Color.DarkRed;
+                StatusBar_MessageColor_Set.Checked = true;
+                ChangeStatus("已設定!", Normal, "現在起狀態條中的文字將會依嚴重程度有不同的顏色!", info);
+
+            }
+            else
+            {
+                info = Color.Black;
+                Normal = Color.Black;
+                Warn = Color.Black;
+                Error = Color.Black;
+                SeriousError = Color.Black;
+                StatusBar_MessageColor_Set.Checked = false;
+                ChangeStatus("已設定!", Normal, "現在起狀態條中的文字將一律保持黑色!", info);
+            }
+        }
+
+        private void Status_Messager_InfoColor_Set_Click(object sender, EventArgs e)
+        {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                info = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
+            }
+        }
+
+        private void Status_Messager_NormalColor_Set_Click(object sender, EventArgs e)
+        {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                Normal = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
+            }
+        }
+
+        private void Status_Messager_WarnColor_Set_Click(object sender, EventArgs e)
+        {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                Warn = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
+            }
+        }
+
+        private void Status_Messager_ErrorColor_Set_Click(object sender, EventArgs e)
+        {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                Error = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
+            }
+        }
+
+        private void Status_Messager_SeriousErrorColor_Set_Click(object sender, EventArgs e)
+        {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                SeriousError = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將圖表延遲線更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
+            }
+        }
+
+        private void Status_Messager_Color_Reset_Click(object sender, EventArgs e)
+        {
+            info = Color.RoyalBlue;
+            Normal = Color.ForestGreen;
+            Warn = Color.DarkGoldenrod;
+            Error = Color.Crimson;
+            SeriousError = Color.DarkRed;
+            StatusBar_MessageColor_Set.Checked = true;
+            ChangeStatus("已設定!", Normal, "已將狀態設定的所有設定回復到預設值!", info);
+        }
+
+        private void LogsValue_Reset_Click(object sender, EventArgs e)
+        {
+            Value_HighArea_High.Text = "200";
+            Value_MediumArea_High.Text = "100";
+            Value_LowArea_High.Text = "50";
+            ChangeStatus("已設定!", Normal, "已將圖表顏色界線值域回復至預設值!", info);
         }
     }
 }

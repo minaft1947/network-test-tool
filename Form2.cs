@@ -4,7 +4,6 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace NewPingTool
 {
@@ -77,23 +76,23 @@ namespace NewPingTool
             if (checkBox1.Checked == true && checkBox2.Checked == true) //如果兩個選項同時勾選，則預設勾選單port。
             {
                 checkBox2.Checked = false;
-                MessageBox.Show("兩種端口範圍一次只能選擇一種", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Status_Bar_FunctionReturn.Text = "錯誤: 請先確認範圍格式!";
                 Status_Bar_FunctionReturn.ForeColor = Color.Red;
                 Status_Bar_Button.Text = "動作: 開始按鈕已停止作用!";
                 Status_Bar_RunStatus.Text = "執行狀態: 執行被中斷!";
                 StatusStrip.Refresh();
+                MessageBox.Show("兩種端口範圍一次只能選擇一種", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             if (checkBox1.Checked == false && checkBox2.Checked == false) //如果兩個選項同時勾選，則預設勾選單port。
             {
-                checkBox2.Checked = false;
-                MessageBox.Show("兩種端口範圍一次只能選擇一種", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Status_Bar_FunctionReturn.Text = "錯誤: 請先確認範圍格式!";
                 Status_Bar_FunctionReturn.ForeColor = Color.Red;
                 Status_Bar_Button.Text = "動作: 開始按鈕已停止作用!";
                 Status_Bar_RunStatus.Text = "執行狀態: 執行被中斷!";
                 StatusStrip.Refresh();
+                checkBox1.Checked = true;
+                MessageBox.Show("請選擇其中一種範圍", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             if (checkBox1.Checked == true)
@@ -101,13 +100,13 @@ namespace NewPingTool
                 //檢查單一端口號的文字框
                 if (string.IsNullOrWhiteSpace(SinglePorttextBox.Text) || !SinglePorttextBox.Text.All(char.IsDigit) || Convert.ToInt32(SinglePorttextBox.Text) < 1)
                 {
-                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     SinglePorttextBox.Text = "格式錯誤!";
                     Status_Bar_FunctionReturn.Text = "錯誤: 請修正端口號碼錯誤!";
                     Status_Bar_FunctionReturn.ForeColor = Color.Red;
                     Status_Bar_Button.Text = "動作: 開始按鈕已停止作用!";
                     Status_Bar_RunStatus.Text = "執行狀態: 執行被中斷!";
                     StatusStrip.Refresh();
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     return;
                 }
 
@@ -126,8 +125,8 @@ namespace NewPingTool
                 //修改狀態
                 Status_Bar_FunctionReturn.Text = "結果: 等待中...";
                 Status_Bar_Button.Text = "動作: 開始按鈕作用中!";
-                Status_Bar_RunStatus.Text = "執行狀態: 執行中...";
-                Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
+                Status_Bar_RunStatus.Text = "執行狀態: 初始化執行中...";
+                Status_Bar_FunctionReturn.ForeColor = Color.DarkGoldenrod;
                 StatusStrip.Refresh();
 
                 //執行作業
@@ -139,6 +138,7 @@ namespace NewPingTool
                     Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
                     Status_Bar_Button.Text = "動作: 開始按鈕執行完成!";
                     Status_Bar_RunStatus.Text = "執行狀態: 結束!";
+                    StatusStrip.Refresh();
 
                 }
                 else
@@ -149,6 +149,7 @@ namespace NewPingTool
                     Status_Bar_Button.Text = "動作: 開始按鈕執行完成!";
                     Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
                     Status_Bar_RunStatus.Text = "執行狀態: 結束!";
+                    StatusStrip.Refresh();
                 }
             }
             else if (checkBox2.Checked == true)//如果多端口
@@ -156,33 +157,33 @@ namespace NewPingTool
                 //檢查form textbox的端口號的文字框
                 if (string.IsNullOrWhiteSpace(Multiple_Form_textbox.Text) || !Multiple_Form_textbox.Text.All(char.IsDigit) || Convert.ToInt32(Multiple_Form_textbox.Text) < 1)
                 {
-                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     Multiple_Form_textbox.Text = "格式錯誤!"; //提示使用者哪一個文字盒錯誤
                     Status_Bar_FunctionReturn.Text = "錯誤: 請修正起始端口號碼錯誤!";
                     Status_Bar_FunctionReturn.ForeColor = Color.Red;
                     Status_Bar_Button.Text = "動作: 開始按鈕已停止作用!";
                     Status_Bar_RunStatus.Text = "執行狀態: 執行被中斷!";
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     return;
                 }
                 //檢查to textbox的端口號的文字框
                 if (string.IsNullOrWhiteSpace(Multiple_To_textbox.Text) || !Multiple_To_textbox.Text.All(char.IsDigit) || Convert.ToInt32(Multiple_To_textbox.Text) < 1)
                 {
-                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     Multiple_To_textbox.Text = "格式錯誤!";//提示使用者哪一個文字盒錯誤
                     Status_Bar_FunctionReturn.Text = "錯誤: 請修正結束端口號碼錯誤!";
                     Status_Bar_FunctionReturn.ForeColor = Color.Red;
                     Status_Bar_Button.Text = "動作: 開始按鈕已停止作用!";
                     Status_Bar_RunStatus.Text = "執行狀態: 執行被中斷!";
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     return;
                 }
                 //檢查延遲變數的值
                 if (string.IsNullOrWhiteSpace(Delay_textBox.Text) || !Delay_textBox.Text.All(char.IsDigit) || Convert.ToInt32(Delay_textBox.Text) < 1)
                 {
-                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     Status_Bar_FunctionReturn.Text = "錯誤: 請修正延遲格式錯誤!";
                     Status_Bar_FunctionReturn.ForeColor = Color.Red;
                     Status_Bar_Button.Text = "動作: 開始按鈕已停止作用!";
                     Status_Bar_RunStatus.Text = "執行狀態: 執行被中斷!";
+                    MessageBox.Show("端口號碼不可以留空或者非數字或者小於1", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     return;
                 }
                 Status_Bar_FunctionReturn.Text = "結果: 正在執行多端口測試...";
@@ -248,18 +249,17 @@ namespace NewPingTool
             }
             else
             {
-                MessageBox.Show("目標: " + OrIPAddress + "(" + ConvertipHost + ")" + "\n端口: " + Port + "\n結果: 目標位置無效!\n", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 AddSubItems(OrIPAddress.ToString(), ConvertipHost, Port, false, "目標位置無效");//紀錄
                 Status_Bar_FunctionReturn.Text = "執行未完成(失敗!)";
                 Status_Bar_Button.Text = "動作: 開始按鈕執行完成!";
                 Status_Bar_RunStatus.Text = "執行狀態: 因為意外而結束!";
                 Status_Bar_FunctionReturn.ForeColor = Color.Red;
+                MessageBox.Show("目標: " + OrIPAddress + "(" + ConvertipHost + ")" + "\n端口: " + Port + "\n結果: 目標位置無效!\n", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
             //檢查通過，開始執行
             TcpClient tcpScanner = new TcpClient();
-            Status_Bar_RunStatus.Text = "執行狀態: 建立TCP連線....";
-            Status_Bar_FunctionReturn.ForeColor = Color.DarkGoldenrod;
+            Status_Bar_RunStatus.Text = "執行狀態: 正在建立TCP連線....";
             try
             {
                 if (!tcpScanner.ConnectAsync(OrIPAddress, Port).Wait(Delay))
@@ -289,12 +289,13 @@ namespace NewPingTool
             {
                 tcpScanner.Close();
                 tcpScanner.Dispose();
-                MessageBox.Show("目標: " + OrIPAddress + "(" + ConvertipHost + ")" + "\n端口: " + Port + "\n結果: 測試過程中存在意外\n" + "原因: " + ex.Message, "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                AddSubItems(OrIPAddress.ToString(), ConvertipHost , Port, false, ex.Message);//紀錄
                 Status_Bar_FunctionReturn.Text = "執行未完成(失敗!)";
                 Status_Bar_Button.Text = "動作: 開始按鈕執行完成!";
                 Status_Bar_FunctionReturn.ForeColor = Color.DarkGoldenrod;
                 Status_Bar_RunStatus.Text = "執行狀態: 因為意外而結束!";
+                AddSubItems(OrIPAddress.ToString(), ConvertipHost , Port, false, ex.Message);//紀錄
+                MessageBox.Show("目標: " + OrIPAddress + "(" + ConvertipHost + ")" + "\n端口: " + Port + "\n結果: 測試過程中存在意外\n" + "原因: " + ex.Message, "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 return false;
             }
         }
@@ -306,43 +307,40 @@ namespace NewPingTool
             if (IPAddress.TryParse(OrIPAddress, out _) == true || IPAddress.TryParse(OrIPAddress, out _) == false)
             {
                 Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...";
-                Status_Bar_FunctionReturn.ForeColor = Color.DarkGoldenrod;
                 ipHost = DoGetHostEntry(OrIPAddress);
                 if (ipHost == IPAddress.None)
                 {
                     ConvertipHost = "解析不能";
                     Status_Bar_RunStatus.Text = "執行狀態: 解析完成...";
-                    Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
                 }
                 else if (Convert.ToString(ipHost) == "0.0.0.0" || Convert.ToString(ipHost) == "127.0.0.1")
                 {
                     ConvertipHost = "本機位置";
                     Status_Bar_RunStatus.Text = "執行狀態: 解析完成...";
-                    Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
                 }
                 else if (ipHost == null)
                 {
                     ConvertipHost = "該主機不可解析";
                     Status_Bar_RunStatus.Text = "執行狀態: 解析完成...";
-                    Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
                 }
                 else
                 {
                     ConvertipHost = Convert.ToString(ipHost);
                     Status_Bar_RunStatus.Text = "執行狀態: 解析完成...";
-                    Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
                 }
             }
             else
             {
-                MessageBox.Show("目標: " + OrIPAddress + "(" + ConvertipHost + ")" + "\n端口: " + Port + "\n結果: 由於目標位置無效，自動掃描作業已終止!\n", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                
                 AddSubItems(OrIPAddress.ToString(), ConvertipHost, Port, false, "目標位置無效");//紀錄
                 Status_Bar_FunctionReturn.Text = "結果:  執行未完成(失敗!)";
                 Status_Bar_Button.Text = "動作: 開始按鈕執行完成!";
                 Status_Bar_RunStatus.Text = "執行狀態: 因為意外而結束!";
                 Status_Bar_FunctionReturn.ForeColor = Color.Red;
+                MessageBox.Show("目標: " + OrIPAddress + "(" + ConvertipHost + ")" + "\n端口: " + Port + "\n結果: 由於目標位置無效，自動掃描作業已終止!\n", "測試結果:", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
             //開始測試
             TcpClient tcpScanner = new TcpClient();
             try
@@ -352,7 +350,7 @@ namespace NewPingTool
                     tcpScanner.Close();
                     tcpScanner.Dispose();
                     AddSubItems(OrIPAddress.ToString(), ConvertipHost, Port, false, "等待回應超時");//紀錄
-                    Status_Bar_RunStatus.Text = "結果: 本次測試完成...";
+                    Status_Bar_RunStatus.Text = "執行狀態:  本次測試完成...";
                     Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
                     return;
                 }
@@ -362,8 +360,9 @@ namespace NewPingTool
                     tcpScanner.Close();
                     tcpScanner.Dispose();
                     AddSubItems(OrIPAddress.ToString(), ConvertipHost, Port, true, "該端口有服務正在監聽");//紀錄
-                    Status_Bar_RunStatus.Text = "結果: 本次測試完成...";
+                    Status_Bar_RunStatus.Text = "執行狀態:  本次測試完成...";
                     Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
+                    StatusStrip.Refresh();
                     return;
                 }
             }
@@ -376,6 +375,7 @@ namespace NewPingTool
                 Status_Bar_Button.Text = "動作: 開始按鈕執行完成!";
                 Status_Bar_RunStatus.Text = "執行狀態: 因為意外而結束!";
                 Status_Bar_FunctionReturn.ForeColor = Color.DarkGoldenrod;
+                StatusStrip.Refresh();
                 return;
             }
         }
@@ -447,16 +447,19 @@ namespace NewPingTool
             MultData_listView.EnsureVisible(MultData_listView.Items.Count - 1);
 
         }
-        public static IPAddress DoGetHostEntry(string hostname)//取得主機位置
+        public IPAddress DoGetHostEntry(string hostname)//取得主機位置
         {
 
             IPAddress GetEdIp = null;
+            Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(1)";
+            StatusStrip.Refresh();
             try
             {
                 IPHostEntry host = Dns.GetHostEntry(hostname);
 
                 //Console.WriteLine($"GetHostEntry({hostname}) returns:");
-
+                Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(2)";
+                StatusStrip.Refresh();
                 foreach (IPAddress address in host.AddressList)
                 {
                     return address;
@@ -465,12 +468,15 @@ namespace NewPingTool
             }
             catch
             {
+                Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(3)";
+                StatusStrip.Refresh();
                 return GetEdIp;
             }
         }
         public void SetListView() //list view設定建立
         {
             //MultData_listView.UseItemStyleForSubItems = false;
+            MultData_listView.Items.Clear();//清除開發範例用之item
         }
 
         private void MuitTimer_Tick(object sender, EventArgs e)//順向port ping計時器
@@ -516,18 +522,45 @@ namespace NewPingTool
             Status_Bar_Button.Text = "動作: 清除執行完成!";
             Status_Bar_RunStatus.Text = "執行狀態: 已完成!";
             Status_Bar_FunctionReturn.ForeColor = Color.DarkGreen;
+            StatusStrip.Refresh();
             return;
         }
 
         private void Stop_Button_Click(object sender, EventArgs e)
         {
-            MuitTimer.Stop();
-            MuitTimerRef.Stop();
-            Status_Bar_FunctionReturn.Text = "結果: 執行已被中止!";
-            Status_Bar_Button.Text = "動作: 停止按鈕執行完成!";
-            Status_Bar_RunStatus.Text = "執行狀態: 多端口測試作業已被中止!";
-            Status_Bar_FunctionReturn.ForeColor = Color.DarkGoldenrod;
-            return;
+            if (MuitTimer.Enabled || MuitTimerRef.Enabled)
+            {
+                MuitTimer.Stop();
+                MuitTimerRef.Stop();
+                Status_Bar_FunctionReturn.Text = "結果: 執行已被中止!";
+                Status_Bar_Button.Text = "動作: 停止按鈕執行完成!";
+                Status_Bar_RunStatus.Text = "執行狀態: 多端口測試作業已被中止!";
+                Status_Bar_FunctionReturn.ForeColor = Color.DarkGoldenrod;
+                return;
+            }
+            else
+            {
+                Status_Bar_FunctionReturn.Text = "結果: 沒有任何作業被中止!";
+                Status_Bar_Button.Text = "動作: 停止按鈕執行完成!";
+                Status_Bar_RunStatus.Text = "執行狀態: 沒有執行中的作業!";
+                Status_Bar_FunctionReturn.ForeColor = Color.DarkGoldenrod;
+                return;
+            }
+        }
+
+        private void Status_Bar_Button_TextChanged(object sender, EventArgs e)
+        {
+            StatusStrip.Refresh();
+        }
+
+        private void Status_Bar_FunctionReturn_TextChanged(object sender, EventArgs e)
+        {
+            StatusStrip.Refresh();
+        }
+
+        private void Status_Bar_RunStatus_TextChanged(object sender, EventArgs e)
+        {
+            StatusStrip.Refresh();
         }
     }
 }

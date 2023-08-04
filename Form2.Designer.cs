@@ -29,7 +29,13 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem("");
+            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
+            "00:00:00.00",
+            "google.com",
+            "255.255.255.255",
+            "25565",
+            "成功",
+            ""}, -1);
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form2));
             this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.checkBox2 = new System.Windows.Forms.CheckBox();
@@ -59,7 +65,6 @@
             this.Status_bar_separate2 = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_Bar_RunStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.Progress_Bar = new System.Windows.Forms.ToolStripProgressBar();
             this.Stop_Button = new System.Windows.Forms.Button();
             this.StatusStrip.SuspendLayout();
             this.SuspendLayout();
@@ -191,6 +196,8 @@
             this.fail_reason});
             this.MultData_listView.Font = new System.Drawing.Font("新細明體", 12F);
             this.MultData_listView.HideSelection = false;
+            listViewItem1.Checked = true;
+            listViewItem1.StateImageIndex = 1;
             this.MultData_listView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
             listViewItem1});
             this.MultData_listView.Location = new System.Drawing.Point(265, 8);
@@ -204,17 +211,17 @@
             // time
             // 
             this.time.Text = "時間";
-            this.time.Width = 110;
+            this.time.Width = 86;
             // 
             // Ipaddress_Data
             // 
             this.Ipaddress_Data.Text = "目標";
-            this.Ipaddress_Data.Width = 121;
+            this.Ipaddress_Data.Width = 118;
             // 
             // Ipaddress_Convert_Data
             // 
             this.Ipaddress_Convert_Data.Text = "目標主機IP";
-            this.Ipaddress_Convert_Data.Width = 111;
+            this.Ipaddress_Convert_Data.Width = 131;
             // 
             // port
             // 
@@ -228,7 +235,7 @@
             // fail_reason
             // 
             this.fail_reason.Text = "原因(如果有)";
-            this.fail_reason.Width = 200;
+            this.fail_reason.Width = 248;
             // 
             // MuitTimer
             // 
@@ -261,8 +268,7 @@
             this.Status_Bar_FunctionReturn,
             this.Status_bar_separate2,
             this.Status_Bar_RunStatus,
-            this.Status_bar_separate3,
-            this.Progress_Bar});
+            this.Status_bar_separate3});
             this.StatusStrip.Location = new System.Drawing.Point(0, 174);
             this.StatusStrip.Name = "StatusStrip";
             this.StatusStrip.Size = new System.Drawing.Size(1016, 25);
@@ -274,6 +280,7 @@
             this.Status_Bar_Button.Name = "Status_Bar_Button";
             this.Status_Bar_Button.Size = new System.Drawing.Size(147, 20);
             this.Status_Bar_Button.Text = "Status_Bar_Button";
+            this.Status_Bar_Button.TextChanged += new System.EventHandler(this.Status_Bar_Button_TextChanged);
             // 
             // Status_bar_separate
             // 
@@ -287,6 +294,7 @@
             this.Status_Bar_FunctionReturn.Name = "Status_Bar_FunctionReturn";
             this.Status_Bar_FunctionReturn.Size = new System.Drawing.Size(161, 20);
             this.Status_Bar_FunctionReturn.Text = "Status_Bar_Function";
+            this.Status_Bar_FunctionReturn.TextChanged += new System.EventHandler(this.Status_Bar_FunctionReturn_TextChanged);
             // 
             // Status_bar_separate2
             // 
@@ -299,17 +307,13 @@
             this.Status_Bar_RunStatus.Name = "Status_Bar_RunStatus";
             this.Status_Bar_RunStatus.Size = new System.Drawing.Size(86, 20);
             this.Status_Bar_RunStatus.Text = "RunStatus";
+            this.Status_Bar_RunStatus.TextChanged += new System.EventHandler(this.Status_Bar_RunStatus_TextChanged);
             // 
             // Status_bar_separate3
             // 
             this.Status_bar_separate3.Name = "Status_bar_separate3";
             this.Status_bar_separate3.Size = new System.Drawing.Size(13, 20);
             this.Status_bar_separate3.Text = "|";
-            // 
-            // Progress_Bar
-            // 
-            this.Progress_Bar.Name = "Progress_Bar";
-            this.Progress_Bar.Size = new System.Drawing.Size(100, 19);
             // 
             // Stop_Button
             // 
@@ -345,6 +349,7 @@
             this.Controls.Add(this.SinglePorttextBox);
             this.Controls.Add(this.checkBox2);
             this.Controls.Add(this.checkBox1);
+            this.DoubleBuffered = true;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form2";
             this.Text = "端口測試工具";
@@ -383,7 +388,6 @@
         private System.Windows.Forms.ToolStripStatusLabel Status_bar_separate;
         private System.Windows.Forms.ToolStripStatusLabel Status_Bar_FunctionReturn;
         private System.Windows.Forms.ToolStripStatusLabel Status_bar_separate2;
-        private System.Windows.Forms.ToolStripProgressBar Progress_Bar;
         private System.Windows.Forms.Button Stop_Button;
         private System.Windows.Forms.ToolStripStatusLabel Status_Bar_RunStatus;
         private System.Windows.Forms.ToolStripStatusLabel Status_bar_separate3;
