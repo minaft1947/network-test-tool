@@ -163,6 +163,7 @@ namespace NewPingTool
             this.LogsValue_High = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem11 = new System.Windows.Forms.ToolStripMenuItem();
             this.Value_HighArea_High = new System.Windows.Forms.ToolStripTextBox();
+            this.LogsValue_Reset = new System.Windows.Forms.ToolStripMenuItem();
             this.Status_Menu = new System.Windows.Forms.ToolStripMenuItem();
             this.StatusBar_MessageColor_Set = new System.Windows.Forms.ToolStripMenuItem();
             this.Status_Messager_InfoColor_Set = new System.Windows.Forms.ToolStripMenuItem();
@@ -170,6 +171,7 @@ namespace NewPingTool
             this.Status_Messager_WarnColor_Set = new System.Windows.Forms.ToolStripMenuItem();
             this.Status_Messager_ErrorColor_Set = new System.Windows.Forms.ToolStripMenuItem();
             this.Status_Messager_SeriousErrorColor_Set = new System.Windows.Forms.ToolStripMenuItem();
+            this.Status_Messager_Color_Reset = new System.Windows.Forms.ToolStripMenuItem();
             this.RunTimer = new System.Windows.Forms.Timer(this.components);
             this.SetRunTimer = new System.Windows.Forms.Timer(this.components);
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
@@ -178,8 +180,7 @@ namespace NewPingTool
             this.StatusStrip = new System.Windows.Forms.StatusStrip();
             this.Status_bar_separate = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.LogsValue_Reset = new System.Windows.Forms.ToolStripMenuItem();
-            this.Status_Messager_Color_Reset = new System.Windows.Forms.ToolStripMenuItem();
+            this.StopTimer = new System.Windows.Forms.Timer(this.components);
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             flowLayoutPanel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -272,6 +273,7 @@ namespace NewPingTool
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
             this.chart1.UseWaitCursor = true;
+            this.chart1.DoubleClick += new System.EventHandler(this.chart1_DoubleClick);
             // 
             // groupBox1
             // 
@@ -765,7 +767,7 @@ namespace NewPingTool
             this.groupBox2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.groupBox2.Location = new System.Drawing.Point(-9, 16);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(6, 21);
+            this.groupBox2.Size = new System.Drawing.Size(6, 5);
             this.groupBox2.TabIndex = 10;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "圖表";
@@ -942,7 +944,7 @@ namespace NewPingTool
             // Set_Menu_Cfg_RunMethod_Timer
             // 
             this.Set_Menu_Cfg_RunMethod_Timer.Name = "Set_Menu_Cfg_RunMethod_Timer";
-            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(98, 22);
             this.Set_Menu_Cfg_RunMethod_Timer.Text = "時間";
             this.Set_Menu_Cfg_RunMethod_Timer.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Timer_Click);
             // 
@@ -951,7 +953,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_RunMethod_Counter.Checked = true;
             this.Set_Menu_Cfg_RunMethod_Counter.CheckState = System.Windows.Forms.CheckState.Checked;
             this.Set_Menu_Cfg_RunMethod_Counter.Name = "Set_Menu_Cfg_RunMethod_Counter";
-            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(180, 22);
+            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(98, 22);
             this.Set_Menu_Cfg_RunMethod_Counter.Text = "次數";
             this.Set_Menu_Cfg_RunMethod_Counter.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Counter_Click);
             // 
@@ -1181,14 +1183,14 @@ namespace NewPingTool
             // Tool_Menu_GetInternet
             // 
             this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
-            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(180, 22);
+            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(146, 22);
             this.Tool_Menu_GetInternet.Text = "網路卡資訊";
             this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
             // 
             // Tool_Menu_GetLocateIP
             // 
             this.Tool_Menu_GetLocateIP.Name = "Tool_Menu_GetLocateIP";
-            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(180, 22);
+            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(146, 22);
             this.Tool_Menu_GetLocateIP.Text = "取得本機位置";
             this.Tool_Menu_GetLocateIP.Click += new System.EventHandler(this.Tool_Menu_GetLocateIP_Click);
             // 
@@ -1198,7 +1200,7 @@ namespace NewPingTool
             this.Tool_Menu_OutputLog_txt,
             this.Tool_Menu_OutputLog_csv});
             this.Tool_Menu_OutputLogs.Name = "Tool_Menu_OutputLogs";
-            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(180, 22);
+            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(146, 22);
             this.Tool_Menu_OutputLogs.Text = "匯出記錄檔";
             // 
             // Tool_Menu_OutputLog_txt
@@ -1218,7 +1220,7 @@ namespace NewPingTool
             // PortTestTool_ToolStripMenuItem
             // 
             this.PortTestTool_ToolStripMenuItem.Name = "PortTestTool_ToolStripMenuItem";
-            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(146, 22);
             this.PortTestTool_ToolStripMenuItem.Text = "端口測試工具";
             this.PortTestTool_ToolStripMenuItem.Click += new System.EventHandler(this.PortTestTool_ToolStripMenuItem_Click);
             // 
@@ -1312,6 +1314,13 @@ namespace NewPingTool
             this.Value_HighArea_High.Size = new System.Drawing.Size(226, 23);
             this.Value_HighArea_High.Text = "200";
             // 
+            // LogsValue_Reset
+            // 
+            this.LogsValue_Reset.Name = "LogsValue_Reset";
+            this.LogsValue_Reset.Size = new System.Drawing.Size(194, 22);
+            this.LogsValue_Reset.Text = "恢復預設值";
+            this.LogsValue_Reset.Click += new System.EventHandler(this.LogsValue_Reset_Click);
+            // 
             // Status_Menu
             // 
             this.Status_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -1370,6 +1379,13 @@ namespace NewPingTool
             this.Status_Messager_SeriousErrorColor_Set.Text = "設定嚴重錯誤資訊顏色";
             this.Status_Messager_SeriousErrorColor_Set.Click += new System.EventHandler(this.Status_Messager_SeriousErrorColor_Set_Click);
             // 
+            // Status_Messager_Color_Reset
+            // 
+            this.Status_Messager_Color_Reset.Name = "Status_Messager_Color_Reset";
+            this.Status_Messager_Color_Reset.Size = new System.Drawing.Size(194, 22);
+            this.Status_Messager_Color_Reset.Text = "恢復預設值";
+            this.Status_Messager_Color_Reset.Click += new System.EventHandler(this.Status_Messager_Color_Reset_Click);
+            // 
             // RunTimer
             // 
             this.RunTimer.Interval = 1000;
@@ -1423,19 +1439,9 @@ namespace NewPingTool
             this.Status_bar_separate3.Size = new System.Drawing.Size(13, 20);
             this.Status_bar_separate3.Text = "|";
             // 
-            // LogsValue_Reset
+            // StopTimer
             // 
-            this.LogsValue_Reset.Name = "LogsValue_Reset";
-            this.LogsValue_Reset.Size = new System.Drawing.Size(194, 22);
-            this.LogsValue_Reset.Text = "恢復預設值";
-            this.LogsValue_Reset.Click += new System.EventHandler(this.LogsValue_Reset_Click);
-            // 
-            // Status_Messager_Color_Reset
-            // 
-            this.Status_Messager_Color_Reset.Name = "Status_Messager_Color_Reset";
-            this.Status_Messager_Color_Reset.Size = new System.Drawing.Size(194, 22);
-            this.Status_Messager_Color_Reset.Text = "恢復預設值";
-            this.Status_Messager_Color_Reset.Click += new System.EventHandler(this.Status_Messager_Color_Reset_Click);
+            this.StopTimer.Interval = 1000;
             // 
             // Form1
             // 
@@ -1602,6 +1608,7 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem Status_Messager_InfoColor_Set;
         private System.Windows.Forms.ToolStripMenuItem LogsValue_Reset;
         private System.Windows.Forms.ToolStripMenuItem Status_Messager_Color_Reset;
+        private System.Windows.Forms.Timer StopTimer;
     }
 }
 

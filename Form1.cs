@@ -1625,6 +1625,8 @@ namespace NewPingTool
                 MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
             chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
+            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
+            
             ChangeStatus("已設定!", Normal, "已將\"圖表左邊延遲(Y軸)線體粗細\"預設值改為填入的值", info);
         }
 
@@ -1641,6 +1643,7 @@ namespace NewPingTool
             {
                 MessageBox.Show("不建議將圖表X軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
+            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
             chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
             ChangeStatus("已設定!", Normal, "已將\"圖表底部延遲(X軸)線體粗細\"預設值改為填入的值", info);
         }
@@ -1891,6 +1894,20 @@ namespace NewPingTool
             Value_MediumArea_High.Text = "100";
             Value_LowArea_High.Text = "50";
             ChangeStatus("已設定!", Normal, "已將圖表顏色界線值域回復至預設值!", info);
+        }
+
+        private void chart1_DoubleClick(object sender, EventArgs e)
+        {
+            if (chart1.ChartAreas[0].AxisX.ScrollBar.Enabled == true)
+            {
+                chart1.ChartAreas[0].AxisX.ScrollBar.Enabled = false;
+                ChangeStatus("已設定!", Normal, "已將圖表滑條隱藏!", info);
+            }
+            else
+            {
+                chart1.ChartAreas[0].AxisX.ScrollBar.Enabled = true;
+                ChangeStatus("已設定!", Normal, "已將圖表華調顯示!", info);
+            }
         }
     }
 }
