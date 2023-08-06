@@ -82,6 +82,7 @@ namespace NewPingTool
             chartArea.AxisX.MajorGrid.LineWidth = 1;
             chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chartArea.AxisY.MajorGrid.LineWidth = 1;
+            chart1.Cursor = default;
             ToolTip toolTip = new ToolTip();
             ToolTip toolTip2 = new ToolTip();
             ToolTip toolTip3 = new ToolTip();
@@ -808,6 +809,11 @@ namespace NewPingTool
                 ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"設定高延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
+            if (PrecisionDeviationTips == false) //提示
+            {
+                MessageBox.Show("如果發現次數與經過時間不是剛好的，那是因為目標ping有延遲回應所導致，如果有時間精度控制的需要，請使用計時器模式執行。\n\n※在軟體每次重開後該提示都只會出現一次。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                PrecisionDeviationTips = true;
+            }
 
             //如果使用計時器執行
             if (UseTimer)
@@ -981,11 +987,6 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
-            }
-            else if(textBox2.Text != "1000" && PrecisionDeviationTips == false)
-            {
-                MessageBox.Show("若是執行間格非1秒整(1000)，則執行時間與次數將會出現差值，如果要求精準的次數控制，那麼我不建議調整該數值。\n\n舉例: 理論上200毫秒間隔在1秒內只會執行5次ping，但實際上它可能是6次甚至7次，由於這是多計時器與程式碼執行阻塞的微小時間差導致，同時也有可能是邏輯漏洞，但是目前未發現解方。\n\n※在軟體每次重開後該提示都只會出現一次。","提示:",MessageBoxButtons.OK,MessageBoxIcon.Question);
-                PrecisionDeviationTips =true;
             }
             else
             {
@@ -1901,12 +1902,14 @@ namespace NewPingTool
             if (chart1.ChartAreas[0].AxisX.ScrollBar.Enabled == true)
             {
                 chart1.ChartAreas[0].AxisX.ScrollBar.Enabled = false;
+                chart1.ChartAreas[0].AxisY.ScrollBar.Enabled = false;
                 ChangeStatus("已設定!", Normal, "已將圖表滑條隱藏!", info);
             }
             else
             {
                 chart1.ChartAreas[0].AxisX.ScrollBar.Enabled = true;
-                ChangeStatus("已設定!", Normal, "已將圖表華調顯示!", info);
+                chart1.ChartAreas[0].AxisY.ScrollBar.Enabled = true;
+                ChangeStatus("已設定!", Normal, "已將圖表滑條顯示!", info);
             }
         }
     }
