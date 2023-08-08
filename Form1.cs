@@ -30,6 +30,8 @@ namespace NewPingTool
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//成功次數計數器
         int TTL = 128; //存活時間
+        //int ToutCounter = 0;
+        string Locate_Comparison; //位置比對
         long MaxMs = 0; //最大延遲
         long MinMs = 0; //最小延遲
         long NowMs = 0; //現在延遲
@@ -105,7 +107,7 @@ namespace NewPingTool
             toolTip2.SetToolTip(textBox2, "此處意旨每執行一次測試動作之相隔時間。\n由於執行精度問題不建議將數值設置得太小,\n不可為空，僅限數字，以毫秒為單位。");
             toolTip3.SetToolTip(textBox3, "填入需要的執行次數，如果不限次數請留空或者填入\"-1\"。");
             toolTip4.SetToolTip(textBox4, "次數紀錄區，顯示已經執行幾次。");
-            toolTip5.SetToolTip(textBox5, "最大等待時間意旨超過該區域內規定時間則判定超時。\n由於程式整體執行流暢度考量，最大延遲不建議超過5秒(即5000)\n單位為毫秒，若留空則預設999。\n不建議將直設得太小，否則無效。\n※幾使timeout也有可能收到回覆封包");
+            toolTip5.SetToolTip(textBox5, "最大等待時間意旨超過該區域內規定時間則判定超時。\n由於程式整體執行流暢度考量，最大延遲不建議超過5秒(即5000)\n單位為毫秒，若留空則預設1000。\n不建議將直設得太小，否則無效。\n※幾使timeout也有可能收到回覆封包");
             toolTip6.SetToolTip(chart1, "這是將延遲數值轉換得出的圖表\n若測試結果為失敗或者超時將不會繪製圖表。");
             toolTip7.SetToolTip(Logs_listView, "此處將記錄所有執行結果，不論成敗。");
             toolTip8.SetToolTip(textBox6, "紀錄ping執行過程中\"最高\"延遲。");
@@ -195,15 +197,15 @@ namespace NewPingTool
             //取得ipaddress
             locate = textBox1.Text;
             //檢查ip位置
-            if (string.IsNullOrWhiteSpace(textBox1.Text) || textBox1.Text == "")
-            {
-                ReNewTimer.Stop();
-                RunTimer.Stop();
-                SetRunTimer.Stop();
-                MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                ChangeStatus("測試作業被中斷!", Warn, "請更換或修正IP位置，因為該目標不可通!", Error);
-                return;
-            }
+            //if (IPAddress.TryParse(locate, out _) == false)
+            //{
+            //    ReNewTimer.Stop();
+            //    RunTimer.Stop();
+            //    SetRunTimer.Stop();
+            //    MessageBox.Show("請更換有效的IP位置或者稍後在試，因為目標主機目前不可ping通。\n原因: 擲回該錯誤的原因也有可能是因為目標防火牆阻擋了ICMP封包的傳送", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            //    ChangeStatus("測試作業被中斷!", Warn, "請更換或修正IP位置，因為該目標不可通!", Error);
+            //    return;
+            //}
 
             try
             {
@@ -289,15 +291,24 @@ namespace NewPingTool
                 else if (r.Status == IPStatus.TimedOut)
                 {
                     AddLogsItems(locate.ToString(), -1, -1, "Error", "Error", "等待回應超時");
-                    //listBox1.Items.Add("請求: " + locate.ToString() + " 等待超時(失敗)");
                     PingFail++;
                     PingRun++;
                     textBox10.Text = Convert.ToString(PingFail);
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: TOut";
+                    //ToutCounter++; //預留的參數
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
                     ChangeStatus("測試作業進行中!", Normal, "等待超時，失敗...(Tout)。", Error);
+                    //預留未來更新[測試錯誤超過次數時自動停止]
+                    //if(ToutCounter == 10)
+                    //{
+                    //    ReNewTimer.Stop();
+                    //    RunTimer.Stop();
+                    //    SetRunTimer.Stop();
+                    //    MessageBox.Show("由於超時次數已經超過10次，目前可以猜測目標網域被註銷或主機停機中。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    //    ChangeStatus("測試作業因為到達測試失敗限制而終止!", Warn, "錯誤次數到達限制(IP_Tout_Fall)。", SeriousError);
+                    //}
                 }
                 else if (r.Status == IPStatus.BadDestination)
                 {
@@ -725,7 +736,7 @@ namespace NewPingTool
             {
                 Data_Item_Delay.ForeColor = Color.DarkGoldenrod;
             }
-            else if (Delay > Convert.ToInt32(Value_MediumArea_High.Text) && Delay < Convert.ToInt32(Value_HighArea_High) && LogsColor.Checked == true)//高
+            else if (Delay > Convert.ToInt32(Value_MediumArea_High.Text) && Delay < Convert.ToInt32(Value_HighArea_High.Text) && LogsColor.Checked == true)//高
             {
                 Data_Item_Delay.ForeColor = Color.Salmon;
             }
@@ -763,6 +774,13 @@ namespace NewPingTool
         private void button1_Click(object sender, EventArgs e)//開始按鈕
         {
             //檢查資料
+            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            {
+                textBox1.Text = "127.0.0.1";
+                MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"目標\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
             if (string.IsNullOrWhiteSpace(textBox2.Text) || !textBox2.Text.All(char.IsDigit) || Convert.ToInt32(textBox2.Text) <= 0)
             {
                 MessageBox.Show("間格不可以留空或者非數字或者小於0", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
@@ -813,6 +831,12 @@ namespace NewPingTool
             {
                 MessageBox.Show("如果發現次數與經過時間不是剛好的，那是因為目標ping有延遲回應所導致，如果有時間精度控制的需要，請使用計時器模式執行。\n\n※在軟體每次重開後該提示都只會出現一次。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Question);
                 PrecisionDeviationTips = true;
+            }
+            if (Locate_Comparison != textBox1.Text)//如果目標位置不一樣，自動重製數值。
+            {
+                AvgMS = 0;
+                MinMs = 0;
+                MaxMs = 0;
             }
 
             //如果使用計時器執行
@@ -1023,7 +1047,7 @@ namespace NewPingTool
             if (string.IsNullOrWhiteSpace(textBox5.Text) || int.TryParse(TextBox13.Text, out _) == false)
             {
                 MessageBox.Show("請指定有效的延遲!\n格式: 只能是數字", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                textBox5.Text = "999";
+                textBox5.Text = "1000";
                 timeout = Convert.ToInt32(textBox5.Text);
 
                 ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"延遲\"的值，因為資料框中的格式錯誤!", SeriousError);
