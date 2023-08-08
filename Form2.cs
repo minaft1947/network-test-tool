@@ -451,14 +451,14 @@ namespace NewPingTool
         {
 
             IPAddress GetEdIp = null;
-            Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(1)";
+            Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(階段: 1)";
             StatusStrip.Refresh();
             try
             {
                 IPHostEntry host = Dns.GetHostEntry(hostname);
 
                 //Console.WriteLine($"GetHostEntry({hostname}) returns:");
-                Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(2)";
+                Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(階段: 2)";
                 StatusStrip.Refresh();
                 foreach (IPAddress address in host.AddressList)
                 {
@@ -468,7 +468,7 @@ namespace NewPingTool
             }
             catch
             {
-                Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(3)";
+                Status_Bar_RunStatus.Text = "執行狀態: 正在解析目標主機位置...(階段: 3)";
                 StatusStrip.Refresh();
                 return GetEdIp;
             }

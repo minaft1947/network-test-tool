@@ -34,7 +34,7 @@ namespace NewPingTool
         long MinMs = 0; //最小延遲
         long NowMs = 0; //現在延遲
         string locate;//目標位置
-        string IPAddress; //顯示用目標位置
+        string IpAddress; //顯示用目標位置
         string data;
         string ip1; //內網v4
         string ip2; //內網v6
@@ -222,21 +222,21 @@ namespace NewPingTool
                     //按照強制ipv4或v6輸出否則按照預設輸出
                     if (Set_Menu_Cfg_ForceV4.Checked)
                     {
-                        IPAddress = Convert.ToString(r.Address.MapToIPv4()); ;
+                        IpAddress = Convert.ToString(r.Address.MapToIPv4()); ;
                     }
                     else if (Set_Menu_Cfg_ForceV6.Checked)
                     {
-                        IPAddress = Convert.ToString(r.Address.MapToIPv6());
+                        IpAddress = Convert.ToString(r.Address.MapToIPv6());
                     }
                     else
                     {
-                        IPAddress = r.Address.ToString();
+                        IpAddress = r.Address.ToString();
                     }
 
 
                     //避免將可能產生例外的直接輸出資訊到函式
                     string text = r.RoundtripTime.ToString();
-                    string Ipaddress = locate + "(" + IPAddress + ")";
+                    string Ipaddress = locate + "(" + IpAddress + ")";
                     long DelayTime = r.RoundtripTime;
                     int PackSize = Encoding.ASCII.GetByteCount(data);
                     string TTL = string.Empty;
@@ -265,7 +265,7 @@ namespace NewPingTool
                     {
                         chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - Convert.ToInt32(Cfg_SetXPointsBox.Text);
                     }
-                    //計算平均值
+                    //計算平均值並更新圖表
                     AvgMS += r.RoundtripTime;
                     AvgT = AvgMS / ms_X;
                     chart1.Series[1].Points.AddXY(ms_X, AvgT);
@@ -1020,20 +1020,27 @@ namespace NewPingTool
         private void button5_Click(object sender, EventArgs e)
         {
             locate = textBox1.Text;
-            if (string.IsNullOrWhiteSpace(textBox5.Text))
+            if (string.IsNullOrWhiteSpace(textBox5.Text) || int.TryParse(TextBox13.Text, out _) == false)
             {
-                MessageBox.Show("請指定有效的延遲!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("請指定有效的延遲!\n格式: 只能是數字", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "999";
                 timeout = Convert.ToInt32(textBox5.Text);
 
                 ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"延遲\"的值，因為資料框中的格式錯誤!", SeriousError);
             }
-            else if (string.IsNullOrWhiteSpace(textBox1.Text) || textBox1.Text == "")
+            else if (string.IsNullOrWhiteSpace(textBox1.Text) || IPAddress.TryParse(textBox1.Text, out _) == false)
             {
-                MessageBox.Show("請使用有效的網路位址或ip位址!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("請使用有效的網路位址或ip位址!\n擲回此錯誤意味著格式錯誤(網域名、IPV4、IPV6)或者目標無法被解析", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox1.Text = "127.0.0.1";
 
                 ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"目標\"的值，因為資料框中的格式錯誤!", SeriousError);
+            }
+            else if (string.IsNullOrWhiteSpace(textBox5.Text) || int.TryParse(TextBox13.Text, out _) == false)
+            {
+                MessageBox.Show("請指定有效的封包大小!\n格式: 只能是數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                TextBox13.Text = "32";
+
+                ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"封包大小\"的值，因為資料框中的格式錯誤!", SeriousError);
             }
             else if (Set_Menu_Cfg_ForceV4.Checked & Set_Menu_Cfg_ForceV6.Checked)
             {
