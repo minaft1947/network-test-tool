@@ -1035,7 +1035,7 @@ namespace NewPingTool
 
                 ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"目標\"的值，因為資料框中的格式錯誤!", SeriousError);
             }
-            else if (string.IsNullOrWhiteSpace(textBox5.Text) || int.TryParse(TextBox13.Text, out _) == false)
+            else if (string.IsNullOrWhiteSpace(TextBox13.Text) || int.TryParse(TextBox13.Text, out _) == false)
             {
                 MessageBox.Show("請指定有效的封包大小!\n格式: 只能是數字", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 TextBox13.Text = "32";
