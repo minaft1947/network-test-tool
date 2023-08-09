@@ -31,7 +31,7 @@ namespace NewPingTool
         int PingRun = 0;//成功次數計數器
         int TTL = 128; //存活時間
         //int ToutCounter = 0;
-        string Locate_Comparison; //位置比對
+        //string Locate_Comparison; //位置比對
         long MaxMs = 0; //最大延遲
         long MinMs = 0; //最小延遲
         long NowMs = 0; //現在延遲
@@ -832,12 +832,12 @@ namespace NewPingTool
                 MessageBox.Show("如果發現次數與經過時間不是剛好的，那是因為目標ping有延遲回應所導致，如果有時間精度控制的需要，請使用計時器模式執行。\n\n※在軟體每次重開後該提示都只會出現一次。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Question);
                 PrecisionDeviationTips = true;
             }
-            if (Locate_Comparison != textBox1.Text)//如果目標位置不一樣，自動重製數值。
-            {
-                AvgMS = 0;
-                MinMs = 0;
-                MaxMs = 0;
-            }
+            //if (Locate_Comparison != textBox1.Text)//如果目標位置不一樣，自動重製數值。
+            //{
+            //    AvgMS = 0;
+            //    MinMs = 0;
+            //    MaxMs = 0;
+            //}
 
             //如果使用計時器執行
             if (UseTimer)
@@ -1094,6 +1094,7 @@ namespace NewPingTool
                 string arguments3 = "/K ping " + locate + " -w " + timeout + " -l " + Convert.ToInt32(TextBox13.Text) + " -n 10&&pause&&exit";
                 Process.Start("CMD.exe", arguments3);
             }
+            ChangeStatus("已啟動外部驗證作業!", Normal, "已成功建立並執行外部驗證作業!", info);
         }
 
         private void Tool_Menu_GetLocateIP_Click(object sender, EventArgs e)
