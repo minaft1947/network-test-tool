@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace NewPingTool
 {
-    public partial class Form2 : Form
+    public partial class PortTestForm : Form
     {
         int Form ;
         int To ;
@@ -15,7 +15,7 @@ namespace NewPingTool
         int RunAmount;
         int i = 0;
         string ConvertipHost;
-        public Form2(string IPaddRess)// Form2建構子
+        public PortTestForm(string IPaddRess)// Form2建構子
         {
             InitializeComponent();
             IPtextBox.Text = IPaddRess; //將IPtextBox.Text設定為從From1傳過來的資料

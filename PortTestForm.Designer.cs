@@ -1,6 +1,6 @@
 ﻿namespace NewPingTool
 {
-    partial class Form2
+    partial class PortTestForm
     {
         /// <summary>
         /// Required designer variable.
@@ -36,7 +36,7 @@
             "25565",
             "成功",
             ""}, -1);
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form2));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PortTestForm));
             this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.checkBox2 = new System.Windows.Forms.CheckBox();
             this.SinglePorttextBox = new System.Windows.Forms.TextBox();

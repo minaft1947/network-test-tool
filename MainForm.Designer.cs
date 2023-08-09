@@ -1,7 +1,7 @@
 ﻿
 namespace NewPingTool
 {
-    partial class Form1
+    partial class MainForm
     {
         /// <summary>
         /// 設計工具所需的變數。
@@ -50,7 +50,7 @@ namespace NewPingTool
             "256",
             "否",
             ""}, -1);
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -1443,7 +1443,7 @@ namespace NewPingTool
             // 
             this.StopTimer.Interval = 1000;
             // 
-            // Form1
+            // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
@@ -1458,7 +1458,7 @@ namespace NewPingTool
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.MenuStrip1;
-            this.Name = "Form1";
+            this.Name = "MainForm";
             this.Text = "網路延遲測試工具";
             this.Load += new System.EventHandler(this.Form1_Load);
             flowLayoutPanel1.ResumeLayout(false);

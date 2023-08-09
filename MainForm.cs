@@ -15,7 +15,7 @@ using IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.Interva
 
 namespace NewPingTool
 {
-    public partial class Form1 : Form
+    public partial class MainForm : Form
     {
         //全域變數與設定
         int RunIngTimer = 0;
@@ -56,7 +56,7 @@ namespace NewPingTool
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
-        public Form1()
+        public MainForm()
         {
             InitializeComponent();
             ChartArea chartArea = new ChartArea();
@@ -641,22 +641,22 @@ namespace NewPingTool
             if (MaxMs < NowMs)//如果當前延遲大於最大延遲
             {
                 MaxMs = NowMs;
-                textBox6.Text = Convert.ToString(NowMs);
+                textBox6.Text = Convert.ToString(NowMs) +"ms";
             }
             else if (textBox6.Text == "N/A")//如果當前最大值是N/A
             {
                 MaxMs = NowMs;
-                textBox6.Text = Convert.ToString(NowMs);
+                textBox6.Text = Convert.ToString(NowMs) + "ms";
             }
             if (MinMs > NowMs)//如果最小延遲小於當前延遲
             {
                 MinMs = NowMs;
-                textBox8.Text = Convert.ToString(NowMs);
+                textBox8.Text = Convert.ToString(NowMs) + "ms";
             }
             else if (textBox8.Text == "N/A")//如果當前最小延遲是N/A
             {
                 MinMs = NowMs;
-                textBox8.Text = Convert.ToString(NowMs);
+                textBox8.Text = Convert.ToString(NowMs) + "ms";
             }
         }
         public void ChangeStatus(string button,Color S_Button_color, string status, Color S_Status_color)
@@ -1741,7 +1741,7 @@ namespace NewPingTool
 
         private void PortTestTool_ToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form2 NewForm = new Form2(textBox1.Text);
+            PortTestForm NewForm = new PortTestForm(textBox1.Text);
             NewForm.Show(); //顯示Form2
         }
 
