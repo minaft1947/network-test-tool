@@ -73,9 +73,10 @@
             // 
             this.checkBox1.AutoSize = true;
             this.checkBox1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.checkBox1.Location = new System.Drawing.Point(10, 43);
+            this.checkBox1.Location = new System.Drawing.Point(13, 54);
+            this.checkBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(79, 19);
+            this.checkBox1.Size = new System.Drawing.Size(98, 23);
             this.checkBox1.TabIndex = 2;
             this.checkBox1.Text = "單端口: ";
             this.checkBox1.UseVisualStyleBackColor = true;
@@ -85,9 +86,10 @@
             // 
             this.checkBox2.AutoSize = true;
             this.checkBox2.Font = new System.Drawing.Font("新細明體", 11F);
-            this.checkBox2.Location = new System.Drawing.Point(10, 74);
+            this.checkBox2.Location = new System.Drawing.Point(13, 92);
+            this.checkBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(79, 19);
+            this.checkBox2.Size = new System.Drawing.Size(98, 23);
             this.checkBox2.TabIndex = 3;
             this.checkBox2.Text = "多端口: ";
             this.checkBox2.UseVisualStyleBackColor = true;
@@ -96,29 +98,30 @@
             // SinglePorttextBox
             // 
             this.SinglePorttextBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.SinglePorttextBox.Location = new System.Drawing.Point(83, 40);
+            this.SinglePorttextBox.Location = new System.Drawing.Point(111, 50);
+            this.SinglePorttextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.SinglePorttextBox.Name = "SinglePorttextBox";
             this.SinglePorttextBox.ReadOnly = true;
-            this.SinglePorttextBox.Size = new System.Drawing.Size(177, 27);
+            this.SinglePorttextBox.Size = new System.Drawing.Size(235, 31);
             this.SinglePorttextBox.TabIndex = 4;
             // 
             // Multiple_Form_textbox
             // 
             this.Multiple_Form_textbox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.Multiple_Form_textbox.Location = new System.Drawing.Point(83, 69);
-            this.Multiple_Form_textbox.Margin = new System.Windows.Forms.Padding(2);
+            this.Multiple_Form_textbox.Location = new System.Drawing.Point(111, 86);
+            this.Multiple_Form_textbox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Multiple_Form_textbox.Name = "Multiple_Form_textbox";
             this.Multiple_Form_textbox.ReadOnly = true;
-            this.Multiple_Form_textbox.Size = new System.Drawing.Size(74, 27);
+            this.Multiple_Form_textbox.Size = new System.Drawing.Size(97, 31);
             this.Multiple_Form_textbox.TabIndex = 5;
             // 
             // StartButton
             // 
             this.StartButton.Font = new System.Drawing.Font("新細明體", 12F);
-            this.StartButton.Location = new System.Drawing.Point(7, 131);
-            this.StartButton.Margin = new System.Windows.Forms.Padding(2);
+            this.StartButton.Location = new System.Drawing.Point(9, 164);
+            this.StartButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.StartButton.Name = "StartButton";
-            this.StartButton.Size = new System.Drawing.Size(80, 35);
+            this.StartButton.Size = new System.Drawing.Size(107, 44);
             this.StartButton.TabIndex = 6;
             this.StartButton.Text = "開始測試";
             this.StartButton.UseVisualStyleBackColor = true;
@@ -127,21 +130,20 @@
             // Multiple_To_textbox
             // 
             this.Multiple_To_textbox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.Multiple_To_textbox.Location = new System.Drawing.Point(177, 70);
-            this.Multiple_To_textbox.Margin = new System.Windows.Forms.Padding(2);
+            this.Multiple_To_textbox.Location = new System.Drawing.Point(236, 88);
+            this.Multiple_To_textbox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Multiple_To_textbox.Name = "Multiple_To_textbox";
             this.Multiple_To_textbox.ReadOnly = true;
-            this.Multiple_To_textbox.Size = new System.Drawing.Size(84, 27);
+            this.Multiple_To_textbox.Size = new System.Drawing.Size(111, 31);
             this.Multiple_To_textbox.TabIndex = 7;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label1.Location = new System.Drawing.Point(161, 74);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(215, 92);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(15, 15);
+            this.label1.Size = new System.Drawing.Size(19, 19);
             this.label1.TabIndex = 8;
             this.label1.Text = "~";
             // 
@@ -149,28 +151,30 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label2.Location = new System.Drawing.Point(12, 16);
+            this.label2.Location = new System.Drawing.Point(16, 20);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(58, 15);
+            this.label2.Size = new System.Drawing.Size(73, 19);
             this.label2.TabIndex = 9;
             this.label2.Text = "IP位置: ";
             // 
             // IPtextBox
             // 
             this.IPtextBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.IPtextBox.Location = new System.Drawing.Point(73, 12);
+            this.IPtextBox.Location = new System.Drawing.Point(97, 15);
+            this.IPtextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.IPtextBox.Name = "IPtextBox";
-            this.IPtextBox.Size = new System.Drawing.Size(187, 27);
+            this.IPtextBox.Size = new System.Drawing.Size(248, 31);
             this.IPtextBox.TabIndex = 10;
             this.IPtextBox.Text = "127.0.0.1";
             // 
             // Delay_textBox
             // 
             this.Delay_textBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.Delay_textBox.Location = new System.Drawing.Point(83, 100);
-            this.Delay_textBox.Margin = new System.Windows.Forms.Padding(2);
+            this.Delay_textBox.Location = new System.Drawing.Point(111, 125);
+            this.Delay_textBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Delay_textBox.Name = "Delay_textBox";
-            this.Delay_textBox.Size = new System.Drawing.Size(178, 27);
+            this.Delay_textBox.Size = new System.Drawing.Size(236, 31);
             this.Delay_textBox.TabIndex = 14;
             this.Delay_textBox.Text = "1000";
             // 
@@ -178,10 +182,9 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("新細明體", 12F);
-            this.label4.Location = new System.Drawing.Point(9, 106);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label4.Location = new System.Drawing.Point(12, 132);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(75, 16);
+            this.label4.Size = new System.Drawing.Size(94, 20);
             this.label4.TabIndex = 15;
             this.label4.Text = "等待時間:";
             // 
@@ -200,10 +203,10 @@
             listViewItem1.StateImageIndex = 1;
             this.MultData_listView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
             listViewItem1});
-            this.MultData_listView.Location = new System.Drawing.Point(265, 8);
-            this.MultData_listView.Margin = new System.Windows.Forms.Padding(2);
+            this.MultData_listView.Location = new System.Drawing.Point(353, 10);
+            this.MultData_listView.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.MultData_listView.Name = "MultData_listView";
-            this.MultData_listView.Size = new System.Drawing.Size(741, 158);
+            this.MultData_listView.Size = new System.Drawing.Size(987, 196);
             this.MultData_listView.TabIndex = 16;
             this.MultData_listView.UseCompatibleStateImageBehavior = false;
             this.MultData_listView.View = System.Windows.Forms.View.Details;
@@ -211,7 +214,7 @@
             // time
             // 
             this.time.Text = "時間";
-            this.time.Width = 86;
+            this.time.Width = 101;
             // 
             // Ipaddress_Data
             // 
@@ -250,10 +253,10 @@
             // ClearButton
             // 
             this.ClearButton.Font = new System.Drawing.Font("新細明體", 12F);
-            this.ClearButton.Location = new System.Drawing.Point(176, 131);
-            this.ClearButton.Margin = new System.Windows.Forms.Padding(2);
+            this.ClearButton.Location = new System.Drawing.Point(235, 164);
+            this.ClearButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.ClearButton.Name = "ClearButton";
-            this.ClearButton.Size = new System.Drawing.Size(85, 35);
+            this.ClearButton.Size = new System.Drawing.Size(113, 44);
             this.ClearButton.TabIndex = 17;
             this.ClearButton.Text = "清除紀錄";
             this.ClearButton.UseVisualStyleBackColor = true;
@@ -262,6 +265,7 @@
             // StatusStrip
             // 
             this.StatusStrip.Font = new System.Drawing.Font("Microsoft JhengHei UI", 12F);
+            this.StatusStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.StatusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.Status_Bar_Button,
             this.Status_bar_separate,
@@ -269,16 +273,17 @@
             this.Status_bar_separate2,
             this.Status_Bar_RunStatus,
             this.Status_bar_separate3});
-            this.StatusStrip.Location = new System.Drawing.Point(0, 174);
+            this.StatusStrip.Location = new System.Drawing.Point(0, 218);
             this.StatusStrip.Name = "StatusStrip";
-            this.StatusStrip.Size = new System.Drawing.Size(1016, 25);
+            this.StatusStrip.Padding = new System.Windows.Forms.Padding(1, 0, 19, 0);
+            this.StatusStrip.Size = new System.Drawing.Size(1355, 31);
             this.StatusStrip.TabIndex = 18;
             this.StatusStrip.Text = "statusStrip1";
             // 
             // Status_Bar_Button
             // 
             this.Status_Bar_Button.Name = "Status_Bar_Button";
-            this.Status_Bar_Button.Size = new System.Drawing.Size(147, 20);
+            this.Status_Bar_Button.Size = new System.Drawing.Size(180, 25);
             this.Status_Bar_Button.Text = "Status_Bar_Button";
             this.Status_Bar_Button.TextChanged += new System.EventHandler(this.Status_Bar_Button_TextChanged);
             // 
@@ -286,54 +291,54 @@
             // 
             this.Status_bar_separate.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.Status_bar_separate.Name = "Status_bar_separate";
-            this.Status_bar_separate.Size = new System.Drawing.Size(13, 20);
+            this.Status_bar_separate.Size = new System.Drawing.Size(17, 25);
             this.Status_bar_separate.Text = "|";
             // 
             // Status_Bar_FunctionReturn
             // 
             this.Status_Bar_FunctionReturn.Name = "Status_Bar_FunctionReturn";
-            this.Status_Bar_FunctionReturn.Size = new System.Drawing.Size(161, 20);
+            this.Status_Bar_FunctionReturn.Size = new System.Drawing.Size(199, 25);
             this.Status_Bar_FunctionReturn.Text = "Status_Bar_Function";
             this.Status_Bar_FunctionReturn.TextChanged += new System.EventHandler(this.Status_Bar_FunctionReturn_TextChanged);
             // 
             // Status_bar_separate2
             // 
             this.Status_bar_separate2.Name = "Status_bar_separate2";
-            this.Status_bar_separate2.Size = new System.Drawing.Size(13, 20);
+            this.Status_bar_separate2.Size = new System.Drawing.Size(17, 25);
             this.Status_bar_separate2.Text = "|";
             // 
             // Status_Bar_RunStatus
             // 
             this.Status_Bar_RunStatus.Name = "Status_Bar_RunStatus";
-            this.Status_Bar_RunStatus.Size = new System.Drawing.Size(86, 20);
+            this.Status_Bar_RunStatus.Size = new System.Drawing.Size(106, 25);
             this.Status_Bar_RunStatus.Text = "RunStatus";
             this.Status_Bar_RunStatus.TextChanged += new System.EventHandler(this.Status_Bar_RunStatus_TextChanged);
             // 
             // Status_bar_separate3
             // 
             this.Status_bar_separate3.Name = "Status_bar_separate3";
-            this.Status_bar_separate3.Size = new System.Drawing.Size(13, 20);
+            this.Status_bar_separate3.Size = new System.Drawing.Size(17, 25);
             this.Status_bar_separate3.Text = "|";
             // 
             // Stop_Button
             // 
             this.Stop_Button.Font = new System.Drawing.Font("新細明體", 12F);
-            this.Stop_Button.Location = new System.Drawing.Point(91, 131);
-            this.Stop_Button.Margin = new System.Windows.Forms.Padding(2);
+            this.Stop_Button.Location = new System.Drawing.Point(121, 164);
+            this.Stop_Button.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Stop_Button.Name = "Stop_Button";
-            this.Stop_Button.Size = new System.Drawing.Size(81, 35);
+            this.Stop_Button.Size = new System.Drawing.Size(108, 44);
             this.Stop_Button.TabIndex = 19;
             this.Stop_Button.Text = "停止作業";
             this.Stop_Button.UseVisualStyleBackColor = true;
             this.Stop_Button.Click += new System.EventHandler(this.Stop_Button_Click);
             // 
-            // Form2
+            // PortTestForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(1016, 199);
+            this.ClientSize = new System.Drawing.Size(1355, 249);
             this.Controls.Add(this.Stop_Button);
             this.Controls.Add(this.StatusStrip);
             this.Controls.Add(this.ClearButton);
@@ -351,7 +356,8 @@
             this.Controls.Add(this.checkBox1);
             this.DoubleBuffered = true;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Name = "Form2";
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Name = "PortTestForm";
             this.Text = "端口測試工具";
             this.StatusStrip.ResumeLayout(false);
             this.StatusStrip.PerformLayout();

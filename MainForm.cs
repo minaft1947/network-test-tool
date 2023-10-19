@@ -28,7 +28,7 @@ namespace NewPingTool
         int timeout; //毫秒
         int Ticks; //執行間隔
         int PingFail = 0; //失敗次數計數器
-        int PingRun = 0;//成功次數計數器
+        int PingRun = 0;//已執行次數計數器
         int TTL = 128; //存活時間
         //int ToutCounter = 0;
         //string Locate_Comparison; //位置比對
@@ -628,6 +628,7 @@ namespace NewPingTool
                         ChangeStatus("測試作業已完成!", Normal, "作業完成!", info);
                         ReNewTimer.Stop();
                         RunTimer.Stop();
+                        PackLoss(); //完全停止後，計算封包遺失率。
                         completed =true;
                         Run_Counter = 0;
                         return;
@@ -635,6 +636,7 @@ namespace NewPingTool
                     textBox4.Text = Run_Counter.ToString();
                 }
                 RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
+                PackLoss();
             }
             catch (Exception ex)
             {
@@ -642,6 +644,7 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
+                PackLoss(); //完全停止後，計算封包遺失率。
                 ReNewTimer.Enabled = false;
                 textBox4.Text = Run_Counter.ToString();
                 ChangeStatus("測試作業已自動終止!", Error, "在測試作業中出現例外錯誤!", SeriousError);
@@ -910,15 +913,17 @@ namespace NewPingTool
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
+            PackLoss(); //完全停止後，計算封包遺失率。
         }
 
         private void button3_Click(object sender, EventArgs e)//停止按鈕
         {
             if (ReNewTimer.Enabled)
             {
-                MinMs = 0L;
-                MaxMs = 0L;
-                NowMs = 0L;
+                //PackLoss(); //完全停止後，計算封包遺失率。
+                MinMs = 0;
+                MaxMs = 0;
+                NowMs = 0;
                 AvgMS = 0.0;
                 PingFail = 0;
                 PingRun = 0;
@@ -930,9 +935,10 @@ namespace NewPingTool
             else
             {
                 ReNewTimer.Enabled = false;
-                MinMs = 0L;
-                MaxMs = 0L;
-                NowMs = 0L;
+                //PackLoss(); //完全停止後，計算封包遺失率。
+                MinMs = 0;
+                MaxMs = 0;
+                NowMs = 0;
                 AvgMS = 0.0;
                 PingFail = 0;
                 PingRun = 0;
@@ -959,6 +965,7 @@ namespace NewPingTool
             textBox9.Text = "N/A";
             textBox10.Text = "N/A";
             textBox12.Text = "N/A";
+            textBox14.Text = "N/A";
             RunTimerBox.Text = "N/A";
             Timer_s = 0;
             Timer_m = 0;
@@ -1942,6 +1949,32 @@ namespace NewPingTool
                 chart1.ChartAreas[0].AxisX.ScrollBar.Enabled = true;
                 chart1.ChartAreas[0].AxisY.ScrollBar.Enabled = true;
                 ChangeStatus("已設定!", Normal, "已將圖表滑條顯示!", info);
+            }
+        }
+        private void PackLoss()
+        {
+            try
+            {
+                if (Run_Counter != 0 && Run_Counter > 1)
+                {
+                    if (textBox10.Text == "N/A")
+                    {
+                        textBox14.Text = "0%";
+                    }
+                    else if (textBox10.Text != "N/A")
+                    {
+                        textBox14.Text = Convert.ToString(Convert.ToInt32(textBox10.Text) / Convert.ToInt32(textBox9.Text) * 100) + "%";
+                    }
+                    else
+                    {
+                        textBox14.Text = "計算不可";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\n錯誤產生於封包遺失百分比計算!", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
             }
         }
     }
