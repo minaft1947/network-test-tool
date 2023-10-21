@@ -24,14 +24,14 @@ namespace NewPingTool
         int Timer_h = 0; //計時器-小時
         int Timer_d = 0; //計時器-天
         int ms_X = 0; //x軸座標(ping的次數)
-        int Run_Counter = 0; //執行計數器
+        int Run_Counter = 0; //執行計數器(不會歸零)
         int timeout; //毫秒
         int Ticks; //執行間隔
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//已執行次數計數器
         int TTL = 128; //存活時間
         //int ToutCounter = 0;
-        //string Locate_Comparison; //位置比對
+        string Locate_Comparison; //位置比對
         long MaxMs = 0; //最大延遲
         long MinMs = 0; //最小延遲
         long NowMs = 0; //現在延遲
@@ -637,6 +637,7 @@ namespace NewPingTool
                 }
                 RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
                 PackLoss();
+                //SectionRun_Counter++;
             }
             catch (Exception ex)
             {
@@ -835,12 +836,15 @@ namespace NewPingTool
                 MessageBox.Show("如果發現次數與經過時間不是剛好的，那是因為目標ping有延遲回應所導致，如果有時間精度控制的需要，請使用計時器模式執行。\n\n※在軟體每次重開後該提示都只會出現一次。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Question);
                 PrecisionDeviationTips = true;
             }
-            //if (Locate_Comparison != textBox1.Text)//如果目標位置不一樣，自動重製數值。
-            //{
-            //    AvgMS = 0;
-            //    MinMs = 0;
-            //    MaxMs = 0;
-            //}
+
+            
+            if (Locate_Comparison != textBox1.Text)//如果目標位置不一樣，自動重製數值。
+            {
+                PingRun = 0;
+                AvgMS = 0;
+                MinMs = 0;
+                MaxMs = 0;
+            }
 
             //如果使用計時器執行
             if (UseTimer)
@@ -986,7 +990,8 @@ namespace NewPingTool
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            if(ReNewTimer.Enabled)
+            Locate_Comparison = textBox1.Text;
+            if (ReNewTimer.Enabled)
             {
                 ChangeStatus("初始化作業已自動終止!", Warn, "偵測到測試目標被更改!", Error);
                 ReNewTimer.Stop();
