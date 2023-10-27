@@ -1769,17 +1769,17 @@ namespace NewPingTool
 
         private void CustomPackSize_ToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (CustomPackSize_ToolStripMenuItem.Checked)
+            if (CustomPackSize_ToolStripMenuItem.Checked == false)
             {
-                TextBox13.ReadOnly = true;
-                CustomPackSize_ToolStripMenuItem.Checked = false;
+                TextBox13.ReadOnly = false;
+                CustomPackSize_ToolStripMenuItem.Checked = true;
                 ChangeStatus("已設定!", Normal, "現在起允許自訂封包位元組大小!", info);
             }
             else
             {
-                TextBox13.ReadOnly = false;
+                TextBox13.ReadOnly = true;
                 TextBox13.Text = "32";
-                CustomPackSize_ToolStripMenuItem.Checked = true;
+                CustomPackSize_ToolStripMenuItem.Checked = false;
                 ChangeStatus("已恢復設定!", Normal, "已固定封包大小", info);
             }
         }
