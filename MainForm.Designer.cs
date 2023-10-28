@@ -183,6 +183,9 @@ namespace NewPingTool
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.StopTimer = new System.Windows.Forms.Timer(this.components);
             this.panel1 = new System.Windows.Forms.Panel();
+            this.Status_Bar_Debug = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.Status_Messager_Debug_Visible = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -1340,7 +1343,9 @@ namespace NewPingTool
             this.Status_Messager_WarnColor_Set,
             this.Status_Messager_ErrorColor_Set,
             this.Status_Messager_SeriousErrorColor_Set,
-            this.Status_Messager_Color_Reset});
+            this.Status_Messager_Color_Reset,
+            this.toolStripSeparator1,
+            this.Status_Messager_Debug_Visible});
             this.Status_Menu.Name = "Status_Menu";
             this.Status_Menu.Size = new System.Drawing.Size(55, 20);
             this.Status_Menu.Text = "狀態欄";
@@ -1432,7 +1437,8 @@ namespace NewPingTool
             this.Status_Bar_Button,
             this.Status_bar_separate,
             this.Status_Bar_RunStatus,
-            this.Status_bar_separate3});
+            this.Status_bar_separate3,
+            this.Status_Bar_Debug});
             this.StatusStrip.Location = new System.Drawing.Point(3, 681);
             this.StatusStrip.Name = "StatusStrip";
             this.StatusStrip.Size = new System.Drawing.Size(1428, 29);
@@ -1469,6 +1475,25 @@ namespace NewPingTool
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1431, 709);
             this.panel1.TabIndex = 20;
+            // 
+            // Status_Bar_Debug
+            // 
+            this.Status_Bar_Debug.Name = "Status_Bar_Debug";
+            this.Status_Bar_Debug.Size = new System.Drawing.Size(60, 24);
+            this.Status_Bar_Debug.Text = "Debug";
+            this.Status_Bar_Debug.Visible = false;
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(191, 6);
+            // 
+            // Status_Messager_Debug_Visible
+            // 
+            this.Status_Messager_Debug_Visible.Name = "Status_Messager_Debug_Visible";
+            this.Status_Messager_Debug_Visible.Size = new System.Drawing.Size(194, 22);
+            this.Status_Messager_Debug_Visible.Text = "顯示偵錯欄位";
+            this.Status_Messager_Debug_Visible.Click += new System.EventHandler(this.Status_Messager_Debug_Visible_Click);
             // 
             // MainForm
             // 
@@ -1638,6 +1663,9 @@ namespace NewPingTool
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.TextBox textBox14;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem Status_Messager_Debug_Visible;
+        private System.Windows.Forms.ToolStripStatusLabel Status_Bar_Debug;
     }
 }
 

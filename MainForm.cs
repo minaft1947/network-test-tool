@@ -32,8 +32,8 @@ namespace NewPingTool
         int TTL = 128; //存活時間
         //int ToutCounter = 0;
         string Locate_Comparison; //位置比對
-        long MaxMs = 0; //最大延遲
-        long MinMs = 0; //最小延遲
+        float MaxMs = 0; //最大延遲
+        float MinMs = 0; //最小延遲
         long NowMs = 0; //現在延遲
         string locate;//目標位置
         string IpAddress; //顯示用目標位置
@@ -43,6 +43,7 @@ namespace NewPingTool
         readonly string CustomByte = string.Empty;
         double AvgT = 0;
         double AvgMS;
+        double PackLossMount = 0;
         bool DF = false; //是否允許分割封包
         bool UseTimer = false; //是否以計時模式進行
         bool AutoClear = false;
@@ -103,6 +104,7 @@ namespace NewPingTool
             ToolTip toolTip16 = new ToolTip();
             ToolTip toolTip17 = new ToolTip();
             ToolTip toolTip18 = new ToolTip();
+            ToolTip toolTip19 = new ToolTip();
             toolTip.SetToolTip(textBox1, "被嘗試PING之主機位址，不可留空，IPv4 or IPv6皆可用，若填入網址將會自動擷取網域。\n範例:\ngoogle.com(估狗搜尋引擎) \n127.0.0.1(本機位址)");
             toolTip2.SetToolTip(textBox2, "此處意旨每執行一次測試動作之相隔時間。\n由於執行精度問題不建議將數值設置得太小,\n不可為空，僅限數字，以毫秒為單位。");
             toolTip3.SetToolTip(textBox3, "填入需要的執行次數，如果不限次數請留空或者填入\"-1\"。");
@@ -121,6 +123,7 @@ namespace NewPingTool
             toolTip16.SetToolTip(RunTimerBox, "紀錄執行的時間，它會被清除按鈕重製。");
             toolTip17.SetToolTip(TextBox13, "此處可以更改封包的大小，預設為32，除非要使用測試否則不建議修改他。");
             toolTip18.SetToolTip(SetRunTimerBox, "在使用計時器時設定持續執行的時間。");
+            toolTip19.SetToolTip(textBox14, "在與目標的連線測試中，遺失封包的百分率。\n※愈高的值，代表連線障礙越大。\n※除了沒有考慮的例外，此值不會超過100%。");
             toolTip.ToolTipTitle = "目標位址填入區:";
             toolTip2.ToolTipTitle = "執行間隔填入區:";
             toolTip3.ToolTipTitle = "執行次數填入區:";
@@ -139,6 +142,7 @@ namespace NewPingTool
             toolTip16.ToolTipTitle = "執行經過的時間:";
             toolTip17.ToolTipTitle = "封包大小(單位: 字節):";
             toolTip18.ToolTipTitle = "執行時間:";
+            toolTip19.ToolTipTitle = "封包遺失率:";
             toolTip.ToolTipIcon = ToolTipIcon.Info;
             toolTip2.ToolTipIcon = ToolTipIcon.Info;
             toolTip3.ToolTipIcon = ToolTipIcon.Info;
@@ -157,38 +161,7 @@ namespace NewPingTool
             toolTip16.ToolTipIcon = ToolTipIcon.Info;
             toolTip17.ToolTipIcon = ToolTipIcon.Info;
             toolTip18.ToolTipIcon = ToolTipIcon.Info;
-            toolTip.InitialDelay = 100;
-            toolTip2.InitialDelay = 100;
-            toolTip3.InitialDelay = 100;
-            toolTip4.InitialDelay = 100;
-            toolTip5.InitialDelay = 100;
-            toolTip6.InitialDelay = 100;
-            toolTip7.InitialDelay = 100;
-            toolTip8.InitialDelay = 100;
-            toolTip9.InitialDelay = 100;
-            toolTip10.InitialDelay = 100;
-            toolTip11.InitialDelay = 100;
-            toolTip12.InitialDelay = 100;
-            toolTip13.InitialDelay = 100;
-            toolTip14.InitialDelay = 100;
-            toolTip15.InitialDelay = 100;
-            toolTip16.InitialDelay = 100;
-            toolTip.AutoPopDelay = 600000;
-            toolTip2.AutoPopDelay = 600000;
-            toolTip3.AutoPopDelay = 600000;
-            toolTip4.AutoPopDelay = 600000;
-            toolTip5.AutoPopDelay = 600000;
-            toolTip6.AutoPopDelay = 600000;
-            toolTip7.AutoPopDelay = 600000;
-            toolTip8.AutoPopDelay = 600000;
-            toolTip9.AutoPopDelay = 600000;
-            toolTip10.AutoPopDelay = 600000;
-            toolTip11.AutoPopDelay = 600000;
-            toolTip12.AutoPopDelay = 600000;
-            toolTip13.AutoPopDelay = 600000;
-            toolTip14.AutoPopDelay = 600000;
-            toolTip15.AutoPopDelay = 600000;
-            toolTip16.AutoPopDelay = 600000;
+            toolTip19.ToolTipIcon = ToolTipIcon.Info;
             Logs_listView.Items.Clear();//清除開發範例用之item
             ChangeStatus("當前沒有任何作業正在執行!", info, "空閒中...", info);//狀態列更新
         }
@@ -637,6 +610,7 @@ namespace NewPingTool
                 }
                 RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
                 PackLoss();
+                Status_Bar_Debug.Text = $"({PingFail})/({PingRun})={(float)PingFail / PingRun * 100}[{PackLossMount}]";
                 //SectionRun_Counter++;
             }
             catch (Exception ex)
@@ -840,7 +814,10 @@ namespace NewPingTool
             
             if (Locate_Comparison != textBox1.Text)//如果目標位置不一樣，自動重製數值。
             {
+                Status_Bar_Debug.Text = "已重製Ping次數!";
+                Run_Counter = 0;
                 PingRun = 0;
+                PingFail = 0;
                 AvgMS = 0;
                 MinMs = 0;
                 MaxMs = 0;
@@ -914,10 +891,12 @@ namespace NewPingTool
         private void button4_Click(object sender, EventArgs e)
         {
             ChangeStatus("測試作業已暫停!", Warn, "測試作業已被使用者暫停", info);
+            Locate_Comparison = textBox1.Text;
+            Status_Bar_Debug.Text = "已紀錄目標位址!";
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
-            PackLoss(); //完全停止後，計算封包遺失率。
+            //PackLoss(); //完全停止後，計算封包遺失率。
         }
 
         private void button3_Click(object sender, EventArgs e)//停止按鈕
@@ -925,6 +904,8 @@ namespace NewPingTool
             if (ReNewTimer.Enabled)
             {
                 //PackLoss(); //完全停止後，計算封包遺失率。
+                Locate_Comparison = textBox1.Text;
+                Status_Bar_Debug.Text = "已紀錄目標位址!";
                 MinMs = 0;
                 MaxMs = 0;
                 NowMs = 0;
@@ -940,6 +921,8 @@ namespace NewPingTool
             {
                 ReNewTimer.Enabled = false;
                 //PackLoss(); //完全停止後，計算封包遺失率。
+                //Locate_Comparison = textBox1.Text;
+                //Status_Bar_Debug.Text = "已紀錄目標位址!";
                 MinMs = 0;
                 MaxMs = 0;
                 NowMs = 0;
@@ -990,7 +973,7 @@ namespace NewPingTool
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            Locate_Comparison = textBox1.Text;
+            //Locate_Comparison = textBox1.Text;
             if (ReNewTimer.Enabled)
             {
                 ChangeStatus("初始化作業已自動終止!", Warn, "偵測到測試目標被更改!", Error);
@@ -1962,24 +1945,30 @@ namespace NewPingTool
             {
                 if (Run_Counter != 0 && Run_Counter > 1)
                 {
-                    if (textBox10.Text == "N/A")
-                    {
-                        textBox14.Text = "0%";
-                    }
-                    else if (textBox10.Text != "N/A")
-                    {
-                        textBox14.Text = Convert.ToString(Convert.ToInt32(textBox10.Text) / Convert.ToInt32(textBox9.Text) * 100) + "%";
-                    }
-                    else
-                    {
-                        textBox14.Text = "計算不可";
-                    }
+                    PackLossMount = Math.Round((double)PingFail / PingRun * 100 , 2);
+                    textBox14.Text = PackLossMount.ToString("0.00") + "%";
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message + "\n錯誤產生於封包遺失百分比計算!", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
+            }
+        }
+
+        private void Status_Messager_Debug_Visible_Click(object sender, EventArgs e)
+        {
+            if (Status_Messager_Debug_Visible.Checked == false)
+            {
+                Status_Messager_Debug_Visible.Checked = true;
+                Status_Bar_Debug.Visible = true;
+                ChangeStatus("已設定偵錯!", Normal, "開始顯示偵錯資訊於第三欄位!", info);
+            }
+            else
+            {
+                Status_Messager_Debug_Visible.Checked = false;
+                Status_Bar_Debug.Visible = false;
+                ChangeStatus("已關閉偵錯!", Normal, "第三欄位資訊已隱藏!", info);
             }
         }
     }
