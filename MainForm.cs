@@ -1115,9 +1115,15 @@ namespace NewPingTool
         {
             try
             {
-                HttpWebRequest httpWebRequest = WebRequest.Create("https://myip.com.tw/") as HttpWebRequest;
+                //關於SSL/TLS範圍 https://blog.darkthread.net/blog/webclient-and-tls12/ 
+                ServicePointManager.SecurityProtocol =
+                    SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls |
+                    SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                HttpWebRequest httpWebRequest = WebRequest.Create("https://www.whatismyip.com.tw/") as HttpWebRequest;
                 httpWebRequest.Method = "GET";
                 httpWebRequest.ContentType = "application/x-www-form-urlencoded";
+                //UserAgnet 是自訂義標頭，如果測試結果擲回遠端主機強制關閉現存的連線，在網路正常的情況下應該跟此有關。
+                httpWebRequest.UserAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36";
                 string result = string.Empty;
                 WebResponse response = httpWebRequest.GetResponse();
                 using (StreamReader streamReader = new StreamReader(response.GetResponseStream()))
@@ -1130,7 +1136,7 @@ namespace NewPingTool
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\n外部測試IP的回應伺服器已停止運作或發生錯誤!", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show(ex + "\n外部測試IP的回應伺服器已停止運作或發生錯誤!", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return "ServerError";
             }
         }
@@ -1733,7 +1739,9 @@ namespace NewPingTool
 
         private void Tool_Menu_GetInternet_Click(object sender, EventArgs e)
         {
-            FunctionNoComplete();
+            //FunctionNoComplete();
+            string arguments = "/k ipconfig /allcompartments /all" + "&&pause&&exit";
+            Process.Start("CMD.exe", arguments);
         }
 
         private void Set_Menu_Cfg_Chart_PointSummery_Click(object sender, EventArgs e)
