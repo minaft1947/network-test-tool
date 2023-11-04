@@ -1143,17 +1143,17 @@ namespace NewPingTool
 
         private void Tool_Menu_OutputLog_txt_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未完善:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+            FunctionNoComplete();
         }
 
         private void Tool_Menu_OutputLog_csv_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未完善:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+            FunctionNoComplete();
         }
 
         private void Set_Menu_OutputCfg_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未完善:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+            FunctionNoComplete();
         }
 
         private void Set_Menu_Cfg_RegularDelay_5000_Click(object sender, EventArgs e)
@@ -1734,7 +1734,7 @@ namespace NewPingTool
 
         private void FunctionNoComplete()
         {
-            MessageBox.Show("該功能目前未設計完成!\n將在而後更新提供!", "提示", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+            MessageBox.Show("正在嘗試開發中，之後版本更新將會提供!", "功能未完善:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
         }
 
         private void Tool_Menu_GetInternet_Click(object sender, EventArgs e)
@@ -1978,6 +1978,11 @@ namespace NewPingTool
                 Status_Bar_Debug.Visible = false;
                 ChangeStatus("已關閉偵錯!", Normal, "第三欄位資訊已隱藏!", info);
             }
+        }
+
+        private void Set_Menu_IntputCfg_Click(object sender, EventArgs e)
+        {
+            FunctionNoComplete();
         }
     }
 }
