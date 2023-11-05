@@ -140,7 +140,6 @@
     <EmbeddedResource Include="IntSetValueForm.resx">
       <DependentUpon>IntSetValueForm.cs</DependentUpon>
     </EmbeddedResource>
-    <None Include="NewPingTool_TemporaryKey.pfx" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

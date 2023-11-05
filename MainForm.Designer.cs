@@ -125,12 +125,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_InStart_AutoResetTime = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_InStart_AutoResetDelayMs = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart = new System.Windows.Forms.ToolStripMenuItem();
-            this.Set_Menu_Cfg_Chart_SetXThickness = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
-            this.SetYThicknessBox = new System.Windows.Forms.ToolStripTextBox();
             this.Set_Menu_Cfg_Chart_SetYThickness = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
-            this.SetXThicknessBox = new System.Windows.Forms.ToolStripTextBox();
             this.Set_Menu_Cfg_Chart_SetXPoints = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_SetYPoints = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_LineSetting = new System.Windows.Forms.ToolStripMenuItem();
@@ -182,6 +177,7 @@ namespace NewPingTool
             this.Status_Bar_Debug = new System.Windows.Forms.ToolStripStatusLabel();
             this.StopTimer = new System.Windows.Forms.Timer(this.components);
             this.panel1 = new System.Windows.Forms.Panel();
+            this.Set_Menu_Cfg_Chart_SetXThickness = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -1012,53 +1008,12 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart.Size = new System.Drawing.Size(194, 22);
             this.Set_Menu_Cfg_Chart.Text = "圖表";
             // 
-            // Set_Menu_Cfg_Chart_SetXThickness
-            // 
-            this.Set_Menu_Cfg_Chart_SetXThickness.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem2,
-            this.SetYThicknessBox});
-            this.Set_Menu_Cfg_Chart_SetXThickness.Name = "Set_Menu_Cfg_Chart_SetXThickness";
-            this.Set_Menu_Cfg_Chart_SetXThickness.Size = new System.Drawing.Size(222, 22);
-            this.Set_Menu_Cfg_Chart_SetXThickness.Text = "圖表左邊延遲(Y軸)線體粗細";
-            // 
-            // toolStripMenuItem2
-            // 
-            this.toolStripMenuItem2.Enabled = false;
-            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(242, 22);
-            this.toolStripMenuItem2.Text = "於下方空格填入數字(像素)";
-            // 
-            // SetYThicknessBox
-            // 
-            this.SetYThicknessBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.SetYThicknessBox.Name = "SetYThicknessBox";
-            this.SetYThicknessBox.Size = new System.Drawing.Size(182, 23);
-            this.SetYThicknessBox.Text = "1";
-            this.SetYThicknessBox.MouseLeave += new System.EventHandler(this.SetXThicknessBox_MouseLeave);
-            // 
             // Set_Menu_Cfg_Chart_SetYThickness
             // 
-            this.Set_Menu_Cfg_Chart_SetYThickness.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem3,
-            this.SetXThicknessBox});
             this.Set_Menu_Cfg_Chart_SetYThickness.Name = "Set_Menu_Cfg_Chart_SetYThickness";
             this.Set_Menu_Cfg_Chart_SetYThickness.Size = new System.Drawing.Size(222, 22);
             this.Set_Menu_Cfg_Chart_SetYThickness.Text = "圖表底部延遲(X軸)線體粗細";
-            // 
-            // toolStripMenuItem3
-            // 
-            this.toolStripMenuItem3.Enabled = false;
-            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
-            this.toolStripMenuItem3.Size = new System.Drawing.Size(242, 22);
-            this.toolStripMenuItem3.Text = "於下方空格填入數字(像素)";
-            // 
-            // SetXThicknessBox
-            // 
-            this.SetXThicknessBox.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F);
-            this.SetXThicknessBox.Name = "SetXThicknessBox";
-            this.SetXThicknessBox.Size = new System.Drawing.Size(182, 23);
-            this.SetXThicknessBox.Text = "1";
-            this.SetXThicknessBox.MouseLeave += new System.EventHandler(this.SetYThicknessBox_MouseLeave);
+            this.Set_Menu_Cfg_Chart_SetYThickness.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_SetYThickness_Click);
             // 
             // Set_Menu_Cfg_Chart_SetXPoints
             // 
@@ -1458,6 +1413,13 @@ namespace NewPingTool
             this.panel1.Size = new System.Drawing.Size(1431, 709);
             this.panel1.TabIndex = 20;
             // 
+            // Set_Menu_Cfg_Chart_SetXThickness
+            // 
+            this.Set_Menu_Cfg_Chart_SetXThickness.Name = "Set_Menu_Cfg_Chart_SetXThickness";
+            this.Set_Menu_Cfg_Chart_SetXThickness.Size = new System.Drawing.Size(222, 22);
+            this.Set_Menu_Cfg_Chart_SetXThickness.Text = "圖表左邊延遲(Y軸)線體粗細";
+            this.Set_Menu_Cfg_Chart_SetXThickness.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_SetXThickness_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -1540,11 +1502,6 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_YLine;
         private System.Windows.Forms.ColorDialog colorDialog1;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_SetYThickness;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem3;
-        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_SetXThickness;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem2;
-        private System.Windows.Forms.ToolStripTextBox SetYThicknessBox;
-        private System.Windows.Forms.ToolStripTextBox SetXThicknessBox;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_DataXLine;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_LineSetting_DataYLine;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_InStart_AutoResetDelayMs;
@@ -1625,6 +1582,7 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem Status_Messager_Debug_Visible;
         private System.Windows.Forms.ToolStripStatusLabel Status_Bar_Debug;
+        private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_Chart_SetXThickness;
     }
 }
 

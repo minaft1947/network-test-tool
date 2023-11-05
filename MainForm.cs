@@ -12,7 +12,6 @@ using System.Linq;
 using System.Drawing;
 using ChartArea = System.Windows.Forms.DataVisualization.Charting.ChartArea; //強調引用
 using IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode; //強調引用
-using System.Web.UI.DataVisualization.Charting;
 
 namespace NewPingTool
 {
@@ -87,9 +86,9 @@ namespace NewPingTool
             chartArea.AxisY.ScrollBar.ButtonStyle = ScrollBarButtonStyles.None;
             chart1.ChartAreas[0] = chartArea;
             chartArea.AxisX.LineColor = Color.FromArgb(64, 64, 64, 64);
-            chartArea.AxisX.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
+            chartArea.AxisX.LineWidth = 1;
             chartArea.AxisY.LineColor = Color.FromArgb(64, 64, 64, 64);
-            chartArea.AxisY.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
+            chartArea.AxisY.LineWidth = 1;
             chartArea.AxisX.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chartArea.AxisX.MajorGrid.LineWidth = 1;
             chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
@@ -1537,9 +1536,9 @@ namespace NewPingTool
             chart1.Series[0].Color = Color.FromArgb(255, 136, 236, 247);
             chart1.Series[1].Color = Color.FromArgb(255, 255, 192, 128);
             chart1.ChartAreas[0].AxisX.LineWidth = 1;
-            SetYThicknessBox.Text = "1";
+            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = 1;
             chart1.ChartAreas[0].AxisY.LineWidth = 1;
-            SetXThicknessBox.Text = "1";
+            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
             chart1.ChartAreas[0].AxisX.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
@@ -1616,60 +1615,6 @@ namespace NewPingTool
                 ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
                 return;
             }
-        }
-        //private void Cfg_SetYPointsBox_MouseLeave(object sender, EventArgs e)
-        //{
-        //    //if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) || !Cfg_SetYPointsBox.Text.All(char.IsDigit) || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
-        //    //{
-        //    //    MessageBox.Show("圖表顯示延遲資料數(Y軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-        //    //    Cfg_SetYPointsBox.Text = "90";
-        //    //    ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示延遲資料數(Y軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
-        //    //    return;
-        //    //}
-        //    if (chart1.ChartAreas[0].AxisY.ScaleView.Size > 200)
-        //    {
-        //        MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於200個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
-        //    }
-        //    chart1.ChartAreas[0].AxisY.ScaleView.Size = 90;
-        //    ChangeStatus("已設定!", Normal, "已將\"圖表顯示次數資料數(X軸)\"預設值改為填入的值", info);
-        //    ChangeStatus("已設定!", Normal, "已將\"圖表顯示延遲資料數(Y軸)\"預設值改為填入的值", info);
-        //}
-
-        private void SetYThicknessBox_MouseLeave(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(SetYThicknessBox.Text) || !SetYThicknessBox.Text.All(char.IsDigit) || Convert.ToInt32(SetYThicknessBox.Text) <= 0)
-            {
-                MessageBox.Show("圖表左邊延遲(Y軸)線體粗細的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                SetYThicknessBox.Text = "1";
-                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表左邊延遲(Y軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
-                return;
-            }
-            if (Convert.ToInt32(SetYThicknessBox.Text) > 5)
-            {
-                MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
-            }
-            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
-            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
-            
-            ChangeStatus("已設定!", Normal, "已將\"圖表左邊延遲(Y軸)線體粗細\"預設值改為填入的值", info);
-        }
-
-        private void SetXThicknessBox_MouseLeave(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(SetXThicknessBox.Text) || !SetXThicknessBox.Text.All(char.IsDigit) || Convert.ToInt32(SetXThicknessBox.Text) <= 0)
-            {
-                MessageBox.Show("圖表底部延遲(X軸)線體粗細的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                SetYThicknessBox.Text = "1";
-                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表底部延遲(X軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
-                return;
-            }
-            if (Convert.ToInt32(SetXThicknessBox.Text) > 5)
-            {
-                MessageBox.Show("不建議將圖表X軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
-            }
-            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = Convert.ToInt32(SetYThicknessBox.Text);
-            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = Convert.ToInt32(SetXThicknessBox.Text);
-            ChangeStatus("已設定!", Normal, "已將\"圖表底部延遲(X軸)線體粗細\"預設值改為填入的值", info);
         }
 
         private void Set_Menu_Cfg_Chart_LineSetting_DataXLine_Click(object sender, EventArgs e)
@@ -1977,9 +1922,23 @@ namespace NewPingTool
 
         private void Set_Menu_Cfg_Chart_SetYPoints_Click(object sender, EventArgs e)
         {
-            IntSetValueForm NewForm = new IntSetValueForm("請輸入Y軸中要顯示的資料數\n條件:值只能是正整數(預設90)", Convert.ToInt32(chart1.ChartAreas[0].AxisY.ScaleView.Size));
-            NewForm.Owner = this; //顯示設定值視窗
+            IntSetValueForm NewForm = new IntSetValueForm("請輸入Y軸中要顯示的資料數","條件:值只能是正整數且不為零(預設90)", Convert.ToInt32(chart1.ChartAreas[0].AxisY.ScaleView.Size));
+            NewForm.Owner = this; //設定控制視窗
             NewForm.ShowDialog(); //顯示設定值視窗
+            //檢查輸入的值
+            if (newValue <= 0)
+            {
+                MessageBox.Show("圖表顯示延遲資料數(Y軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                chart1.ChartAreas[0].AxisY.ScaleView.Size = 90;
+                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示延遲資料數(Y軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            if (newValue > 200)
+            {
+                MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於200個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            chart1.ChartAreas[0].AxisY.ScaleView.Size = 90;
+
             chart1.ChartAreas[0].AxisY.ScaleView.Size = newValue;
             ChangeStatus("已設定!", Normal, "已將\"圖表顯示延遲資料數(Y軸)\"預設值改為填入的值"+ newValue + ")", info);
             
@@ -1987,25 +1946,72 @@ namespace NewPingTool
 
         private void Set_Menu_Cfg_Chart_SetXPoints_Click(object sender, EventArgs e)
         {
-            IntSetValueForm NewForm = new IntSetValueForm("請輸入X軸中要顯示的資料數\n條件:值只能是正整數(預設10)", Convert.ToInt32(chart1.ChartAreas[0].AxisX.ScaleView.Size));
-            NewForm.Owner = this; //顯示設定值視窗
+            IntSetValueForm NewForm = new IntSetValueForm("請輸入X軸中要顯示的資料數", "條件:值只能是正整數且不為零(預設10)", Convert.ToInt32(chart1.ChartAreas[0].AxisX.ScaleView.Size));
+            NewForm.Owner = this; //設定控制視窗
             NewForm.ShowDialog(); //顯示設定值視窗
-            chart1.ChartAreas[0].AxisX.ScaleView.Size = newValue; //設定傳入的值
-
-            //
-            if (Convert.ToInt32(chart1.ChartAreas[0].AxisY.ScaleView.Size) <= 0)
+            
+            //檢查輸入的值
+            if (newValue <= 0)
             {
                 MessageBox.Show("圖表顯示次數資料數(X軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 chart1.ChartAreas[0].AxisX.ScaleView.Size = 10;
                 ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示次數資料數(X軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
-            if (Convert.ToInt32(chart1.ChartAreas[0].AxisX.ScaleView.Size) > 20)
+            if (newValue > 20)
             {
                 MessageBox.Show("為了視覺效果，不建議將圖表X軸數列設定為大於20個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-
+            //設定傳入的值
+            chart1.ChartAreas[0].AxisX.ScaleView.Size = newValue; 
+            //statsbar修改
             ChangeStatus("已設定!", Normal, "已將\"圖表顯示次數資料數(X軸)\"預設值改為填入的值(" + newValue + ")", info);
+        }   
+
+        private void Set_Menu_Cfg_Chart_SetYThickness_Click(object sender, EventArgs e)
+        {
+            IntSetValueForm NewForm = new IntSetValueForm("請輸入(Y軸)線體粗細(單位:像素)", "條件:值只能是正整數且不為零(預設1)", Convert.ToInt32(chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth));
+            NewForm.Owner = this; //設定控制視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+
+            if (newValue <= 0)
+            {
+                MessageBox.Show("圖表左邊延遲(Y軸)線體粗細的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth  = 1;
+                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表左邊延遲(Y軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            if (newValue > 5)
+            {
+                MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+
+            chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = newValue;
+
+            ChangeStatus("已設定!", Normal, "已將\"圖表左邊延遲(Y軸)線體粗細\"預設值改為填入的值(" + newValue + ")", info);
+        }
+
+        private void Set_Menu_Cfg_Chart_SetXThickness_Click(object sender, EventArgs e)
+        {
+            IntSetValueForm NewForm = new IntSetValueForm("請輸入(X軸)線體粗細(單位:像素)", "條件:值只能是正整數且不為零(預設1)", Convert.ToInt32(chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth));
+            NewForm.Owner = this; //設定控制視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+
+            if (newValue <= 0)
+            {
+                MessageBox.Show("圖表左邊延遲(X軸)線體粗細的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
+                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表左邊延遲(X軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            if (newValue > 5)
+            {
+                MessageBox.Show("為了視覺效果，不建議將圖表X軸數列設定為大於5像素個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+
+            chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = newValue;
+
+            ChangeStatus("已設定!", Normal, "已將\"圖表底邊數量(X軸)線體粗細\"預設值改為填入的值(" + newValue + ")", info);
         }
     }
 }
