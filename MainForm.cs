@@ -12,6 +12,7 @@ using System.Linq;
 using System.Drawing;
 using ChartArea = System.Windows.Forms.DataVisualization.Charting.ChartArea; //強調引用
 using IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode; //強調引用
+using System.Web.UI.DataVisualization.Charting;
 
 namespace NewPingTool
 {
@@ -30,6 +31,7 @@ namespace NewPingTool
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//已執行次數計數器
         int TTL = 128; //存活時間
+        private int newValue;  
         //int ToutCounter = 0;
         string Locate_Comparison; //位置比對
         float MaxMs = 0; //最大延遲
@@ -59,6 +61,13 @@ namespace NewPingTool
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
+        public int NewValue//宣告傳回的value
+        {
+            set
+            {
+                newValue = value;
+            }
+        }
         public MainForm()
         {
             InitializeComponent();
@@ -69,8 +78,8 @@ namespace NewPingTool
             //chart1.Series[2].Points.AddXY(0.0, 0.0); //在這裡新增會導致未開始時就出現一個紅點
             chartArea.AxisX.Minimum = 0.0;
             chartArea.AxisY.Minimum = -1.0;
-            chartArea.AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
-            chartArea.AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
+            chartArea.AxisX.ScaleView.Size = 10;
+            chartArea.AxisY.ScaleView.Size = 90;
             chartArea.AxisX.Interval = 1.0;
             chartArea.AxisX.IntervalAutoMode = IntervalAutoMode.VariableCount;
             chartArea.AxisY.IntervalAutoMode = IntervalAutoMode.VariableCount;
@@ -236,9 +245,9 @@ namespace NewPingTool
                     float A1 = r.RoundtripTime;//延遲資料的Y軸高度
                     chart1.Series[0].Points.AddXY(ms_X, A1);
                     //檢查並更新焦點
-                    if (ms_X > Convert.ToInt32(Cfg_SetXPointsBox.Text))
+                    if (ms_X > Convert.ToInt32(chart1.ChartAreas[0].AxisX.ScaleView.Size))
                     {
-                        chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - Convert.ToInt32(Cfg_SetXPointsBox.Text);
+                        chart1.ChartAreas[0].AxisX.ScaleView.Position = ms_X - Convert.ToInt32(chart1.ChartAreas[0].AxisX.ScaleView.Size);
                     }
                     //計算平均值並更新圖表
                     AvgMS += r.RoundtripTime;
@@ -325,7 +334,7 @@ namespace NewPingTool
                     ReNewTimer.Stop();
                     RunTimer.Stop();
                     SetRunTimer.Stop();
-                    if (ms_X > Convert.ToInt32(Cfg_SetXPointsBox.Text))
+                    if (ms_X > Convert.ToInt32(chart1.ChartAreas[0].AxisX.ScaleView.Size))
                     MessageBox.Show("目標的網域或者IP並不存在，請複查並修正後重試。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else if (r.Status == IPStatus.BadHeader)
@@ -1535,10 +1544,9 @@ namespace NewPingTool
             chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
             chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = 1;
-            Cfg_SetYPointsBox.Text = "10";
-            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
-            Cfg_SetXPointsBox.Text = "100";
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
+            //Cfg_SetYPointsBox.Text = "10";
+            chart1.ChartAreas[0].AxisX.ScaleView.Size = 90;
+            chart1.ChartAreas[0].AxisX.ScaleView.Size = 10;
             MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 
             ChangeStatus("已設定!", Normal, "已將圖表的所有設定回復到預設值!", info);
@@ -1609,41 +1617,23 @@ namespace NewPingTool
                 return;
             }
         }
-
-        private void Cfg_SetXPointsBox_MouseLeave(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(Cfg_SetXPointsBox.Text) || !Cfg_SetXPointsBox.Text.All(char.IsDigit) || Convert.ToInt32(Cfg_SetXPointsBox.Text) <= 0)
-            {
-                MessageBox.Show("圖表顯示次數資料數(X軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                Cfg_SetXPointsBox.Text = "90";
-                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示次數資料數(X軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
-
-                return;
-            }
-            if (Convert.ToInt32(Cfg_SetXPointsBox.Text) > 20)
-            {
-                MessageBox.Show("為了視覺效果，不建議將圖表X軸數列設定為大於20個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
-            }
-            chart1.ChartAreas[0].AxisX.ScaleView.Size = Convert.ToInt32(Cfg_SetXPointsBox.Text);
-            ChangeStatus("已設定!", Normal, "已將\"圖表顯示次數資料數(X軸)\"預設值改為填入的值", info);
-        }
-
-        private void Cfg_SetYPointsBox_MouseLeave(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) || !Cfg_SetYPointsBox.Text.All(char.IsDigit) || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
-            {
-                MessageBox.Show("圖表顯示延遲資料數(Y軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                Cfg_SetYPointsBox.Text = "90";
-                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示延遲資料數(Y軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
-                return;
-            }
-            if (Convert.ToInt32(Cfg_SetYPointsBox.Text) > 200)
-            {
-                MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於200個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
-            }
-            chart1.ChartAreas[0].AxisY.ScaleView.Size = Convert.ToInt32(Cfg_SetYPointsBox.Text);
-            ChangeStatus("已設定!", Normal, "已將\"圖表顯示延遲資料數(Y軸)\"預設值改為填入的值", info);
-        }
+        //private void Cfg_SetYPointsBox_MouseLeave(object sender, EventArgs e)
+        //{
+        //    //if (string.IsNullOrWhiteSpace(Cfg_SetYPointsBox.Text) || !Cfg_SetYPointsBox.Text.All(char.IsDigit) || Convert.ToInt32(Cfg_SetYPointsBox.Text) <= 0)
+        //    //{
+        //    //    MessageBox.Show("圖表顯示延遲資料數(Y軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+        //    //    Cfg_SetYPointsBox.Text = "90";
+        //    //    ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示延遲資料數(Y軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
+        //    //    return;
+        //    //}
+        //    if (chart1.ChartAreas[0].AxisY.ScaleView.Size > 200)
+        //    {
+        //        MessageBox.Show("為了視覺效果，不建議將圖表Y軸數列設定為大於200個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+        //    }
+        //    chart1.ChartAreas[0].AxisY.ScaleView.Size = 90;
+        //    ChangeStatus("已設定!", Normal, "已將\"圖表顯示次數資料數(X軸)\"預設值改為填入的值", info);
+        //    ChangeStatus("已設定!", Normal, "已將\"圖表顯示延遲資料數(Y軸)\"預設值改為填入的值", info);
+        //}
 
         private void SetYThicknessBox_MouseLeave(object sender, EventArgs e)
         {
@@ -1983,6 +1973,39 @@ namespace NewPingTool
         private void Set_Menu_IntputCfg_Click(object sender, EventArgs e)
         {
             FunctionNoComplete();
+        }
+
+        private void Set_Menu_Cfg_Chart_SetYPoints_Click(object sender, EventArgs e)
+        {
+            IntSetValueForm NewForm = new IntSetValueForm("請輸入Y軸中要顯示的資料數\n條件:值只能是正整數(預設90)", Convert.ToInt32(chart1.ChartAreas[0].AxisY.ScaleView.Size));
+            NewForm.Owner = this; //顯示設定值視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+            chart1.ChartAreas[0].AxisY.ScaleView.Size = newValue;
+            ChangeStatus("已設定!", Normal, "已將\"圖表顯示延遲資料數(Y軸)\"預設值改為填入的值"+ newValue + ")", info);
+            
+        }
+
+        private void Set_Menu_Cfg_Chart_SetXPoints_Click(object sender, EventArgs e)
+        {
+            IntSetValueForm NewForm = new IntSetValueForm("請輸入X軸中要顯示的資料數\n條件:值只能是正整數(預設10)", Convert.ToInt32(chart1.ChartAreas[0].AxisX.ScaleView.Size));
+            NewForm.Owner = this; //顯示設定值視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+            chart1.ChartAreas[0].AxisX.ScaleView.Size = newValue; //設定傳入的值
+
+            //
+            if (Convert.ToInt32(chart1.ChartAreas[0].AxisY.ScaleView.Size) <= 0)
+            {
+                MessageBox.Show("圖表顯示次數資料數(X軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                chart1.ChartAreas[0].AxisX.ScaleView.Size = 10;
+                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示次數資料數(X軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            if (Convert.ToInt32(chart1.ChartAreas[0].AxisX.ScaleView.Size) > 20)
+            {
+                MessageBox.Show("為了視覺效果，不建議將圖表X軸數列設定為大於20個點!", "建議:", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+
+            ChangeStatus("已設定!", Normal, "已將\"圖表顯示次數資料數(X軸)\"預設值改為填入的值(" + newValue + ")", info);
         }
     }
 }

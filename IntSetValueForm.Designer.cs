@@ -29,11 +29,9 @@
         private void InitializeComponent()
         {
             this.SetButton = new System.Windows.Forms.Button();
-            this.CancelButton = new System.Windows.Forms.Button();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.trackBar1 = new System.Windows.Forms.TrackBar();
-            ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).BeginInit();
+            this.CancelBotton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // SetButton
@@ -44,20 +42,12 @@
             this.SetButton.TabIndex = 0;
             this.SetButton.Text = "設定";
             this.SetButton.UseVisualStyleBackColor = true;
-            // 
-            // CancelButton
-            // 
-            this.CancelButton.Location = new System.Drawing.Point(12, 112);
-            this.CancelButton.Name = "CancelButton";
-            this.CancelButton.Size = new System.Drawing.Size(130, 33);
-            this.CancelButton.TabIndex = 1;
-            this.CancelButton.Text = "取消";
-            this.CancelButton.UseVisualStyleBackColor = true;
+            this.SetButton.Click += new System.EventHandler(this.SetButton_Click);
             // 
             // textBox1
             // 
             this.textBox1.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox1.Location = new System.Drawing.Point(12, 28);
+            this.textBox1.Location = new System.Drawing.Point(6, 79);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(272, 27);
             this.textBox1.TabIndex = 2;
@@ -72,26 +62,27 @@
             this.label1.TabIndex = 3;
             this.label1.Text = "label1";
             // 
-            // trackBar1
+            // CancelBotton
             // 
-            this.trackBar1.Location = new System.Drawing.Point(12, 61);
-            this.trackBar1.Name = "trackBar1";
-            this.trackBar1.Size = new System.Drawing.Size(272, 45);
-            this.trackBar1.TabIndex = 4;
+            this.CancelBotton.Location = new System.Drawing.Point(6, 112);
+            this.CancelBotton.Name = "CancelBotton";
+            this.CancelBotton.Size = new System.Drawing.Size(136, 33);
+            this.CancelBotton.TabIndex = 5;
+            this.CancelBotton.Text = "取消";
+            this.CancelBotton.UseVisualStyleBackColor = true;
+            this.CancelBotton.Click += new System.EventHandler(this.CancelBotton_Click);
             // 
-            // SetValueForm
+            // IntSetValueForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(296, 158);
-            this.Controls.Add(this.trackBar1);
+            this.Controls.Add(this.CancelBotton);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.textBox1);
-            this.Controls.Add(this.CancelButton);
             this.Controls.Add(this.SetButton);
-            this.Name = "SetValueForm";
+            this.Name = "IntSetValueForm";
             this.Text = "資料值";
-            ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -100,9 +91,8 @@
         #endregion
 
         private System.Windows.Forms.Button SetButton;
-        private System.Windows.Forms.Button CancelButton;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TrackBar trackBar1;
+        private System.Windows.Forms.Button CancelBotton;
     }
 }
