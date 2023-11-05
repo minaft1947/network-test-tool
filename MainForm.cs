@@ -1930,7 +1930,7 @@ namespace NewPingTool
             {
                 MessageBox.Show("圖表顯示延遲資料數(Y軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 chart1.ChartAreas[0].AxisY.ScaleView.Size = 90;
-                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示延遲資料數(Y軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"圖表顯示延遲資料數(Y軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
             if (newValue > 200)
@@ -1955,7 +1955,7 @@ namespace NewPingTool
             {
                 MessageBox.Show("圖表顯示次數資料數(X軸)的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 chart1.ChartAreas[0].AxisX.ScaleView.Size = 10;
-                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表顯示次數資料數(X軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
+                ChangeStatus("同步設定作業已自動修正並完成!", Error, "已自動修正\"圖表顯示次數資料數(X軸)\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
             if (newValue > 20)
@@ -1978,7 +1978,7 @@ namespace NewPingTool
             {
                 MessageBox.Show("圖表左邊延遲(Y軸)線體粗細的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth  = 1;
-                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表左邊延遲(Y軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"圖表左邊延遲(Y軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
             if (newValue > 5)
@@ -2001,7 +2001,7 @@ namespace NewPingTool
             {
                 MessageBox.Show("圖表左邊延遲(X軸)線體粗細的值不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
-                ChangeStatus("同步設定作業已自動終止!", Error, "已自動修正\"圖表左邊延遲(X軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"圖表左邊延遲(X軸)線體粗細\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
             if (newValue > 5)

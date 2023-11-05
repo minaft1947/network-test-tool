@@ -11,6 +11,7 @@ namespace NewPingTool
         {
             InitializeComponent();
             label1.Text = info;
+            label2.Text = co;
             textBox1.Text = value.ToString();
             Old_Value = value;
         }
@@ -38,6 +39,11 @@ namespace NewPingTool
                 lForm1.NewValue = Convert.ToInt32(textBox1.Text);//使用父窗口指針賦值  
                 Close();
             }
+        }
+
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
