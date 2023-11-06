@@ -1055,7 +1055,7 @@ namespace NewPingTool
 
                 ChangeStatus("外部驗證作業已自動終止!", Error, "已自動修正\"延遲\"的值，因為資料框中的格式錯誤!", SeriousError);
             }
-            else if (string.IsNullOrWhiteSpace(textBox1.Text) || IPAddress.TryParse(textBox1.Text, out _) == false)
+            else if (string.IsNullOrWhiteSpace(textBox1.Text))
             {
                 MessageBox.Show("請使用有效的網路位址或ip位址!\n擲回此錯誤意味著格式錯誤(網域名、IPV4、IPV6)或者目標無法被解析", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox1.Text = "127.0.0.1";
