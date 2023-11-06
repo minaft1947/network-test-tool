@@ -981,28 +981,7 @@ namespace NewPingTool
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            //Locate_Comparison = textBox1.Text;
-            if (ReNewTimer.Enabled)
-            {
-                ChangeStatus("初始化作業已自動終止!", Warn, "偵測到測試目標被更改!", Error);
-                ReNewTimer.Stop();
-                RunTimer.Stop();
-                SetRunTimer.Stop();
-            }
-            else
-            {
-                ChangeStatus("設定初始化作業基本資訊中...", Normal, "正在依據輸入調整中...", info);
-            }
-            if (textBox1.Text.StartsWith("https://"))
-            {
-                textBox1.Text = textBox1.Text.Replace("https://", "");
-                textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/"));
-            }
-            else if (textBox1.Text.StartsWith("http://"))
-            {
-                textBox1.Text = textBox1.Text.Replace("http://", "");
-                textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/"));
-            }
+
         }
 
         private void textBox2_TextChanged(object sender, EventArgs e)
