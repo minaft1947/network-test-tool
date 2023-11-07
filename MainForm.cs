@@ -30,6 +30,9 @@ namespace NewPingTool
         int PingFail = 0; //失敗次數計數器
         int PingRun = 0;//已執行次數計數器
         int TTL = 128; //存活時間
+        int Value_HighArea = 200; //
+        int Value_MediumArea= 100; //
+        int Value_LowArea = 50; //
         private int newValue;  
         //int ToutCounter = 0;
         string Locate_Comparison; //位置比對
@@ -714,19 +717,19 @@ namespace NewPingTool
             {
                 Data_Item_Delay.ForeColor = Color.RoyalBlue;
             }
-            else if (Delay < Convert.ToInt32(Value_LowArea_High.Text) && Delay > 0 && LogsColor.Checked == true)//低 - 
+            else if (Delay < Value_LowArea && Delay > 0 && LogsColor.Checked == true)//低 - 
             {
                 Data_Item_Delay.ForeColor = Color.Green;
             }
-            else if (Delay > Convert.ToInt32(Value_LowArea_High.Text) && Delay < Convert.ToInt32(Value_MediumArea_High.Text) && LogsColor.Checked == true)//中等
+            else if (Delay > Value_LowArea && Delay < Value_MediumArea&& LogsColor.Checked == true)//中等
             {
                 Data_Item_Delay.ForeColor = Color.DarkGoldenrod;
             }
-            else if (Delay > Convert.ToInt32(Value_MediumArea_High.Text) && Delay < Convert.ToInt32(Value_HighArea_High.Text) && LogsColor.Checked == true)//高
+            else if (Delay > Value_MediumArea && Delay < Value_HighArea && LogsColor.Checked == true)//高
             {
                 Data_Item_Delay.ForeColor = Color.Salmon;
             }
-            else if (Delay > Convert.ToInt32(Value_HighArea_High.Text) && LogsColor.Checked == true) //極高 
+            else if (Delay > Value_HighArea && LogsColor.Checked == true) //極高 
             {
                 Data_Item_Delay.ForeColor = Color.Firebrick;
             }
@@ -792,24 +795,24 @@ namespace NewPingTool
                 MessageBox.Show("封包大小不建議過大。\n※在ipv6中過大的封包可能會被自動捨棄。\n※在ipv4中過大的封包將會被自動分割傳送，若是標頭不正常或禁止分割導致傳輸超過MTU限制則封包將被捨棄。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
-            if (string.IsNullOrWhiteSpace(Value_LowArea_High.Text) || !Value_LowArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Value_LowArea_High.Text) < 1)
+            if (Value_LowArea < 1)
             {
                 MessageBox.Show("填入的值不能非數字或者小於1!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                Value_LowArea_High.Text = "50";
+                Value_LowArea = 50;
                 ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"設定低延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
-            else if (string.IsNullOrWhiteSpace(Value_MediumArea_High.Text) || !Value_MediumArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Value_MediumArea_High.Text) < Convert.ToInt32(Value_LowArea_High.Text))
+            else if (Value_MediumArea < Value_LowArea)
             {
                 MessageBox.Show("填入的值不能非數字或者小於低延遲區間的值!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                Value_MediumArea_High.Text = (Convert.ToInt32(Value_LowArea_High.Text) + 50).ToString();
+                Value_MediumArea = 100;
                 ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"設定中等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
-            else if (string.IsNullOrWhiteSpace(Value_HighArea_High.Text) || !Value_HighArea_High.Text.All(char.IsDigit) || Convert.ToInt32(Value_HighArea_High.Text) < Convert.ToInt32(Value_MediumArea_High.Text))
+            else if ( Value_HighArea < Value_MediumArea)
             {
                 MessageBox.Show("填入的值不能非數字或者小於低延遲區間的值!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                Value_HighArea_High.Text = (Convert.ToInt32(Value_MediumArea_High.Text) + 50).ToString();
+                Value_HighArea = Value_MediumArea + 50;
                 ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"設定高延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
                 return;
             }
@@ -1522,7 +1525,6 @@ namespace NewPingTool
             chart1.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(64, 64, 64, 64);
             chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = 1;
             chart1.ChartAreas[0].AxisY.MajorGrid.LineWidth = 1;
-            //Cfg_SetYPointsBox.Text = "10";
             chart1.ChartAreas[0].AxisX.ScaleView.Size = 90;
             chart1.ChartAreas[0].AxisX.ScaleView.Size = 10;
             MessageBox.Show("已經圖表設定恢復至預設值", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
@@ -1840,9 +1842,9 @@ namespace NewPingTool
 
         private void LogsValue_Reset_Click(object sender, EventArgs e)
         {
-            Value_HighArea_High.Text = "200";
-            Value_MediumArea_High.Text = "100";
-            Value_LowArea_High.Text = "50";
+            Value_HighArea = 200;
+            Value_MediumArea= 100;
+            Value_LowArea= 50;
             ChangeStatus("已設定!", Normal, "已將圖表顏色界線值域回復至預設值!", info);
         }
 
@@ -1991,6 +1993,111 @@ namespace NewPingTool
             chart1.ChartAreas[0].AxisX.MajorGrid.LineWidth = newValue;
 
             ChangeStatus("已設定!", Normal, "已將\"圖表底邊數量(X軸)線體粗細\"預設值改為填入的值(" + newValue + ")", info);
+        }
+
+        private void LogsValue_Medium_Click(object sender, EventArgs e)
+        {
+            IntSetValueForm NewForm = new IntSetValueForm("設定中等延遲區段的值(單位:毫秒)", "條件:值只能是正整數且不為零(預設100)", Value_MediumArea);
+            NewForm.Owner = this; //設定控制視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+
+            if (newValue <= 0)
+            {
+                MessageBox.Show("設定中等延遲區段不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Value_MediumArea = 100;
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定中等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else if (newValue > Value_HighArea)
+            {
+                Value_MediumArea = Convert.ToInt32(Value_HighArea * 0.5);
+                MessageBox.Show("中等延遲的值(" + newValue + ")不可以高於高等延遲的值(" + Value_HighArea + ")!!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定中等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else if (newValue < Value_LowArea)
+            {
+                Value_MediumArea = Convert.ToInt32(Value_LowArea * 1.5);
+                MessageBox.Show("中等延遲的值(" + newValue + ")不可以低於低等延遲的值(" + Value_LowArea + ")!!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定中等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else
+            {
+                Value_MediumArea = newValue;
+            }
+
+            ChangeStatus("已設定!", Normal, "已將\"設定中等延遲區段的值(單位:毫秒)\"預設值改為填入的值(" + newValue + ")", info);
+        }
+
+        private void LogsValue_Low_Click(object sender, EventArgs e)
+        {
+            IntSetValueForm NewForm = new IntSetValueForm("設定低等延遲區段的值(單位:毫秒)", "條件:值只能是正整數且不為零(預設50)", Value_LowArea);
+            NewForm.Owner = this; //設定控制視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+
+            if (newValue <= 0)
+            {
+                MessageBox.Show("設定中等延遲區段不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Value_LowArea = newValue;
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定低等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else if (newValue > Value_MediumArea)
+            {
+                Value_LowArea = Convert.ToInt32(newValue * 0.2); //用中等值取2成做最低值
+                MessageBox.Show("中等延遲的值(" + newValue + ")不可以低於低等延遲的值(" + Value_MediumArea + ")!!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定低等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else if (newValue > Value_HighArea)
+            {
+                Value_LowArea = Convert.ToInt32(newValue * 0.2); //因為值給得太高，用中等值取2成做最低值
+                MessageBox.Show("中等延遲的值(" + newValue + ")不可以高於高等延遲的值(" + Value_HighArea + ")!!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定低等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else
+            {
+                Value_LowArea = newValue;
+            }
+
+            ChangeStatus("已設定!", Normal, "已將\"設定低等延遲區段的值(單位:毫秒)\"預設值改為填入的值(" + newValue + ")", info);
+        }
+
+        private void LogsValue_High_Click(object sender, EventArgs e) //最高值
+        {
+            IntSetValueForm NewForm = new IntSetValueForm("設定高等延遲區段的值(單位:毫秒)", "條件:值只能是正整數且不為零(預設200)", Value_HighArea);
+            NewForm.Owner = this; //設定控制視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+
+            if (newValue <= 0)
+            {
+                MessageBox.Show("設定高等延遲區段不可留空或者非數字或者小於等於0!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Value_HighArea = Value_MediumArea * 2;
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定高等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else if (newValue < Value_MediumArea)
+            {
+                Value_HighArea = Convert.ToInt32(Value_MediumArea * 2);
+                MessageBox.Show("高等延遲的值(" + newValue + ")不可以低於中等延遲的值(" + Value_MediumArea + ")!!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定高等延遲區段\"的值為，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else if (newValue < Value_LowArea)
+            {
+                Value_HighArea = Convert.ToInt32(Value_MediumArea * 2);
+                MessageBox.Show("高等延遲的值(" + newValue + ")不可以低於低等延遲的值(" + Value_LowArea + ")!!", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"設定高等延遲區段\"的值，因為資料框中的格式錯誤!", SeriousError);
+                return;
+            }
+            else
+            {
+                Value_HighArea = newValue;
+            }
+
+            ChangeStatus("已設定!", Normal, "已將\"設定高等延遲區段的值(單位:毫秒)\"預設值改為填入的值(" + newValue + ")", info);
         }
     }
 }
