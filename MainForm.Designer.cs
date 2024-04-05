@@ -181,6 +181,12 @@ namespace NewPingTool
             this.Status_Bar_RunStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_Bar_Debug = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.LogsColor_Delay = new System.Windows.Forms.ToolStripMenuItem();
+            this.LogsColor_Packsize = new System.Windows.Forms.ToolStripMenuItem();
+            this.LogsColor_TTL = new System.Windows.Forms.ToolStripMenuItem();
+            this.LogsColor_DontFragment = new System.Windows.Forms.ToolStripMenuItem();
+            this.LogsColor_Reason = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -1052,7 +1058,7 @@ namespace NewPingTool
             this.Status_Menu});
             this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
             this.MenuStrip1.Name = "MenuStrip1";
-            this.MenuStrip1.Size = new System.Drawing.Size(1789, 27);
+            this.MenuStrip1.Size = new System.Drawing.Size(1789, 28);
             this.MenuStrip1.TabIndex = 24;
             this.MenuStrip1.Text = "menuStrip1";
             // 
@@ -1070,7 +1076,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_InStart,
             this.Set_Menu_Cfg_Chart});
             this.Set_Menu.Name = "Set_Menu";
-            this.Set_Menu.Size = new System.Drawing.Size(53, 23);
+            this.Set_Menu.Size = new System.Drawing.Size(53, 24);
             this.Set_Menu.Text = "設定";
             // 
             // Set_Menu_Cfg
@@ -1085,14 +1091,14 @@ namespace NewPingTool
             // Set_Menu_OutputCfg
             // 
             this.Set_Menu_OutputCfg.Name = "Set_Menu_OutputCfg";
-            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(167, 26);
+            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_OutputCfg.Text = "輸出設定檔";
             this.Set_Menu_OutputCfg.Click += new System.EventHandler(this.Set_Menu_OutputCfg_Click);
             // 
             // Set_Menu_IntputCfg
             // 
             this.Set_Menu_IntputCfg.Name = "Set_Menu_IntputCfg";
-            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(167, 26);
+            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_IntputCfg.Text = "使用設定檔";
             this.Set_Menu_IntputCfg.Click += new System.EventHandler(this.Set_Menu_IntputCfg_Click);
             // 
@@ -1114,56 +1120,56 @@ namespace NewPingTool
             // Set_Menu_Cfg_RegularDelay_5000
             // 
             this.Set_Menu_Cfg_RegularDelay_5000.Name = "Set_Menu_Cfg_RegularDelay_5000";
-            this.Set_Menu_Cfg_RegularDelay_5000.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_5000.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RegularDelay_5000.Text = "5000 ms";
             this.Set_Menu_Cfg_RegularDelay_5000.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_5000_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_1000
             // 
             this.Set_Menu_Cfg_RegularDelay_1000.Name = "Set_Menu_Cfg_RegularDelay_1000";
-            this.Set_Menu_Cfg_RegularDelay_1000.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_1000.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RegularDelay_1000.Text = "1000 ms";
             this.Set_Menu_Cfg_RegularDelay_1000.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_1000_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_500
             // 
             this.Set_Menu_Cfg_RegularDelay_500.Name = "Set_Menu_Cfg_RegularDelay_500";
-            this.Set_Menu_Cfg_RegularDelay_500.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_500.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RegularDelay_500.Text = "500 ms";
             this.Set_Menu_Cfg_RegularDelay_500.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_500_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_300
             // 
             this.Set_Menu_Cfg_RegularDelay_300.Name = "Set_Menu_Cfg_RegularDelay_300";
-            this.Set_Menu_Cfg_RegularDelay_300.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_300.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RegularDelay_300.Text = "300 ms";
             this.Set_Menu_Cfg_RegularDelay_300.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_300_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_200
             // 
             this.Set_Menu_Cfg_RegularDelay_200.Name = "Set_Menu_Cfg_RegularDelay_200";
-            this.Set_Menu_Cfg_RegularDelay_200.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_200.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RegularDelay_200.Text = "200 ms";
             this.Set_Menu_Cfg_RegularDelay_200.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_200_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_100
             // 
             this.Set_Menu_Cfg_RegularDelay_100.Name = "Set_Menu_Cfg_RegularDelay_100";
-            this.Set_Menu_Cfg_RegularDelay_100.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_100.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RegularDelay_100.Text = "100 ms";
             this.Set_Menu_Cfg_RegularDelay_100.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_100_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_OnlySet
             // 
             this.Set_Menu_Cfg_RegularDelay_OnlySet.Name = "Set_Menu_Cfg_RegularDelay_OnlySet";
-            this.Set_Menu_Cfg_RegularDelay_OnlySet.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_OnlySet.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RegularDelay_OnlySet.Text = "僅固定";
             this.Set_Menu_Cfg_RegularDelay_OnlySet.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_OnlySet_Click);
             // 
             // Set_Menu_Cfg_RegularDelay_StopRegular
             // 
             this.Set_Menu_Cfg_RegularDelay_StopRegular.Name = "Set_Menu_Cfg_RegularDelay_StopRegular";
-            this.Set_Menu_Cfg_RegularDelay_StopRegular.Size = new System.Drawing.Size(153, 26);
+            this.Set_Menu_Cfg_RegularDelay_StopRegular.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RegularDelay_StopRegular.Text = "解除固定";
             this.Set_Menu_Cfg_RegularDelay_StopRegular.Click += new System.EventHandler(this.Set_Menu_Cfg_RegularDelay_StopRegular_Click);
             // 
@@ -1214,7 +1220,7 @@ namespace NewPingTool
             // Set_Menu_Cfg_RunMethod_Timer
             // 
             this.Set_Menu_Cfg_RunMethod_Timer.Name = "Set_Menu_Cfg_RunMethod_Timer";
-            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(122, 26);
+            this.Set_Menu_Cfg_RunMethod_Timer.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RunMethod_Timer.Text = "時間";
             this.Set_Menu_Cfg_RunMethod_Timer.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Timer_Click);
             // 
@@ -1223,7 +1229,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_RunMethod_Counter.Checked = true;
             this.Set_Menu_Cfg_RunMethod_Counter.CheckState = System.Windows.Forms.CheckState.Checked;
             this.Set_Menu_Cfg_RunMethod_Counter.Name = "Set_Menu_Cfg_RunMethod_Counter";
-            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(122, 26);
+            this.Set_Menu_Cfg_RunMethod_Counter.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_Cfg_RunMethod_Counter.Text = "次數";
             this.Set_Menu_Cfg_RunMethod_Counter.Click += new System.EventHandler(this.Set_Menu_Cfg_RunMethod_Counter_Click);
             // 
@@ -1377,7 +1383,7 @@ namespace NewPingTool
             this.PortTestTool_ToolStripMenuItem,
             this.Tool_Menu_OutputLogs});
             this.Tool_Menu.Name = "Tool_Menu";
-            this.Tool_Menu.Size = new System.Drawing.Size(53, 23);
+            this.Tool_Menu.Size = new System.Drawing.Size(53, 24);
             this.Tool_Menu.Text = "工具";
             // 
             // Tool_Menu_GetInternet
@@ -1427,49 +1433,54 @@ namespace NewPingTool
             // Logs_Menu
             // 
             this.Logs_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.LogsColor,
             this.LogsValue_Low,
             this.LogsValue_Medium,
             this.LogsValue_High,
-            this.LogsValue_Reset});
+            this.LogsValue_Reset,
+            this.toolStripSeparator2,
+            this.LogsColor,
+            this.LogsColor_Delay,
+            this.LogsColor_Packsize,
+            this.LogsColor_TTL,
+            this.LogsColor_DontFragment,
+            this.LogsColor_Reason});
             this.Logs_Menu.Name = "Logs_Menu";
-            this.Logs_Menu.Size = new System.Drawing.Size(53, 23);
+            this.Logs_Menu.Size = new System.Drawing.Size(53, 24);
             this.Logs_Menu.Text = "紀錄";
             // 
             // LogsColor
             // 
-            this.LogsColor.Checked = true;
-            this.LogsColor.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.LogsColor.Enabled = false;
             this.LogsColor.Name = "LogsColor";
-            this.LogsColor.Size = new System.Drawing.Size(242, 26);
-            this.LogsColor.Text = "在紀錄時自動填入顏色";
+            this.LogsColor.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor.Text = "上色選項:";
             this.LogsColor.Click += new System.EventHandler(this.LogsColor_Click);
             // 
             // LogsValue_Low
             // 
             this.LogsValue_Low.Name = "LogsValue_Low";
-            this.LogsValue_Low.Size = new System.Drawing.Size(242, 26);
+            this.LogsValue_Low.Size = new System.Drawing.Size(224, 26);
             this.LogsValue_Low.Text = "設定低延遲區段";
             this.LogsValue_Low.Click += new System.EventHandler(this.LogsValue_Low_Click);
             // 
             // LogsValue_Medium
             // 
             this.LogsValue_Medium.Name = "LogsValue_Medium";
-            this.LogsValue_Medium.Size = new System.Drawing.Size(242, 26);
+            this.LogsValue_Medium.Size = new System.Drawing.Size(224, 26);
             this.LogsValue_Medium.Text = "設定中等延遲區段";
             this.LogsValue_Medium.Click += new System.EventHandler(this.LogsValue_Medium_Click);
             // 
             // LogsValue_High
             // 
             this.LogsValue_High.Name = "LogsValue_High";
-            this.LogsValue_High.Size = new System.Drawing.Size(242, 26);
+            this.LogsValue_High.Size = new System.Drawing.Size(224, 26);
             this.LogsValue_High.Text = "設定高延遲區段";
             this.LogsValue_High.Click += new System.EventHandler(this.LogsValue_High_Click);
             // 
             // LogsValue_Reset
             // 
             this.LogsValue_Reset.Name = "LogsValue_Reset";
-            this.LogsValue_Reset.Size = new System.Drawing.Size(242, 26);
+            this.LogsValue_Reset.Size = new System.Drawing.Size(224, 26);
             this.LogsValue_Reset.Text = "恢復預設值";
             this.LogsValue_Reset.Click += new System.EventHandler(this.LogsValue_Reset_Click);
             // 
@@ -1486,7 +1497,7 @@ namespace NewPingTool
             this.toolStripSeparator1,
             this.Status_Messager_Debug_Visible});
             this.Status_Menu.Name = "Status_Menu";
-            this.Status_Menu.Size = new System.Drawing.Size(68, 23);
+            this.Status_Menu.Size = new System.Drawing.Size(68, 24);
             this.Status_Menu.Text = "狀態欄";
             // 
             // StatusBar_MessageColor_Set
@@ -1601,6 +1612,50 @@ namespace NewPingTool
             this.Status_Bar_Debug.Size = new System.Drawing.Size(76, 24);
             this.Status_Bar_Debug.Text = "Debug";
             this.Status_Bar_Debug.Visible = false;
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(221, 6);
+            // 
+            // LogsColor_Delay
+            // 
+            this.LogsColor_Delay.Checked = true;
+            this.LogsColor_Delay.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.LogsColor_Delay.Name = "LogsColor_Delay";
+            this.LogsColor_Delay.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_Delay.Text = "延遲顏色";
+            this.LogsColor_Delay.Click += new System.EventHandler(this.LogsColor_Delay_Click);
+            // 
+            // LogsColor_Packsize
+            // 
+            this.LogsColor_Packsize.Enabled = false;
+            this.LogsColor_Packsize.Name = "LogsColor_Packsize";
+            this.LogsColor_Packsize.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_Packsize.Text = "位元組";
+            this.LogsColor_Packsize.Click += new System.EventHandler(this.LogsColor_Packsize_Click);
+            // 
+            // LogsColor_TTL
+            // 
+            this.LogsColor_TTL.Enabled = false;
+            this.LogsColor_TTL.Name = "LogsColor_TTL";
+            this.LogsColor_TTL.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_TTL.Text = "TTL";
+            this.LogsColor_TTL.Click += new System.EventHandler(this.LogsColor_TTL_Click);
+            // 
+            // LogsColor_DontFragment
+            // 
+            this.LogsColor_DontFragment.Name = "LogsColor_DontFragment";
+            this.LogsColor_DontFragment.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_DontFragment.Text = "禁止分割";
+            this.LogsColor_DontFragment.Click += new System.EventHandler(this.LogsColor_DontFragment_Click);
+            // 
+            // LogsColor_Reason
+            // 
+            this.LogsColor_Reason.Name = "LogsColor_Reason";
+            this.LogsColor_Reason.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_Reason.Text = "失敗原因";
+            this.LogsColor_Reason.Click += new System.EventHandler(this.LogsColor_Reason_Click);
             // 
             // MainForm
             // 
@@ -1783,6 +1838,12 @@ namespace NewPingTool
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel8;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel9;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel10;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem LogsColor_Delay;
+        private System.Windows.Forms.ToolStripMenuItem LogsColor_Packsize;
+        private System.Windows.Forms.ToolStripMenuItem LogsColor_TTL;
+        private System.Windows.Forms.ToolStripMenuItem LogsColor_DontFragment;
+        private System.Windows.Forms.ToolStripMenuItem LogsColor_Reason;
     }
 }
 
