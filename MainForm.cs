@@ -919,6 +919,8 @@ namespace NewPingTool
             //啟動計時器
             ReNewTimer.Start();
             RunTimer.Start();
+            //啟動編輯鎖
+            DataEditLock();
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -929,6 +931,7 @@ namespace NewPingTool
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
+            DataEditUnLock();//停用編輯鎖
             //PackLoss(); //完全停止後，計算封包遺失率。
         }
 
@@ -948,6 +951,7 @@ namespace NewPingTool
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
+                DataEditUnLock();//停用編輯鎖
                 ChangeStatus("測試作業已停止!", Warn, "測試作業已被使用者停止", info);
             }
             else
@@ -956,6 +960,7 @@ namespace NewPingTool
                 //PackLoss(); //完全停止後，計算封包遺失率。
                 //Locate_Comparison = textBox1.Text;
                 //Status_Bar_Debug.Text = "已紀錄目標位址!";
+                DataEditUnLock();//停用編輯鎖
                 MinMs = 0;
                 MaxMs = 0;
                 NowMs = 0;
@@ -971,6 +976,7 @@ namespace NewPingTool
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
+            DataEditUnLock();//停用編輯鎖
             ms_X = 0; //焦點
             Run_Counter = 0; //次數計數器
             RunIngTimer = 0; //時間計數器
@@ -1454,6 +1460,7 @@ namespace NewPingTool
             {
                 Set_Menu_Cfg_RunMethod_Counter.Checked = false;
             }
+            DataEditUnLock();//解除編輯鎖
         }
 
         private void Set_Menu_Cfg_RunMethod_Counter_Click(object sender, EventArgs e)
@@ -1468,6 +1475,7 @@ namespace NewPingTool
             {
                 Set_Menu_Cfg_RunMethod_Timer.Checked = false;
             }
+            DataEditUnLock();//解除編輯鎖
         }
 
         private void SetRunTimer_Tick(object sender, EventArgs e)
@@ -2191,6 +2199,30 @@ namespace NewPingTool
             LogsColor_Reason.Checked = true;
             ChangeStatus("已設定!", Normal, "現在起紀錄區的失敗原因資料將會依照值的大小自動上色", info);
         }
-    }
+        private void DataEditLock()
+        {
+            textBox1.ReadOnly = true;
+            textBox2.ReadOnly = true;
+            textBox3.ReadOnly = true;
+            textBox5.ReadOnly = true;
+            textBox11.ReadOnly = true;
+            if(Set_Menu_Cfg_RunMethod_Timer.Checked == true)
+            {
+                SetRunTimerBox.ReadOnly = true;
+            }
+        }
+        private void DataEditUnLock()
+        {
+            textBox1.ReadOnly = false;
+            textBox2.ReadOnly = false;
+            textBox3.ReadOnly = false;
+            textBox5.ReadOnly = false;
+            textBox11.ReadOnly = false;
+            if (Set_Menu_Cfg_RunMethod_Timer.Checked == true)
+            {
+                SetRunTimerBox.ReadOnly = false;
+            }
+        }
 
+    }
 }
