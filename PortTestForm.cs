@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace NewPingTool
@@ -561,6 +562,14 @@ namespace NewPingTool
         private void Status_Bar_RunStatus_TextChanged(object sender, EventArgs e)
         {
             StatusStrip.Refresh();
+        }
+
+        private void PortTestForm_Load(object sender, EventArgs e)
+        {
+            //使用映射方法修改屬性
+            Type dgvType = this.MultData_listView.GetType();
+            PropertyInfo pi = dgvType.GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic);
+            pi.SetValue(this.MultData_listView, true, null);
         }
     }
 }

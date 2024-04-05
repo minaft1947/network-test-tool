@@ -10,6 +10,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Linq;
 using System.Drawing;
+using System.Reflection;
 using ChartArea = System.Windows.Forms.DataVisualization.Charting.ChartArea; //強調引用
 using IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode; //強調引用
 
@@ -63,6 +64,7 @@ namespace NewPingTool
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
+
         public int NewValue//宣告傳回的value
         {
             set
@@ -75,6 +77,8 @@ namespace NewPingTool
             InitializeComponent();
             ChartArea chartArea = new ChartArea();
             //Logs_listView.DoubleBuffered = true;
+            //this.Logs_listView.DoubleBuffered = true;
+            this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             chart1.Series[0].Points.AddXY(0.0, 0.0);
             chart1.Series[1].Points.AddXY(0.0, 0.0);
             //chart1.Series[2].Points.AddXY(0.0, 0.0); //在這裡新增會導致未開始時就出現一個紅點
@@ -1717,6 +1721,11 @@ namespace NewPingTool
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            //使用映射方法修改屬性
+            Type dgvType = this.Logs_listView.GetType();
+            PropertyInfo pi = dgvType.GetProperty("DoubleBuffered",BindingFlags.Instance | BindingFlags.NonPublic);
+            pi.SetValue(this.Logs_listView,true,null);
+
             //var result = MessageBox.Show("使用前說明:\n由於目前該工具部分功能與程式碼(例:端口測試)還不夠完善，其所得測試結果僅供參考，不建議用於需要高精度或安全之工作環境，另外也不允許將該工具用做任何違反法律條例之操作，若仍然使用本工具所出現之任何事故，由於已事先聲明風險，作者既不會負擔任何法律責任也不會提供任何賠償，經使用者閱讀後按下\"確認\"即代表已遵守目前的使用條款。", "使用前注意事項:", MessageBoxButtons.OKCancel, MessageBoxIcon.Asterisk);
             //if (result == DialogResult.OK)
             //{
@@ -2124,9 +2133,11 @@ namespace NewPingTool
             if (LogsColor_Delay.Checked == true)
             {
                 LogsColor_Delay.Checked = false;
+                ChangeStatus("已設定!", Normal, "現在起紀錄區的延遲資料將保持黑色", info);
                 return;
             }
             LogsColor_Delay.Checked = true;
+            ChangeStatus("已設定!", Normal, "現在起紀錄區的延遲資料將會依照值的大小自動上色", info);
         }
 
         private void LogsColor_Packsize_Click(object sender, EventArgs e)
@@ -2135,9 +2146,11 @@ namespace NewPingTool
             if (LogsColor_Packsize.Checked == true)
             {
                 LogsColor_Packsize.Checked = false;
+                ChangeStatus("已設定!", Normal, "現在起紀錄區的位元組資料將保持黑色", info);
                 return;
             }
             LogsColor_Packsize.Checked = true;
+            ChangeStatus("已設定!", Normal, "現在起紀錄區的位元組資料將會依照值的大小自動上色", info);
         }
 
         private void LogsColor_TTL_Click(object sender, EventArgs e)
@@ -2146,9 +2159,11 @@ namespace NewPingTool
             if (LogsColor_TTL.Checked == true)
             {
                 LogsColor_TTL.Checked = false;
+                ChangeStatus("已設定!", Normal, "現在起紀錄區的TTL資料將保持黑色", info);
                 return;
             }
             LogsColor_TTL.Checked = true;
+            ChangeStatus("已設定!", Normal, "現在起紀錄區的TTL資料將會依照值的大小自動上色", info);
         }
 
         private void LogsColor_DontFragment_Click(object sender, EventArgs e)
@@ -2157,9 +2172,11 @@ namespace NewPingTool
             if (LogsColor_DontFragment.Checked == true)
             {
                 LogsColor_DontFragment.Checked = false;
+                ChangeStatus("已設定!", Normal, "現在起紀錄區的封包分割資料將保持黑色", info);
                 return;
             }
             LogsColor_DontFragment.Checked = true;
+            ChangeStatus("已設定!", Normal, "現在起紀錄區的封包分割資料將會依照值的大小自動上色", info);
         }
 
         private void LogsColor_Reason_Click(object sender, EventArgs e)
@@ -2168,9 +2185,12 @@ namespace NewPingTool
             if (LogsColor_Reason.Checked == true)
             {
                 LogsColor_Reason.Checked = false;
+                ChangeStatus("已設定!", Normal, "現在起紀錄區的失敗原因資料將保持黑色", info);
                 return;
             }
             LogsColor_Reason.Checked = true;
+            ChangeStatus("已設定!", Normal, "現在起紀錄區的失敗原因資料將會依照值的大小自動上色", info);
         }
     }
+
 }
