@@ -30,23 +30,25 @@ namespace NewPingTool
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.ColumnHeader Log_Time;
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
+            "16:30:56.079",
             "staynight.ddns.net(255.255.255.255)",
-            "50",
+            "0ms",
             "32",
-            "127",
-            "否",
-            ""}, -1);
+            "128",
+            "否"}, -1);
             System.Windows.Forms.ListViewItem listViewItem2 = new System.Windows.Forms.ListViewItem(new string[] {
+            "21:30:10.054",
             "google.com(2404:6800:4012:4::200e:)",
-            "1000",
-            "35565",
-            "256",
+            "5ms",
+            "64",
+            "57",
             "否",
             ""}, -1);
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
@@ -164,6 +166,7 @@ namespace NewPingTool
             this.LogsValue_Medium = new System.Windows.Forms.ToolStripMenuItem();
             this.LogsValue_High = new System.Windows.Forms.ToolStripMenuItem();
             this.LogsValue_Reset = new System.Windows.Forms.ToolStripMenuItem();
+            this.LogsValue_Set_TimeFormat = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.LogsColor = new System.Windows.Forms.ToolStripMenuItem();
             this.LogsColor_Locate = new System.Windows.Forms.ToolStripMenuItem();
@@ -189,6 +192,8 @@ namespace NewPingTool
             this.Status_Bar_RunStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_Bar_Debug = new System.Windows.Forms.ToolStripStatusLabel();
+            this.LogsValue_Set_TimeColor = new System.Windows.Forms.ToolStripMenuItem();
+            Log_Time = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -206,6 +211,11 @@ namespace NewPingTool
             this.MenuStrip1.SuspendLayout();
             this.StatusStrip.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // Log_Time
+            // 
+            Log_Time.Text = "時間";
+            Log_Time.Width = 107;
             // 
             // groupBox4
             // 
@@ -919,6 +929,7 @@ namespace NewPingTool
             // Logs_listView
             // 
             this.Logs_listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            Log_Time,
             this.Log_ReponseIPaddress,
             this.Logs_Delay,
             this.Logs_Packsize,
@@ -941,7 +952,7 @@ namespace NewPingTool
             // Log_ReponseIPaddress
             // 
             this.Log_ReponseIPaddress.Text = "請求目標(回覆位址)";
-            this.Log_ReponseIPaddress.Width = 291;
+            this.Log_ReponseIPaddress.Width = 257;
             // 
             // Logs_Delay
             // 
@@ -951,7 +962,7 @@ namespace NewPingTool
             // Logs_Packsize
             // 
             this.Logs_Packsize.Text = "位元組";
-            this.Logs_Packsize.Width = 78;
+            this.Logs_Packsize.Width = 68;
             // 
             // Logs_TTL
             // 
@@ -966,7 +977,7 @@ namespace NewPingTool
             // Logs_Reason
             // 
             this.Logs_Reason.Text = "失敗原因(如果有)";
-            this.Logs_Reason.Width = 224;
+            this.Logs_Reason.Width = 146;
             // 
             // ReNewTimer
             // 
@@ -1442,6 +1453,8 @@ namespace NewPingTool
             this.LogsValue_Medium,
             this.LogsValue_High,
             this.LogsValue_Reset,
+            this.LogsValue_Set_TimeColor,
+            this.LogsValue_Set_TimeFormat,
             this.toolStripSeparator2,
             this.LogsColor,
             this.LogsColor_Locate,
@@ -1483,6 +1496,13 @@ namespace NewPingTool
             this.LogsValue_Reset.Text = "恢復預設值";
             this.LogsValue_Reset.Click += new System.EventHandler(this.LogsValue_Reset_Click);
             // 
+            // LogsValue_Set_TimeFormat
+            // 
+            this.LogsValue_Set_TimeFormat.Name = "LogsValue_Set_TimeFormat";
+            this.LogsValue_Set_TimeFormat.Size = new System.Drawing.Size(180, 22);
+            this.LogsValue_Set_TimeFormat.Text = "修改時間格式";
+            this.LogsValue_Set_TimeFormat.Click += new System.EventHandler(this.LogsValue_Set_TimeFormat_Click);
+            // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
@@ -1514,6 +1534,8 @@ namespace NewPingTool
             // 
             // LogsColor_Packsize
             // 
+            this.LogsColor_Packsize.Checked = true;
+            this.LogsColor_Packsize.CheckState = System.Windows.Forms.CheckState.Checked;
             this.LogsColor_Packsize.Name = "LogsColor_Packsize";
             this.LogsColor_Packsize.Size = new System.Drawing.Size(180, 22);
             this.LogsColor_Packsize.Text = "位元組";
@@ -1672,6 +1694,13 @@ namespace NewPingTool
             this.Status_Bar_Debug.Size = new System.Drawing.Size(60, 19);
             this.Status_Bar_Debug.Text = "Debug";
             this.Status_Bar_Debug.Visible = false;
+            // 
+            // LogsValue_Set_TimeColor
+            // 
+            this.LogsValue_Set_TimeColor.Name = "LogsValue_Set_TimeColor";
+            this.LogsValue_Set_TimeColor.Size = new System.Drawing.Size(180, 22);
+            this.LogsValue_Set_TimeColor.Text = "修改時間顏色";
+            this.LogsValue_Set_TimeColor.Click += new System.EventHandler(this.LogsValue_Set_TimeColor_Click);
             // 
             // MainForm
             // 
@@ -1861,6 +1890,8 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem LogsColor_Reason;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
         private System.Windows.Forms.ToolStripMenuItem LogsColor_Locate;
+        private System.Windows.Forms.ToolStripMenuItem LogsValue_Set_TimeFormat;
+        private System.Windows.Forms.ToolStripMenuItem LogsValue_Set_TimeColor;
     }
 }
 

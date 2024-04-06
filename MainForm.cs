@@ -45,6 +45,7 @@ namespace NewPingTool
         string data;
         string ip1; //內網v4
         string ip2; //內網v6
+        string TimeFormat = "HH:mm:ss.fff"; //時間格式
         readonly string CustomByte = string.Empty;
         double AvgT = 0;
         double AvgMS;
@@ -61,6 +62,7 @@ namespace NewPingTool
         Color Warn = Color.DarkGoldenrod; //黃色
         Color Error = Color.Crimson; //紅色
         Color SeriousError = Color.DarkRed; //深紅
+        Color TimeForce_Color = Color.Gray; //時間欄位預設顏色
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
@@ -675,6 +677,7 @@ namespace NewPingTool
         }
         public void AddLogsItems(string IPaddressData, long Delay, int Packsize, string TTL, string DontFragment, string Reason)
         {
+            
             string DontFragmentRepleace;
             //文字替換處理
             if (DontFragment == "False")
@@ -693,7 +696,8 @@ namespace NewPingTool
 
 
             //宣告新的物件
-            var Data_MainItem_Ipaddress = new ListViewItem();//ip
+            var Data_MainItem_NowTime = new ListViewItem();//時間
+            var Data_Ipaddress = new ListViewItem.ListViewSubItem();//ip
             var Data_Item_Delay = new ListViewItem.ListViewSubItem();//延遲
             var Data_Item_Packsize = new ListViewItem.ListViewSubItem();//位元組
             var Data_Item_TTL = new ListViewItem.ListViewSubItem();//TTL
@@ -701,8 +705,8 @@ namespace NewPingTool
             var Data_Item_reason = new ListViewItem.ListViewSubItem();//原因
 
             //設定顏色與判斷
-            Data_MainItem_Ipaddress.UseItemStyleForSubItems = false;//取消強制所有子項目的顏色
-            Data_MainItem_Ipaddress.ForeColor = Color.Black;
+            Data_MainItem_NowTime.UseItemStyleForSubItems = false;//取消強制所有子項目的顏色
+            Data_MainItem_NowTime.ForeColor = TimeForce_Color;
 
             //封包分割顏色設置
             if (DontFragmentRepleace == "是" && LogsColor_DontFragment.Checked)//如果成敗的string=是
@@ -762,11 +766,11 @@ namespace NewPingTool
             //回復目標顏色
             if (LogsColor_Locate.Checked == true && r.Options != null) //V4
             {
-                Data_MainItem_Ipaddress.ForeColor = Color.RoyalBlue;
+                Data_Ipaddress.ForeColor = Color.RoyalBlue;
             }
             if (LogsColor_Reason.Checked == true && r.Options == null) //V6
             {
-                Data_MainItem_Ipaddress.ForeColor = Color.Crimson;
+                Data_Ipaddress.ForeColor = Color.Crimson;
             }
             //位元組數
             if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) == -1)
@@ -798,21 +802,21 @@ namespace NewPingTool
                 Data_Item_Packsize.ForeColor = Color.Black;
             }
             //ttl
-            if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.7) && r.Options != null)
+            if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) > Math.Round(Convert.ToInt32(textBox11.Text) * 0.8) && r.Options != null)
+            {
+                Data_Item_TTL.ForeColor = Color.RoyalBlue;
+            }
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.8) && r.Options != null)
             {
                 Data_Item_TTL.ForeColor = Color.ForestGreen;
             }
-            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.5) && r.Options != null)
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.4) && r.Options != null)
             {
                 Data_Item_TTL.ForeColor = Color.DarkGoldenrod;
             }
-            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.1) && r.Options != null)
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.2) && r.Options != null)
             {
                 Data_Item_TTL.ForeColor = Color.DarkRed;
-            }
-            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) <= Convert.ToInt32(textBox11.Text) && r.Options != null)
-            {
-                Data_Item_TTL.ForeColor = Color.RoyalBlue;
             }
             else if (LogsColor_TTL.Checked == true && TTL.ToString() == "Error")
             {
@@ -822,10 +826,13 @@ namespace NewPingTool
             {
                 Data_Item_TTL.ForeColor = Color.Black;
             }
+            //debug
             Status_Bar_Debug.Text = "[" + TTL.ToString() + "]" + "與" + "[" + textBox11.Text + "]" + "比"
                 + Math.Round(Convert.ToInt32(textBox11.Text) * 0.7) + "比" + Math.Round(Convert.ToInt32(textBox11.Text) * 0.5) + "比" + Math.Round(Convert.ToInt32(textBox11.Text) * 0.1);
+            
             //設定物件內容
-            Data_MainItem_Ipaddress.Text = IPaddressData;//ip
+            Data_MainItem_NowTime.Text = DateTime.Now.ToString(TimeFormat);//時間
+            Data_Ipaddress.Text = IPaddressData;//ip
             Data_Item_Delay.Text = Delay.ToString() + "ms";//延遲
             Data_Item_Packsize.Text = Packsize.ToString();//位元組
             Data_Item_TTL.Text = TTL.ToString();//TTL
@@ -835,12 +842,13 @@ namespace NewPingTool
 
             Logs_listView.BeginUpdate();
             //新增物品
-            Logs_listView.Items.Add(Data_MainItem_Ipaddress);//新增主要物品
-            Data_MainItem_Ipaddress.SubItems.Add(Data_Item_Delay);//子物品
-            Data_MainItem_Ipaddress.SubItems.Add(Data_Item_Packsize);//子物品
-            Data_MainItem_Ipaddress.SubItems.Add(Data_Item_TTL);//子物品
-            Data_MainItem_Ipaddress.SubItems.Add(Data_Item_DontFragment);//子物品
-            Data_MainItem_Ipaddress.SubItems.Add(Data_Item_reason);//子物品
+            Logs_listView.Items.Add(Data_MainItem_NowTime);//新增主要物品-時間
+            Data_MainItem_NowTime.SubItems.Add(Data_Ipaddress);//子物品-ip
+            Data_MainItem_NowTime.SubItems.Add(Data_Item_Delay);//子物品-延遲
+            Data_MainItem_NowTime.SubItems.Add(Data_Item_Packsize);//子物品-位元組
+            Data_MainItem_NowTime.SubItems.Add(Data_Item_TTL);//子物品-TTL
+            Data_MainItem_NowTime.SubItems.Add(Data_Item_DontFragment);//子物品-分割旗標
+            Data_MainItem_NowTime.SubItems.Add(Data_Item_reason);//子物品-失敗原因
             Logs_listView.EndUpdate();
 
             //設置焦點
@@ -2297,6 +2305,58 @@ namespace NewPingTool
             if (Set_Menu_Cfg_RunMethod_Timer.Checked == true)
             {
                 SetRunTimerBox.ReadOnly = false;
+            }
+        }
+        private void LogsValue_Set_TimeFormat_Click(object sender, EventArgs e)
+        {
+            int UserSelect=1;
+            IntSetValueForm NewForm = new IntSetValueForm("設定時間的表示式:\n1.HH:mm:ss.fff (24:60:60.999)\n2.HH:mm:ss (24:60:60)\n3.tt hh:mm:ss (上午 12:60:60)\n4. hh:mm:ss (12:60:60)",
+                                                          "條件:輸入上方選項數字來更改",
+                                                          UserSelect);
+            NewForm.Owner = this; //設定控制視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+
+            if (newValue == 1)
+            {
+                TimeFormat = "HH:mm:ss.fff";
+                ChangeStatus("已設定!", Normal, "已修改時間格式為HH:mm:ss.fff", info);
+            }
+            else if(newValue == 2)
+            {
+                TimeFormat = "HH:mm:ss";
+                ChangeStatus("已設定!", Normal, "已修改時間格式為HH:mm:ss", info);
+            }
+            else if (newValue == 3)
+            {
+                TimeFormat = "tt hh:mm:ss";
+                ChangeStatus("已設定!", Normal, "已修改時間格式為tt hh:mm:ss", info);
+            }
+            else if (newValue == 4)
+            {
+                TimeFormat = "hh:mm:ss";
+                ChangeStatus("已設定!", Normal, "已修改時間格式為hh:mm:ss", info);
+            }
+            else
+            {
+                MessageBox.Show("請不要輸入不存在的選項。", "致命錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                TimeFormat = "HH:mm:ss.fff";
+                ChangeStatus("同步設定作業已自動修正並完成!!", Error, "已自動修正\"時間格式\"的值，因為選擇的格式不存在!", SeriousError);
+            }
+        }
+
+        private void LogsValue_Set_TimeColor_Click(object sender, EventArgs e)
+        {
+            ChangeStatus("正在設定!", Normal, "等待使用者選色中...", info);
+            if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
+                TimeForce_Color = colorDialog1.Color;
+                ChangeStatus("已設定!", Normal, "已將時間記錄顏色更改為剛剛選擇的顏色", info);
+                return;
+            }
+            else
+            {
+                ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
+                return;
             }
         }
     }
