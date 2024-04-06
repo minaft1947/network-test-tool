@@ -78,8 +78,8 @@ namespace NewPingTool
         {
             InitializeComponent();
             ChartArea chartArea = new ChartArea();
-            //Logs_listView.DoubleBuffered = true;
-            //this.Logs_listView.DoubleBuffered = true;
+            Logs_listView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            Logs_listView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.HeaderSize);
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             chart1.Series[0].Points.AddXY(0.0, 0.0);
             chart1.Series[1].Points.AddXY(0.0, 0.0);

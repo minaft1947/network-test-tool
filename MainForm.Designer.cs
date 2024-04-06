@@ -824,12 +824,12 @@ namespace NewPingTool
             this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 117F));
             this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 76F));
             this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel10.Controls.Add(this.RunTimerBox, 5, 0);
             this.tableLayoutPanel10.Controls.Add(this.label2, 0, 0);
             this.tableLayoutPanel10.Controls.Add(this.label11, 4, 0);
             this.tableLayoutPanel10.Controls.Add(this.textBox1, 1, 0);
             this.tableLayoutPanel10.Controls.Add(this.textBox6, 3, 0);
             this.tableLayoutPanel10.Controls.Add(this.label5, 2, 0);
+            this.tableLayoutPanel10.Controls.Add(this.RunTimerBox, 5, 0);
             this.tableLayoutPanel10.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel10.Location = new System.Drawing.Point(2, 2);
             this.tableLayoutPanel10.Margin = new System.Windows.Forms.Padding(2);
@@ -990,7 +990,7 @@ namespace NewPingTool
             this.groupBox2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.groupBox2.Location = new System.Drawing.Point(-9, 16);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(6, 5);
+            this.groupBox2.Size = new System.Drawing.Size(6, 21);
             this.groupBox2.TabIndex = 10;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "圖表";
@@ -1338,42 +1338,42 @@ namespace NewPingTool
             // Set_Menu_Cfg_Chart_LineSetting_Delay
             // 
             this.Set_Menu_Cfg_Chart_LineSetting_Delay.Name = "Set_Menu_Cfg_Chart_LineSetting_Delay";
-            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Size = new System.Drawing.Size(158, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_Delay.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_Cfg_Chart_LineSetting_Delay.Text = "延遲線顏色";
             this.Set_Menu_Cfg_Chart_LineSetting_Delay.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_Delay_Click);
             // 
             // Set_Menu_Cfg_Chart_LineSetting_AvgDelay
             // 
             this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Name = "Set_Menu_Cfg_Chart_LineSetting_AvgDelay";
-            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Size = new System.Drawing.Size(158, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Text = "平均延遲線顏色";
             this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_AvgDelay_Click);
             // 
             // Set_Menu_Cfg_Chart_LineSetting_XLine
             // 
             this.Set_Menu_Cfg_Chart_LineSetting_XLine.Name = "Set_Menu_Cfg_Chart_LineSetting_XLine";
-            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Size = new System.Drawing.Size(158, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_XLine.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_Cfg_Chart_LineSetting_XLine.Text = "網格豎軸顏色";
             this.Set_Menu_Cfg_Chart_LineSetting_XLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_YLine_Click);
             // 
             // Set_Menu_Cfg_Chart_LineSetting_YLine
             // 
             this.Set_Menu_Cfg_Chart_LineSetting_YLine.Name = "Set_Menu_Cfg_Chart_LineSetting_YLine";
-            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Size = new System.Drawing.Size(158, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_YLine.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_Cfg_Chart_LineSetting_YLine.Text = "網格橫軸顏色";
             this.Set_Menu_Cfg_Chart_LineSetting_YLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_XLine_Click);
             // 
             // Set_Menu_Cfg_Chart_LineSetting_DataXLine
             // 
             this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Name = "Set_Menu_Cfg_Chart_LineSetting_DataXLine";
-            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Size = new System.Drawing.Size(158, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Text = "資料豎軸顏色";
             this.Set_Menu_Cfg_Chart_LineSetting_DataXLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_DataYLine_Click);
             // 
             // Set_Menu_Cfg_Chart_LineSetting_DataYLine
             // 
             this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Name = "Set_Menu_Cfg_Chart_LineSetting_DataYLine";
-            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Size = new System.Drawing.Size(158, 22);
+            this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Size = new System.Drawing.Size(180, 22);
             this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Text = "資料橫軸顏色";
             this.Set_Menu_Cfg_Chart_LineSetting_DataYLine.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_LineSetting_DataXLine_Click);
             // 
@@ -1405,21 +1405,21 @@ namespace NewPingTool
             // Tool_Menu_GetInternet
             // 
             this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
-            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(146, 22);
+            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(180, 22);
             this.Tool_Menu_GetInternet.Text = "網路卡資訊";
             this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
             // 
             // Tool_Menu_GetLocateIP
             // 
             this.Tool_Menu_GetLocateIP.Name = "Tool_Menu_GetLocateIP";
-            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(146, 22);
+            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(180, 22);
             this.Tool_Menu_GetLocateIP.Text = "取得本機位置";
             this.Tool_Menu_GetLocateIP.Click += new System.EventHandler(this.Tool_Menu_GetLocateIP_Click);
             // 
             // PortTestTool_ToolStripMenuItem
             // 
             this.PortTestTool_ToolStripMenuItem.Name = "PortTestTool_ToolStripMenuItem";
-            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(146, 22);
+            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.PortTestTool_ToolStripMenuItem.Text = "端口測試工具";
             this.PortTestTool_ToolStripMenuItem.Click += new System.EventHandler(this.PortTestTool_ToolStripMenuItem_Click);
             // 
@@ -1429,7 +1429,7 @@ namespace NewPingTool
             this.Tool_Menu_OutputLog_txt,
             this.Tool_Menu_OutputLog_csv});
             this.Tool_Menu_OutputLogs.Name = "Tool_Menu_OutputLogs";
-            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(146, 22);
+            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(180, 22);
             this.Tool_Menu_OutputLogs.Text = "匯出記錄檔";
             // 
             // Tool_Menu_OutputLog_txt
