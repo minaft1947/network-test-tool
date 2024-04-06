@@ -626,7 +626,7 @@ namespace NewPingTool
                 }
                 RunTimerBox.Text = Convert.ToString(Timer_s) + "秒 " + Convert.ToString(Timer_m) + "分 " + Convert.ToString(Timer_h) + "小時 " + Convert.ToString(Timer_d) + "天";
                 PackLoss();
-                Status_Bar_Debug.Text = $"({PingFail})/({PingRun})={(float)PingFail / PingRun * 100}[{PackLossMount}]";
+                //Status_Bar_Debug.Text = $"({PingFail})/({PingRun})={(float)PingFail / PingRun * 100}[{PackLossMount}]"; //偵錯
                 //SectionRun_Counter++;
             }
             catch (Exception ex)
@@ -773,7 +773,7 @@ namespace NewPingTool
             {
                 Data_Item_Packsize.ForeColor = Color.Red;
             }
-            else if(LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 1024) //普遍
+            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 1024) //普遍
             {
                 Data_Item_Packsize.ForeColor = Color.RoyalBlue;
             }
@@ -798,30 +798,32 @@ namespace NewPingTool
                 Data_Item_Packsize.ForeColor = Color.Black;
             }
             //ttl
-            if(LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) == Convert.ToInt32(TTL.ToString()) && r.Options != null)
+            if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.7) && r.Options != null)
             {
-                LogsColor_TTL.ForeColor = Color.RoyalBlue;
+                Data_Item_TTL.ForeColor = Color.ForestGreen;
             }
-            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Convert.ToInt32(TTL.ToString())*0.7 && r.Options != null)
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.5) && r.Options != null)
             {
-                LogsColor_TTL.ForeColor = Color.Green;
+                Data_Item_TTL.ForeColor = Color.DarkGoldenrod;
             }
-            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Convert.ToInt32(TTL.ToString()) * 0.5 && r.Options != null)
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.1) && r.Options != null)
             {
-                LogsColor_TTL.ForeColor = Color.DarkGoldenrod;
+                Data_Item_TTL.ForeColor = Color.DarkRed;
             }
-            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Convert.ToInt32(TTL.ToString()) * 0.1 && r.Options != null)
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) <= Convert.ToInt32(textBox11.Text) && r.Options != null)
             {
-                LogsColor_TTL.ForeColor = Color.DarkRed;
+                Data_Item_TTL.ForeColor = Color.RoyalBlue;
             }
             else if (LogsColor_TTL.Checked == true && TTL.ToString() == "Error")
             {
-                LogsColor_TTL.ForeColor = Color.Red;
+                Data_Item_TTL.ForeColor = Color.Red;
             }
             else
             {
-                LogsColor_TTL.ForeColor = Color.Black;
+                Data_Item_TTL.ForeColor = Color.Black;
             }
+            Status_Bar_Debug.Text = "[" + TTL.ToString() + "]" + "與" + "[" + textBox11.Text + "]" + "比"
+                + Math.Round(Convert.ToInt32(textBox11.Text) * 0.7) + "比" + Math.Round(Convert.ToInt32(textBox11.Text) * 0.5) + "比" + Math.Round(Convert.ToInt32(textBox11.Text) * 0.1);
             //設定物件內容
             Data_MainItem_Ipaddress.Text = IPaddressData;//ip
             Data_Item_Delay.Text = Delay.ToString() + "ms";//延遲
