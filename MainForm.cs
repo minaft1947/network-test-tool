@@ -55,12 +55,12 @@ namespace NewPingTool
         bool AutoResetTime = false;
         bool PointSummry = false;
         bool completed = false;
-        bool PrecisionDeviationTips = false;//經度偏差提示
-        Color info = Color.RoyalBlue;
-        Color Normal = Color.ForestGreen;
-        Color Warn = Color.DarkGoldenrod;
-        Color Error = Color.Crimson;
-        Color SeriousError = Color.DarkRed;
+        bool PrecisionDeviationTips = false;//時間精度偏差提示
+        Color info = Color.RoyalBlue; //淡藍色
+        Color Normal = Color.ForestGreen; //綠色
+        Color Warn = Color.DarkGoldenrod; //黃色
+        Color Error = Color.Crimson; //紅色
+        Color SeriousError = Color.DarkRed; //深紅
         //執行類別
         readonly Ping p = new Ping();
         PingReply r;
@@ -619,6 +619,7 @@ namespace NewPingTool
                         PackLoss(); //完全停止後，計算封包遺失率。
                         completed = true;
                         Run_Counter = 0;
+                        DataEditUnLock();//解除資料鎖
                         return;
                     }
                     textBox4.Text = Run_Counter.ToString();
@@ -716,13 +717,13 @@ namespace NewPingTool
             {
                 Data_Item_DontFragment.ForeColor = Color.Red;
             }
-            else if(LogsColor_DontFragment.Checked) //未定義時
+            else if (LogsColor_DontFragment.Checked) //未定義時
             {
                 Data_Item_DontFragment.ForeColor = Color.Gray;
             }
             else
             {
-                Data_Item_DontFragment.ForeColor= Color.Black;
+                Data_Item_DontFragment.ForeColor = Color.Black;
             }
             //延遲區段顏色設置(再上色設定被勾選的情況下)
             if (Delay == -1) //失敗
@@ -753,12 +754,74 @@ namespace NewPingTool
             {
                 Data_Item_Delay.ForeColor = Color.Black;
             }
-
+            //原因區塊顏色
             if (LogsColor_Reason.Checked == true)
             {
-                Data_Item_reason.ForeColor = Color.Red;
+                Data_Item_reason.ForeColor = Color.Crimson;
             }
-
+            //回復目標顏色
+            if (LogsColor_Locate.Checked == true && r.Options != null) //V4
+            {
+                Data_MainItem_Ipaddress.ForeColor = Color.RoyalBlue;
+            }
+            if (LogsColor_Reason.Checked == true && r.Options == null) //V6
+            {
+                Data_MainItem_Ipaddress.ForeColor = Color.Crimson;
+            }
+            //位元組數
+            if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) == -1)
+            {
+                Data_Item_Packsize.ForeColor = Color.Red;
+            }
+            else if(LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 1024) //普遍
+            {
+                Data_Item_Packsize.ForeColor = Color.RoyalBlue;
+            }
+            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 3000) //基本路由器mtu限制
+            {
+                Data_Item_Packsize.ForeColor = Color.ForestGreen;
+            }
+            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 10240)
+            {
+                Data_Item_Packsize.ForeColor = Color.DarkGoldenrod;
+            }
+            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 35500)
+            {
+                Data_Item_Packsize.ForeColor = Color.Crimson;
+            }
+            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) > 35500)
+            {
+                Data_Item_Packsize.ForeColor = Color.DarkRed;
+            }
+            else
+            {
+                Data_Item_Packsize.ForeColor = Color.Black;
+            }
+            //ttl
+            if(LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) == Convert.ToInt32(TTL.ToString()) && r.Options != null)
+            {
+                LogsColor_TTL.ForeColor = Color.RoyalBlue;
+            }
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Convert.ToInt32(TTL.ToString())*0.7 && r.Options != null)
+            {
+                LogsColor_TTL.ForeColor = Color.Green;
+            }
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Convert.ToInt32(TTL.ToString()) * 0.5 && r.Options != null)
+            {
+                LogsColor_TTL.ForeColor = Color.DarkGoldenrod;
+            }
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Convert.ToInt32(TTL.ToString()) * 0.1 && r.Options != null)
+            {
+                LogsColor_TTL.ForeColor = Color.DarkRed;
+            }
+            else if (LogsColor_TTL.Checked == true && TTL.ToString() == "Error")
+            {
+                LogsColor_TTL.ForeColor = Color.Red;
+            }
+            else
+            {
+                LogsColor_TTL.ForeColor = Color.Black;
+            }
             //設定物件內容
             Data_MainItem_Ipaddress.Text = IPaddressData;//ip
             Data_Item_Delay.Text = Delay.ToString() + "ms";//延遲
@@ -1731,8 +1794,8 @@ namespace NewPingTool
         {
             //使用映射方法修改屬性
             Type dgvType = this.Logs_listView.GetType();
-            PropertyInfo pi = dgvType.GetProperty("DoubleBuffered",BindingFlags.Instance | BindingFlags.NonPublic);
-            pi.SetValue(this.Logs_listView,true,null);
+            PropertyInfo pi = dgvType.GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic);
+            pi.SetValue(this.Logs_listView, true, null);
 
             //var result = MessageBox.Show("使用前說明:\n由於目前該工具部分功能與程式碼(例:端口測試)還不夠完善，其所得測試結果僅供參考，不建議用於需要高精度或安全之工作環境，另外也不允許將該工具用做任何違反法律條例之操作，若仍然使用本工具所出現之任何事故，由於已事先聲明風險，作者既不會負擔任何法律責任也不會提供任何賠償，經使用者閱讀後按下\"確認\"即代表已遵守目前的使用條款。", "使用前注意事項:", MessageBoxButtons.OKCancel, MessageBoxIcon.Asterisk);
             //if (result == DialogResult.OK)
@@ -2199,6 +2262,17 @@ namespace NewPingTool
             LogsColor_Reason.Checked = true;
             ChangeStatus("已設定!", Normal, "現在起紀錄區的失敗原因資料將會依照值的大小自動上色", info);
         }
+        private void LogsColor_Locate_Click(object sender, EventArgs e)
+        {
+            if (LogsColor_Locate.Checked == true)
+            {
+                LogsColor_Locate.Checked = false;
+                ChangeStatus("已設定!", Normal, "現在起紀錄區的目標與回覆位址資料將保持黑色", info);
+                return;
+            }
+            LogsColor_Locate.Checked = true;
+            ChangeStatus("已設定!", Normal, "現在起紀錄區的目標與回覆位址資料將會依照值的大小自動上色", info);
+        }
         private void DataEditLock()
         {
             textBox1.ReadOnly = true;
@@ -2206,7 +2280,7 @@ namespace NewPingTool
             textBox3.ReadOnly = true;
             textBox5.ReadOnly = true;
             textBox11.ReadOnly = true;
-            if(Set_Menu_Cfg_RunMethod_Timer.Checked == true)
+            if (Set_Menu_Cfg_RunMethod_Timer.Checked == true)
             {
                 SetRunTimerBox.ReadOnly = true;
             }
@@ -2223,6 +2297,5 @@ namespace NewPingTool
                 SetRunTimerBox.ReadOnly = false;
             }
         }
-
     }
 }
