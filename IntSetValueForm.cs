@@ -19,7 +19,7 @@ namespace NewPingTool
 
         private void CancelBotton_Click(object sender, EventArgs e)
         {
-            MainForm lForm1 = (MainForm)this.Owner;//把Form2的父窗口指針賦給lForm1  
+            MainForm lForm1 = (MainForm)this.Owner;//把Form2的父窗口指針賦給lForm1
             lForm1.NewValue = Convert.ToInt32(textBox1.Text);//使用父窗口指針賦值  
             lForm1.NewValue = Old_Value;
             Close();//關閉表單
@@ -39,11 +39,6 @@ namespace NewPingTool
                 lForm1.NewValue = Convert.ToInt32(textBox1.Text);//使用父窗口指針賦值  
                 Close();
             }
-        }
-
-        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

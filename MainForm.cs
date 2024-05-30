@@ -13,6 +13,7 @@ using System.Drawing;
 using System.Reflection;
 using ChartArea = System.Windows.Forms.DataVisualization.Charting.ChartArea; //強調引用
 using IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode; //強調引用
+using System.Security.Policy;
 
 namespace NewPingTool
 {
@@ -1083,11 +1084,6 @@ namespace NewPingTool
             ChangeStatus("已重製所有資料!", Warn, "測試作業的資料已被清除並重製!", info);
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
             int.TryParse(textBox2.Text, out var result);
@@ -1210,7 +1206,7 @@ namespace NewPingTool
                 ServicePointManager.SecurityProtocol =
                     SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls |
                     SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
-                HttpWebRequest httpWebRequest = WebRequest.Create("https://www.whatismyip.com.tw/") as HttpWebRequest;
+                HttpWebRequest httpWebRequest = WebRequest.Create("https://myip.com.tw/") as HttpWebRequest;
                 httpWebRequest.Method = "GET";
                 httpWebRequest.ContentType = "application/x-www-form-urlencoded";
                 //UserAgnet 是自訂義標頭，如果測試結果擲回遠端主機強制關閉現存的連線，在網路正常的情況下應該跟此有關。
@@ -2357,6 +2353,27 @@ namespace NewPingTool
             {
                 ChangeStatus("設定沒有任何更改!", Normal, "由於使用者取消選色，沒有任何設定被更改。", info);
                 return;
+            }
+        }
+        private void Tracert_test_ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            TracertTestForm NewForm = new TracertTestForm(textBox1.Text);
+            NewForm.Show(); //顯示Form2
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            ReNewTimer.Stop();
+            //判斷是不是網址(標頭檢查)
+            if (textBox1.Text.StartsWith("https://") == true)
+            {
+                textBox1.Text = textBox1.Text.Replace("https://", "");//把標頭處理掉
+                textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/")); //把資料處理掉
+            }
+            else if (textBox1.Text.StartsWith("http://") == true)
+            {
+                textBox1.Text = textBox1.Text.Replace("http://", "");//把標頭處理掉
+                textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/")); //把資料處理掉
             }
         }
     }

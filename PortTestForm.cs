@@ -33,19 +33,18 @@ namespace NewPingTool
             if (checkBox1.Checked == true)
             {
                 SinglePorttextBox.ReadOnly = false;
+                //檢查另一個
+                if (checkBox2.Checked == true) //如果多端口勾著
+                {
+                    checkBox2.Checked = false;
+                    Multiple_Form_textbox.ReadOnly = true;//使多端口的文字框唯讀
+                    Multiple_To_textbox.ReadOnly = true;//使多端口的文字框唯讀
+                }
+                return;
             }
             if (checkBox1.Checked == false)
             {
                 SinglePorttextBox.ReadOnly = true;
-            }
-
-            //檢查另一個
-            if (checkBox2.Checked == true) //如果多端口勾著
-            {
-                checkBox2.Checked = false;
-                Multiple_Form_textbox.ReadOnly = true;//使多端口的文字框唯讀
-                Multiple_To_textbox.ReadOnly = true;//使多端口的文字框唯讀
-                return;
             }
         }
         private void checkBox2_CheckedChanged(object sender, EventArgs e) //多端口如果打勾的時候
@@ -55,20 +54,18 @@ namespace NewPingTool
             {
                 Multiple_Form_textbox.ReadOnly = false;
                 Multiple_To_textbox.ReadOnly = false;
+                if (checkBox1.Checked == true) //如果單端口勾著
+                {
+                    checkBox1.Checked = false; //取消勾選
+                    SinglePorttextBox.ReadOnly = true;
+                }
+                return;
             }
             if (checkBox2.Checked == false)
             {
                 Multiple_Form_textbox.ReadOnly = true;
                 Multiple_To_textbox.ReadOnly = true;
 
-            }
-
-
-            if (checkBox1.Checked == true) //如果單端口勾著
-            {
-                checkBox1.Checked = false; //取消勾選
-                SinglePorttextBox.ReadOnly = true;
-                return;
             }
 
         }
