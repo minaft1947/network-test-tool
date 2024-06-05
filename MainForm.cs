@@ -14,6 +14,8 @@ using System.Reflection;
 using ChartArea = System.Windows.Forms.DataVisualization.Charting.ChartArea; //強調引用
 using IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode; //強調引用
 using System.Security.Policy;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using ToolTip = System.Windows.Forms.ToolTip;
 
 namespace NewPingTool
 {
@@ -999,14 +1001,17 @@ namespace NewPingTool
 
         private void button4_Click(object sender, EventArgs e)
         {
-            ChangeStatus("測試作業已暫停!", Warn, "測試作業已被使用者暫停", info);
+            ChangeStatus("測試作業已暫停!", Warn, "測試作業已被使用者暫停!", info);
             Locate_Comparison = textBox1.Text;
             Status_Bar_Debug.Text = "已紀錄目標位址!";
             ReNewTimer.Stop();
             RunTimer.Stop();
             SetRunTimer.Stop();
             DataEditUnLock();//停用編輯鎖
-            //PackLoss(); //完全停止後，計算封包遺失率。
+            if(ReNewTimer.Enabled == false && RunTimer.Enabled == false && SetRunTimer.Enabled == false) //暫停狀態提示
+            {
+                ChangeStatus("測試作業已經暫停!", Warn, "當前沒有任何測試作業可以被暫停!", Error);
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)//停止按鈕
@@ -1086,10 +1091,12 @@ namespace NewPingTool
 
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
-            int.TryParse(textBox2.Text, out var result);
-            if (textBox2.Text == string.Empty || result == 0 && RunTimer.Enabled)
+            //int.TryParse(textBox2.Text, out var result);
+            if (string.IsNullOrWhiteSpace(textBox2.Text) || !textBox2.Text.All(char.IsDigit) || Convert.ToInt32(textBox2.Text) <= 0 && RunTimer.Enabled)
             {
+                MessageBox.Show("請指定有效的延遲!\n格式: 只能是數字且為正整數", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"間隔\"的值，因為資料框中的格式錯誤!", SeriousError);
+                textBox2.Text = "1000";
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
@@ -1104,8 +1111,8 @@ namespace NewPingTool
 
         private void textBox11_TextChanged(object sender, EventArgs e)
         {
-            int.TryParse(textBox11.Text, out var result);
-            if (textBox11.Text == string.Empty && RunTimer.Enabled || result == 0 && RunTimer.Enabled)
+            //int.TryParse(textBox11.Text, out var result);
+            if (string.IsNullOrWhiteSpace(textBox11.Text) || !textBox11.Text.All(char.IsDigit) || Convert.ToInt32(textBox11.Text) <= 0 && RunTimer.Enabled)
             {
                 MessageBox.Show("存活值(TTL)不得為空，也不建議填入小於10之值!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 TTL = 128;
@@ -1128,7 +1135,7 @@ namespace NewPingTool
             locate = textBox1.Text;
             if (string.IsNullOrWhiteSpace(textBox5.Text) || int.TryParse(TextBox13.Text, out _) == false)
             {
-                MessageBox.Show("請指定有效的延遲!\n格式: 只能是數字", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("請指定有效的延遲!\n格式: 只能是數字且為正整數", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 textBox5.Text = "1000";
                 timeout = Convert.ToInt32(textBox5.Text);
 

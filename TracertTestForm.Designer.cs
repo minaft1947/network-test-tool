@@ -539,6 +539,8 @@
             // 
             // ExitOption_ToolStripMenuItem
             // 
+            this.ExitOption_ToolStripMenuItem.Checked = true;
+            this.ExitOption_ToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
             this.ExitOption_ToolStripMenuItem.Name = "ExitOption_ToolStripMenuItem";
             this.ExitOption_ToolStripMenuItem.Size = new System.Drawing.Size(348, 26);
             this.ExitOption_ToolStripMenuItem.Text = "測試完成後按下任意鍵離開(CMD)";

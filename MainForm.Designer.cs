@@ -158,6 +158,7 @@ namespace NewPingTool
             this.Tool_Menu_GetInternet = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_GetLocateIP = new System.Windows.Forms.ToolStripMenuItem();
             this.PortTestTool_ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.Tracert_test_ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLogs = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_txt = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_OutputLog_csv = new System.Windows.Forms.ToolStripMenuItem();
@@ -193,7 +194,6 @@ namespace NewPingTool
             this.Status_Bar_RunStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_Bar_Debug = new System.Windows.Forms.ToolStripStatusLabel();
-            this.Tracert_test_ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             Log_Time = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
@@ -1415,23 +1415,30 @@ namespace NewPingTool
             // Tool_Menu_GetInternet
             // 
             this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
-            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(182, 26);
             this.Tool_Menu_GetInternet.Text = "網路卡資訊";
             this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
             // 
             // Tool_Menu_GetLocateIP
             // 
             this.Tool_Menu_GetLocateIP.Name = "Tool_Menu_GetLocateIP";
-            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(182, 26);
             this.Tool_Menu_GetLocateIP.Text = "取得本機位置";
             this.Tool_Menu_GetLocateIP.Click += new System.EventHandler(this.Tool_Menu_GetLocateIP_Click);
             // 
             // PortTestTool_ToolStripMenuItem
             // 
             this.PortTestTool_ToolStripMenuItem.Name = "PortTestTool_ToolStripMenuItem";
-            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
             this.PortTestTool_ToolStripMenuItem.Text = "端口測試工具";
             this.PortTestTool_ToolStripMenuItem.Click += new System.EventHandler(this.PortTestTool_ToolStripMenuItem_Click);
+            // 
+            // Tracert_test_ToolStripMenuItem
+            // 
+            this.Tracert_test_ToolStripMenuItem.Name = "Tracert_test_ToolStripMenuItem";
+            this.Tracert_test_ToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
+            this.Tracert_test_ToolStripMenuItem.Text = "節點測試工具";
+            this.Tracert_test_ToolStripMenuItem.Click += new System.EventHandler(this.Tracert_test_ToolStripMenuItem_Click);
             // 
             // Tool_Menu_OutputLogs
             // 
@@ -1439,20 +1446,20 @@ namespace NewPingTool
             this.Tool_Menu_OutputLog_txt,
             this.Tool_Menu_OutputLog_csv});
             this.Tool_Menu_OutputLogs.Name = "Tool_Menu_OutputLogs";
-            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(182, 26);
             this.Tool_Menu_OutputLogs.Text = "匯出記錄檔";
             // 
             // Tool_Menu_OutputLog_txt
             // 
             this.Tool_Menu_OutputLog_txt.Name = "Tool_Menu_OutputLog_txt";
-            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(166, 26);
             this.Tool_Menu_OutputLog_txt.Text = "匯出成 .txt";
             this.Tool_Menu_OutputLog_txt.Click += new System.EventHandler(this.Tool_Menu_OutputLog_txt_Click);
             // 
             // Tool_Menu_OutputLog_csv
             // 
             this.Tool_Menu_OutputLog_csv.Name = "Tool_Menu_OutputLog_csv";
-            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(166, 26);
             this.Tool_Menu_OutputLog_csv.Text = "匯出成 .csv";
             this.Tool_Menu_OutputLog_csv.Click += new System.EventHandler(this.Tool_Menu_OutputLog_csv_Click);
             // 
@@ -1481,62 +1488,62 @@ namespace NewPingTool
             // LogsValue_Low
             // 
             this.LogsValue_Low.Name = "LogsValue_Low";
-            this.LogsValue_Low.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_Low.Size = new System.Drawing.Size(212, 26);
             this.LogsValue_Low.Text = "設定低延遲區段";
             this.LogsValue_Low.Click += new System.EventHandler(this.LogsValue_Low_Click);
             // 
             // LogsValue_Medium
             // 
             this.LogsValue_Medium.Name = "LogsValue_Medium";
-            this.LogsValue_Medium.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_Medium.Size = new System.Drawing.Size(212, 26);
             this.LogsValue_Medium.Text = "設定中等延遲區段";
             this.LogsValue_Medium.Click += new System.EventHandler(this.LogsValue_Medium_Click);
             // 
             // LogsValue_High
             // 
             this.LogsValue_High.Name = "LogsValue_High";
-            this.LogsValue_High.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_High.Size = new System.Drawing.Size(212, 26);
             this.LogsValue_High.Text = "設定高延遲區段";
             this.LogsValue_High.Click += new System.EventHandler(this.LogsValue_High_Click);
             // 
             // LogsValue_Reset
             // 
             this.LogsValue_Reset.Name = "LogsValue_Reset";
-            this.LogsValue_Reset.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_Reset.Size = new System.Drawing.Size(212, 26);
             this.LogsValue_Reset.Text = "恢復預設值";
             this.LogsValue_Reset.Click += new System.EventHandler(this.LogsValue_Reset_Click);
             // 
             // LogsValue_Set_TimeColor
             // 
             this.LogsValue_Set_TimeColor.Name = "LogsValue_Set_TimeColor";
-            this.LogsValue_Set_TimeColor.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_Set_TimeColor.Size = new System.Drawing.Size(212, 26);
             this.LogsValue_Set_TimeColor.Text = "修改時間顏色";
             this.LogsValue_Set_TimeColor.Click += new System.EventHandler(this.LogsValue_Set_TimeColor_Click);
             // 
             // LogsValue_Set_TimeFormat
             // 
             this.LogsValue_Set_TimeFormat.Name = "LogsValue_Set_TimeFormat";
-            this.LogsValue_Set_TimeFormat.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_Set_TimeFormat.Size = new System.Drawing.Size(212, 26);
             this.LogsValue_Set_TimeFormat.Text = "修改時間格式";
             this.LogsValue_Set_TimeFormat.Click += new System.EventHandler(this.LogsValue_Set_TimeFormat_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(221, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(209, 6);
             // 
             // LogsColor
             // 
             this.LogsColor.Enabled = false;
             this.LogsColor.Name = "LogsColor";
-            this.LogsColor.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor.Size = new System.Drawing.Size(212, 26);
             this.LogsColor.Text = "上色選項:";
             this.LogsColor.Click += new System.EventHandler(this.LogsColor_Click);
             // 
             // LogsColor_Locate
             // 
             this.LogsColor_Locate.Name = "LogsColor_Locate";
-            this.LogsColor_Locate.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_Locate.Size = new System.Drawing.Size(212, 26);
             this.LogsColor_Locate.Text = "請求目標";
             this.LogsColor_Locate.Click += new System.EventHandler(this.LogsColor_Locate_Click);
             // 
@@ -1545,7 +1552,7 @@ namespace NewPingTool
             this.LogsColor_Delay.Checked = true;
             this.LogsColor_Delay.CheckState = System.Windows.Forms.CheckState.Checked;
             this.LogsColor_Delay.Name = "LogsColor_Delay";
-            this.LogsColor_Delay.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_Delay.Size = new System.Drawing.Size(212, 26);
             this.LogsColor_Delay.Text = "延遲";
             this.LogsColor_Delay.Click += new System.EventHandler(this.LogsColor_Delay_Click);
             // 
@@ -1554,35 +1561,35 @@ namespace NewPingTool
             this.LogsColor_Packsize.Checked = true;
             this.LogsColor_Packsize.CheckState = System.Windows.Forms.CheckState.Checked;
             this.LogsColor_Packsize.Name = "LogsColor_Packsize";
-            this.LogsColor_Packsize.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_Packsize.Size = new System.Drawing.Size(212, 26);
             this.LogsColor_Packsize.Text = "位元組";
             this.LogsColor_Packsize.Click += new System.EventHandler(this.LogsColor_Packsize_Click);
             // 
             // LogsColor_TTL
             // 
             this.LogsColor_TTL.Name = "LogsColor_TTL";
-            this.LogsColor_TTL.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_TTL.Size = new System.Drawing.Size(212, 26);
             this.LogsColor_TTL.Text = "TTL";
             this.LogsColor_TTL.Click += new System.EventHandler(this.LogsColor_TTL_Click);
             // 
             // LogsColor_DontFragment
             // 
             this.LogsColor_DontFragment.Name = "LogsColor_DontFragment";
-            this.LogsColor_DontFragment.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_DontFragment.Size = new System.Drawing.Size(212, 26);
             this.LogsColor_DontFragment.Text = "禁止分割";
             this.LogsColor_DontFragment.Click += new System.EventHandler(this.LogsColor_DontFragment_Click);
             // 
             // LogsColor_Reason
             // 
             this.LogsColor_Reason.Name = "LogsColor_Reason";
-            this.LogsColor_Reason.Size = new System.Drawing.Size(224, 26);
+            this.LogsColor_Reason.Size = new System.Drawing.Size(212, 26);
             this.LogsColor_Reason.Text = "失敗原因";
             this.LogsColor_Reason.Click += new System.EventHandler(this.LogsColor_Reason_Click);
             // 
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(221, 6);
+            this.toolStripSeparator3.Size = new System.Drawing.Size(209, 6);
             // 
             // Status_Menu
             // 
@@ -1712,13 +1719,6 @@ namespace NewPingTool
             this.Status_Bar_Debug.Size = new System.Drawing.Size(76, 24);
             this.Status_Bar_Debug.Text = "Debug";
             this.Status_Bar_Debug.Visible = false;
-            // 
-            // Tracert_test_ToolStripMenuItem
-            // 
-            this.Tracert_test_ToolStripMenuItem.Name = "Tracert_test_ToolStripMenuItem";
-            this.Tracert_test_ToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.Tracert_test_ToolStripMenuItem.Text = "節點測試工具";
-            this.Tracert_test_ToolStripMenuItem.Click += new System.EventHandler(this.Tracert_test_ToolStripMenuItem_Click);
             // 
             // MainForm
             // 
