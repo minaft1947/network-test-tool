@@ -737,19 +737,19 @@ namespace NewPingTool
             {
                 Data_Item_Delay.ForeColor = Color.Red;
             }
-            else if (Delay < 1 && LogsColor_Delay.Checked == true)//極低 ~0ms
+            else if (Delay <= 1 && LogsColor_Delay.Checked == true)//極低 ~0ms
             {
                 Data_Item_Delay.ForeColor = Color.RoyalBlue;
             }
-            else if (Delay < Value_LowArea && Delay > 0 && LogsColor_Delay.Checked == true)//低 - 
+            else if (Delay <= Value_LowArea && Delay >= 0 && LogsColor_Delay.Checked == true)//低 - 
             {
                 Data_Item_Delay.ForeColor = Color.Green;
             }
-            else if (Delay > Value_LowArea && Delay < Value_MediumArea && LogsColor_Delay.Checked == true)//中等
+            else if (Delay >= Value_LowArea && Delay <= Value_MediumArea && LogsColor_Delay.Checked == true)//中等
             {
                 Data_Item_Delay.ForeColor = Color.DarkGoldenrod;
             }
-            else if (Delay > Value_MediumArea && Delay < Value_HighArea && LogsColor_Delay.Checked == true)//高
+            else if (Delay >= Value_MediumArea && Delay <= Value_HighArea && LogsColor_Delay.Checked == true)//高
             {
                 Data_Item_Delay.ForeColor = Color.Salmon;
             }
@@ -1001,6 +1001,11 @@ namespace NewPingTool
 
         private void button4_Click(object sender, EventArgs e)
         {
+            if (ReNewTimer.Enabled == false && RunTimer.Enabled == false && SetRunTimer.Enabled == false) //暫停狀態提示
+            {
+                ChangeStatus("測試作業已經暫停!", Warn, "當前沒有任何測試作業可以被暫停!", Error);
+                return;
+            }
             ChangeStatus("測試作業已暫停!", Warn, "測試作業已被使用者暫停!", info);
             Locate_Comparison = textBox1.Text;
             Status_Bar_Debug.Text = "已紀錄目標位址!";
@@ -1008,10 +1013,6 @@ namespace NewPingTool
             RunTimer.Stop();
             SetRunTimer.Stop();
             DataEditUnLock();//停用編輯鎖
-            if(ReNewTimer.Enabled == false && RunTimer.Enabled == false && SetRunTimer.Enabled == false) //暫停狀態提示
-            {
-                ChangeStatus("測試作業已經暫停!", Warn, "當前沒有任何測試作業可以被暫停!", Error);
-            }
         }
 
         private void button3_Click(object sender, EventArgs e)//停止按鈕
