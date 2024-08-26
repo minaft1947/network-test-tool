@@ -13,9 +13,8 @@ using System.Drawing;
 using System.Reflection;
 using ChartArea = System.Windows.Forms.DataVisualization.Charting.ChartArea; //強調引用
 using IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode; //強調引用
-using System.Security.Policy;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using ToolTip = System.Windows.Forms.ToolTip;
+using System.Runtime.InteropServices;
 
 namespace NewPingTool
 {
@@ -229,7 +228,7 @@ namespace NewPingTool
                     }
 
 
-                    //避免將可能產生例外的直接輸出資訊到函式
+                    //避免將可能產生例外的資料直接輸出資訊到函式
                     string text = r.RoundtripTime.ToString();
                     string Ipaddress = locate + "(" + IpAddress + ")";
                     long DelayTime = r.RoundtripTime;
@@ -290,6 +289,8 @@ namespace NewPingTool
                     textBox9.Text = Convert.ToString(PingRun);
                     textBox12.Text = "錯誤: TOut";
                     //ToutCounter++; //預留的參數
+                    //chart1.Series[0].Points.AddXY(ms_X, 1.0);  //圖表測試
+                    //chart1.Series[1].Points.AddXY(ms_X, 1.0);  //圖表測試
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
                     ChangeStatus("測試作業進行中!", Normal, "等待超時，失敗...(Tout)。", Error);
@@ -644,7 +645,8 @@ namespace NewPingTool
                 ReNewTimer.Enabled = false;
                 textBox4.Text = Run_Counter.ToString();
                 ChangeStatus("測試作業已自動終止!", Error, "在測試作業中出現例外錯誤!", SeriousError);
-                MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤\n2.輸入了不是網域或ip的內容\n3.若有其他疑問可至DC尋找1947#1844詢問", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ex + "錯誤: ","" ,MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                //MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤\n2.輸入了不是網域或ip的內容\n3.若有其他疑問可至DC尋找1947#1844詢問", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
         public void RefreshDelay(long NowMs)
@@ -788,19 +790,19 @@ namespace NewPingTool
             {
                 Data_Item_Packsize.ForeColor = Color.ForestGreen;
             }
-            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 10240)
+            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 10240) //基本上不太可能
             {
                 Data_Item_Packsize.ForeColor = Color.DarkGoldenrod;
             }
-            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 35500)
+            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) < 35500) //基本上不太可能
             {
                 Data_Item_Packsize.ForeColor = Color.Crimson;
             }
-            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) > 35500)
+            else if (LogsColor_Packsize.Checked == true && Convert.ToInt32(Packsize.ToString()) > 35500) //基本上不太可能
             {
                 Data_Item_Packsize.ForeColor = Color.DarkRed;
             }
-            else
+            else //超越不可能的極限
             {
                 Data_Item_Packsize.ForeColor = Color.Black;
             }
@@ -830,8 +832,8 @@ namespace NewPingTool
                 Data_Item_TTL.ForeColor = Color.Black;
             }
             //debug
-            Status_Bar_Debug.Text = "[" + TTL.ToString() + "]" + "與" + "[" + textBox11.Text + "]" + "比"
-                + Math.Round(Convert.ToInt32(textBox11.Text) * 0.7) + "比" + Math.Round(Convert.ToInt32(textBox11.Text) * 0.5) + "比" + Math.Round(Convert.ToInt32(textBox11.Text) * 0.1);
+            //Status_Bar_Debug.Text = "[" + TTL.ToString() + "]" + "與" + "[" + textBox11.Text + "]" + "比"
+            //    + Math.Round(Convert.ToInt32(textBox11.Text) * 0.7) + "比" + Math.Round(Convert.ToInt32(textBox11.Text) * 0.5) + "比" + Math.Round(Convert.ToInt32(textBox11.Text) * 0.1);
             
             //設定物件內容
             Data_MainItem_NowTime.Text = DateTime.Now.ToString(TimeFormat);//時間
@@ -860,6 +862,15 @@ namespace NewPingTool
 
         private void button1_Click(object sender, EventArgs e)//開始按鈕
         {
+            //檢查連線
+            if (IsConnectionAvailable() == false)
+            {
+                var result = MessageBox.Show("在開始前偵測本機沒有任何的網路連線，如果您需要檢查連線到外部網路主機的延遲，請確實修正網際網路障礙後再重試一次。\n"+ "\n※ 按下確定忽略錯誤並繼續\n※ 按下取消停止後續動作", "警告",MessageBoxButtons.OKCancel,MessageBoxIcon.Warning);
+                if (result == DialogResult.Cancel)
+                {
+                    return;
+                }
+            }
             //檢查資料
             if (string.IsNullOrWhiteSpace(textBox1.Text))
             {
@@ -1208,6 +1219,11 @@ namespace NewPingTool
 
         private string GetExtranetIPAddress()
         {
+            if (IsConnectionAvailable()==false)
+            {
+                return "本機沒有對外連線";
+                throw null;
+            }
             try
             {
                 //關於SSL/TLS範圍 https://blog.darkthread.net/blog/webclient-and-tls12/ 
@@ -1232,7 +1248,7 @@ namespace NewPingTool
             catch (Exception ex)
             {
                 MessageBox.Show(ex + "\n外部測試IP的回應伺服器已停止運作或發生錯誤!", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return "ServerError";
+                return " 外部伺服器錯誤";
             }
         }
 
@@ -2298,6 +2314,10 @@ namespace NewPingTool
             {
                 SetRunTimerBox.ReadOnly = true;
             }
+            if (CustomPackSize_ToolStripMenuItem.Checked == true) 
+            {
+                TextBox13.ReadOnly = true;
+            }
         }
         private void DataEditUnLock()
         {
@@ -2309,6 +2329,10 @@ namespace NewPingTool
             if (Set_Menu_Cfg_RunMethod_Timer.Checked == true)
             {
                 SetRunTimerBox.ReadOnly = false;
+            }
+            if (CustomPackSize_ToolStripMenuItem.Checked == true)
+            {
+                TextBox13.ReadOnly = false;
             }
         }
         private void LogsValue_Set_TimeFormat_Click(object sender, EventArgs e)
@@ -2384,5 +2408,15 @@ namespace NewPingTool
                 textBox1.Text = textBox1.Text.Remove(textBox1.Text.IndexOf("/")); //把資料處理掉
             }
         }
+        [DllImport("wininet.dll")]
+        private extern static bool InternetGetConnectedState(out int connDescription, int ReservedValue);
+
+        //check if a connection to the Internet can be established 
+        public static bool IsConnectionAvailable()
+        {
+            int Desc;
+            return InternetGetConnectedState(out Desc, 0);
+        }
     }
+
 }
