@@ -37,7 +37,7 @@ namespace NewPingTool
         int Value_MediumArea = 100; //
         int Value_LowArea = 50; //
         private int newValue;
-        //int ToutCounter = 0;
+        //int failCounter = 0;
         string Locate_Comparison; //位置比對
         float MaxMs = 0; //最大延遲
         float MinMs = 0; //最小延遲
@@ -294,13 +294,13 @@ namespace NewPingTool
                     chart1.Series[2].Points.AddXY(ms_X, 1.0);
                     ms_X++;
                     ChangeStatus("測試作業進行中!", Normal, "等待超時，失敗...(Tout)。", Error);
-                    //預留未來更新[測試錯誤超過次數時自動停止]
-                    //if(ToutCounter == 10)
+                    //測試錯誤超過次數時自動停止
+                    //if(failCounter == 10)
                     //{
                     //    ReNewTimer.Stop();
                     //    RunTimer.Stop();
                     //    SetRunTimer.Stop();
-                    //    MessageBox.Show("由於超時次數已經超過10次，目前可以猜測目標網域被註銷或者本機網路不穩。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    //    MessageBox.Show("由於超時次數已經超過10次，目前目標網域被註銷或者本機網路不穩所導致。", "提示:", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     //    ChangeStatus("測試作業因為到達測試失敗限制而終止!", Warn, "錯誤次數到達限制(IP_Tout_Fall)。", SeriousError);
                     //}
                 }
@@ -606,8 +606,7 @@ namespace NewPingTool
                 }
 
                 //如果在執行次數填入-1
-                string text2 = "-1";
-                if (textBox3.Text == text2 || textBox3.Text == string.Empty)
+                if (textBox3.Text == "-1" || string.IsNullOrWhiteSpace(textBox3.Text) == true || !textBox3.Text.All(char.IsDigit) || Convert.ToInt32(textBox3.Text) < 0)
                 {
                     Run_Counter++;
                     textBox4.Text = Run_Counter.ToString();//+1並刷新執行紀錄次數
@@ -635,9 +634,8 @@ namespace NewPingTool
                 //Status_Bar_Debug.Text = $"({PingFail})/({PingRun})={(float)PingFail / PingRun * 100}[{PackLossMount}]"; //偵錯
                 //SectionRun_Counter++;
             }
-            catch (Exception ex)
+            catch (SocketException ex)
             {
-                Run_Counter++;
                 ReNewTimer.Stop();
                 RunTimer.Stop();
                 SetRunTimer.Stop();
@@ -645,8 +643,32 @@ namespace NewPingTool
                 ReNewTimer.Enabled = false;
                 textBox4.Text = Run_Counter.ToString();
                 ChangeStatus("測試作業已自動終止!", Error, "在測試作業中出現例外錯誤!", SeriousError);
-                MessageBox.Show(ex + "錯誤: ","" ,MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                //MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤\n2.輸入了不是網域或ip的內容\n3.若有其他疑問可至DC尋找1947#1844詢問", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                AddLogsItems("執行失敗", -1, -1, "Null", "Null", ex.Message);
+                DataEditUnLock();
+                MessageBox.Show( ex.Message + "錯誤: ", "", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            }
+            catch (Exception ex)
+            {
+                if (Set_Menu_Cfg_IgnoreException.Checked == true)
+                {
+                    ChangeStatus("測試作業出現例外，但是繼續執行!", SeriousError, "在測試作業中出現例外錯誤，忽略錯誤繼續執行!", SeriousError);
+                    AddLogsItems("執行失敗", -1, -1, "Null", "Null", " 本次執行過程中擲回了一個例外錯誤(" + ex.Message + ")");
+                    DataEditUnLock();
+                }
+                else
+                {
+                    ReNewTimer.Stop();
+                    RunTimer.Stop();
+                    SetRunTimer.Stop();
+                    PackLoss(); //完全停止後，計算封包遺失率。
+                    ReNewTimer.Enabled = false;
+                    textBox4.Text = Run_Counter.ToString();
+                    ChangeStatus("測試作業已自動終止!", Error, "在測試作業中出現例外錯誤!", SeriousError);
+                    AddLogsItems("執行失敗", -1, -1, "Null", "Null", " 本次執行過程中擲回了一個例外錯誤(" + ex.Message + ")");
+                    DataEditUnLock();
+                    MessageBox.Show(ex + "錯誤: ", "", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    //MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤\n2.輸入了不是網域或ip的內容\n3.若有其他疑問可至DC尋找1947#1844詢問", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                }
             }
         }
         public void RefreshDelay(long NowMs)
@@ -826,6 +848,10 @@ namespace NewPingTool
             else if (LogsColor_TTL.Checked == true && TTL.ToString() == "Error")
             {
                 Data_Item_TTL.ForeColor = Color.Red;
+            }
+            else if (LogsColor_TTL.Checked == true && TTL.ToString() == "Null")
+            {
+                Data_Item_TTL.ForeColor = Color.Gray;
             }
             else
             {
@@ -2396,6 +2422,7 @@ namespace NewPingTool
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
             ReNewTimer.Stop();
+            ChangeStatus("測試作業已暫停!", Warn, "偵測到目標改變!", info);
             //判斷是不是網址(標頭檢查)
             if (textBox1.Text.StartsWith("https://") == true)
             {
@@ -2416,6 +2443,21 @@ namespace NewPingTool
         {
             int Desc;
             return InternetGetConnectedState(out Desc, 0);
+        }
+
+        private void Set_Menu_Cfg_IgnoreException_Click(object sender, EventArgs e)
+        {
+            if (Set_Menu_Cfg_IgnoreException.Checked == true)
+            {
+                Set_Menu_Cfg_IgnoreException.Checked = false;
+                return;
+            }
+            if (Set_Menu_Cfg_IgnoreException.Checked == false)
+            {
+                MessageBox.Show("若開啟該選項將可能導致例外錯誤被重複執行，請謹慎使用。", "警告:", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Set_Menu_Cfg_IgnoreException.Checked = true;
+                return;
+            }
         }
     }
 
