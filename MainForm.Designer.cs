@@ -154,6 +154,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart_LineSetting_DataYLine = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_AllReset = new System.Windows.Forms.ToolStripMenuItem();
             this.Set_Menu_Cfg_Chart_PointSummery = new System.Windows.Forms.ToolStripMenuItem();
+            this.Set_Menu_Cfg_IgnoreException = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_GetInternet = new System.Windows.Forms.ToolStripMenuItem();
             this.Tool_Menu_GetLocateIP = new System.Windows.Forms.ToolStripMenuItem();
@@ -194,7 +195,6 @@ namespace NewPingTool
             this.Status_Bar_RunStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_Bar_Debug = new System.Windows.Forms.ToolStripStatusLabel();
-            this.Set_Menu_Cfg_IgnoreException = new System.Windows.Forms.ToolStripMenuItem();
             Log_Time = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
@@ -1084,7 +1084,7 @@ namespace NewPingTool
             this.Status_Menu});
             this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
             this.MenuStrip1.Name = "MenuStrip1";
-            this.MenuStrip1.Size = new System.Drawing.Size(1789, 28);
+            this.MenuStrip1.Size = new System.Drawing.Size(1789, 27);
             this.MenuStrip1.TabIndex = 24;
             this.MenuStrip1.Text = "menuStrip1";
             // 
@@ -1103,7 +1103,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart,
             this.Set_Menu_Cfg_IgnoreException});
             this.Set_Menu.Name = "Set_Menu";
-            this.Set_Menu.Size = new System.Drawing.Size(53, 24);
+            this.Set_Menu.Size = new System.Drawing.Size(53, 23);
             this.Set_Menu.Text = "設定";
             // 
             // Set_Menu_Cfg
@@ -1330,7 +1330,7 @@ namespace NewPingTool
             // 
             this.Set_Menu_Cfg_Chart_SetYPoints.Name = "Set_Menu_Cfg_Chart_SetYPoints";
             this.Set_Menu_Cfg_Chart_SetYPoints.Size = new System.Drawing.Size(277, 26);
-            this.Set_Menu_Cfg_Chart_SetYPoints.Text = "圖表顯示延遲資料數(Y軸)";
+            this.Set_Menu_Cfg_Chart_SetYPoints.Text = "圖表顯示延遲區間(Y軸)";
             this.Set_Menu_Cfg_Chart_SetYPoints.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_SetYPoints_Click);
             // 
             // Set_Menu_Cfg_Chart_LineSetting
@@ -1402,6 +1402,13 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart_PointSummery.Text = "圖表標點資訊";
             this.Set_Menu_Cfg_Chart_PointSummery.Click += new System.EventHandler(this.Set_Menu_Cfg_Chart_PointSummery_Click);
             // 
+            // Set_Menu_Cfg_IgnoreException
+            // 
+            this.Set_Menu_Cfg_IgnoreException.Name = "Set_Menu_Cfg_IgnoreException";
+            this.Set_Menu_Cfg_IgnoreException.Size = new System.Drawing.Size(242, 26);
+            this.Set_Menu_Cfg_IgnoreException.Text = "執行時忽略例外錯誤";
+            this.Set_Menu_Cfg_IgnoreException.Click += new System.EventHandler(this.Set_Menu_Cfg_IgnoreException_Click);
+            // 
             // Tool_Menu
             // 
             this.Tool_Menu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -1411,34 +1418,34 @@ namespace NewPingTool
             this.Tracert_test_ToolStripMenuItem,
             this.Tool_Menu_OutputLogs});
             this.Tool_Menu.Name = "Tool_Menu";
-            this.Tool_Menu.Size = new System.Drawing.Size(53, 24);
+            this.Tool_Menu.Size = new System.Drawing.Size(53, 23);
             this.Tool_Menu.Text = "工具";
             // 
             // Tool_Menu_GetInternet
             // 
             this.Tool_Menu_GetInternet.Name = "Tool_Menu_GetInternet";
-            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(224, 26);
-            this.Tool_Menu_GetInternet.Text = "網路卡資訊";
+            this.Tool_Menu_GetInternet.Size = new System.Drawing.Size(238, 26);
+            this.Tool_Menu_GetInternet.Text = "網路卡資訊(cmd實作)";
             this.Tool_Menu_GetInternet.Click += new System.EventHandler(this.Tool_Menu_GetInternet_Click);
             // 
             // Tool_Menu_GetLocateIP
             // 
             this.Tool_Menu_GetLocateIP.Name = "Tool_Menu_GetLocateIP";
-            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_GetLocateIP.Size = new System.Drawing.Size(238, 26);
             this.Tool_Menu_GetLocateIP.Text = "取得本機位置";
             this.Tool_Menu_GetLocateIP.Click += new System.EventHandler(this.Tool_Menu_GetLocateIP_Click);
             // 
             // PortTestTool_ToolStripMenuItem
             // 
             this.PortTestTool_ToolStripMenuItem.Name = "PortTestTool_ToolStripMenuItem";
-            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.PortTestTool_ToolStripMenuItem.Size = new System.Drawing.Size(238, 26);
             this.PortTestTool_ToolStripMenuItem.Text = "端口測試工具";
             this.PortTestTool_ToolStripMenuItem.Click += new System.EventHandler(this.PortTestTool_ToolStripMenuItem_Click);
             // 
             // Tracert_test_ToolStripMenuItem
             // 
             this.Tracert_test_ToolStripMenuItem.Name = "Tracert_test_ToolStripMenuItem";
-            this.Tracert_test_ToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.Tracert_test_ToolStripMenuItem.Size = new System.Drawing.Size(238, 26);
             this.Tracert_test_ToolStripMenuItem.Text = "節點測試工具";
             this.Tracert_test_ToolStripMenuItem.Click += new System.EventHandler(this.Tracert_test_ToolStripMenuItem_Click);
             // 
@@ -1448,20 +1455,20 @@ namespace NewPingTool
             this.Tool_Menu_OutputLog_txt,
             this.Tool_Menu_OutputLog_csv});
             this.Tool_Menu_OutputLogs.Name = "Tool_Menu_OutputLogs";
-            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_OutputLogs.Size = new System.Drawing.Size(238, 26);
             this.Tool_Menu_OutputLogs.Text = "匯出記錄檔";
             // 
             // Tool_Menu_OutputLog_txt
             // 
             this.Tool_Menu_OutputLog_txt.Name = "Tool_Menu_OutputLog_txt";
-            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(166, 26);
+            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(224, 26);
             this.Tool_Menu_OutputLog_txt.Text = "匯出成 .txt";
             this.Tool_Menu_OutputLog_txt.Click += new System.EventHandler(this.Tool_Menu_OutputLog_txt_Click);
             // 
             // Tool_Menu_OutputLog_csv
             // 
             this.Tool_Menu_OutputLog_csv.Name = "Tool_Menu_OutputLog_csv";
-            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(166, 26);
+            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(224, 26);
             this.Tool_Menu_OutputLog_csv.Text = "匯出成 .csv";
             this.Tool_Menu_OutputLog_csv.Click += new System.EventHandler(this.Tool_Menu_OutputLog_csv_Click);
             // 
@@ -1484,7 +1491,7 @@ namespace NewPingTool
             this.LogsColor_Reason,
             this.toolStripSeparator3});
             this.Logs_Menu.Name = "Logs_Menu";
-            this.Logs_Menu.Size = new System.Drawing.Size(53, 24);
+            this.Logs_Menu.Size = new System.Drawing.Size(53, 23);
             this.Logs_Menu.Text = "紀錄";
             // 
             // LogsValue_Low
@@ -1606,7 +1613,7 @@ namespace NewPingTool
             this.toolStripSeparator1,
             this.Status_Messager_Debug_Visible});
             this.Status_Menu.Name = "Status_Menu";
-            this.Status_Menu.Size = new System.Drawing.Size(68, 24);
+            this.Status_Menu.Size = new System.Drawing.Size(68, 23);
             this.Status_Menu.Text = "狀態欄";
             // 
             // StatusBar_MessageColor_Set
@@ -1722,15 +1729,6 @@ namespace NewPingTool
             this.Status_Bar_Debug.Text = "Debug";
             this.Status_Bar_Debug.Visible = false;
             // 
-            // Set_Menu_Cfg_IgnoreException
-            // 
-            this.Set_Menu_Cfg_IgnoreException.Checked = true;
-            this.Set_Menu_Cfg_IgnoreException.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.Set_Menu_Cfg_IgnoreException.Name = "Set_Menu_Cfg_IgnoreException";
-            this.Set_Menu_Cfg_IgnoreException.Size = new System.Drawing.Size(242, 26);
-            this.Set_Menu_Cfg_IgnoreException.Text = "執行時忽略例外錯誤";
-            this.Set_Menu_Cfg_IgnoreException.Click += new System.EventHandler(this.Set_Menu_Cfg_IgnoreException_Click);
-            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
@@ -1740,6 +1738,7 @@ namespace NewPingTool
             this.ClientSize = new System.Drawing.Size(1789, 886);
             this.Controls.Add(this.tableLayoutPanel3);
             this.Controls.Add(this.groupBox2);
+            this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.MenuStrip1;

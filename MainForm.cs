@@ -645,7 +645,30 @@ namespace NewPingTool
                 ChangeStatus("測試作業已自動終止!", Error, "在測試作業中出現例外錯誤!", SeriousError);
                 AddLogsItems("執行失敗", -1, -1, "Null", "Null", ex.Message);
                 DataEditUnLock();
-                MessageBox.Show( ex.Message + "錯誤: ", "", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ex.Message + "錯誤: ", "", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            }
+            catch (NetworkInformationException ne)
+            {
+                if (Set_Menu_Cfg_IgnoreException.Checked == true)
+                {
+                    ChangeStatus("測試作業出現例外，但是繼續執行!", SeriousError, "在測試作業中出現例外錯誤，忽略錯誤繼續執行!", SeriousError);
+                    AddLogsItems("執行失敗", -1, -1, "Null", "Null", " 本次執行過程中擲回了一個例外錯誤(" + ne.Message + ")");
+                    DataEditUnLock();
+                }
+                else
+                {
+                    ReNewTimer.Stop();
+                    RunTimer.Stop();
+                    SetRunTimer.Stop();
+                    PackLoss(); //完全停止後，計算封包遺失率。
+                    ReNewTimer.Enabled = false;
+                    textBox4.Text = Run_Counter.ToString();
+                    ChangeStatus("測試作業已自動終止!", Error, "在測試作業中出現例外錯誤!", SeriousError);
+                    AddLogsItems("執行失敗", -1, -1, "Null", "Null", " 本次執行過程中擲回了一個例外錯誤(" + ne.Message + ")");
+                    DataEditUnLock();
+                    MessageBox.Show(ne + "錯誤: ", "", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    //MessageBox.Show("錯誤: " + ex.Message + "\n\n基本排錯:\n1.該錯誤可能是因為目標網域或ip位置包含到了其他資料造成的錯誤\n2.輸入了不是網域或ip的內容\n3.若有其他疑問可至DC尋找1947#1844詢問", "發生錯誤:", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                }
             }
             catch (Exception ex)
             {
@@ -716,7 +739,7 @@ namespace NewPingTool
             {
                 DontFragmentRepleace = DontFragment.Replace("True", "是");
             }
-            else
+            else //例外
             {
                 DontFragmentRepleace = DontFragment; //維持原樣
             }
@@ -888,10 +911,10 @@ namespace NewPingTool
 
         private void button1_Click(object sender, EventArgs e)//開始按鈕
         {
-            //檢查連線
+            //檢查最基本連線 內外網
             if (IsConnectionAvailable() == false)
             {
-                var result = MessageBox.Show("在開始前偵測本機沒有任何的網路連線，如果您需要檢查連線到外部網路主機的延遲，請確實修正網際網路障礙後再重試一次。\n"+ "\n※ 按下確定忽略錯誤並繼續\n※ 按下取消停止後續動作", "警告",MessageBoxButtons.OKCancel,MessageBoxIcon.Warning);
+                var result = MessageBox.Show("在開始前偵測本機沒有任何的內外網路連線，如果您需要測試連線到網內外之網路主機的延遲，請確實修正網際網路障礙後再重試一次。\n"+ "\n※ 按下確定忽略錯誤並繼續\n※ 按下取消停止後續動作", "警告",MessageBoxButtons.OKCancel,MessageBoxIcon.Warning);
                 if (result == DialogResult.Cancel)
                 {
                     return;
