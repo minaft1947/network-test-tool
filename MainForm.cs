@@ -36,6 +36,7 @@ namespace NewPingTool
         int Value_HighArea = 200; //
         int Value_MediumArea = 100; //
         int Value_LowArea = 50; //
+        int MaxLogsCounter = 5000; //最大資料紀錄比數
         private int newValue;
         //int failCounter = 0;
         string Locate_Comparison; //位置比對
@@ -604,7 +605,10 @@ namespace NewPingTool
                 {
                     chart1.ChartAreas[0].AxisY.ScaleView.Size = MaxMs;
                 }
-
+                if (Logs_listView.Items.Count >= MaxLogsCounter)
+                {
+                    Logs_listView.Items.RemoveAt(0);
+                }
                 //如果在執行次數填入-1
                 if (textBox3.Text == "-1" || string.IsNullOrWhiteSpace(textBox3.Text) == true || !textBox3.Text.All(char.IsDigit) || Convert.ToInt32(textBox3.Text) < 0)
                 {
@@ -633,6 +637,7 @@ namespace NewPingTool
                 PackLoss();
                 //Status_Bar_Debug.Text = $"({PingFail})/({PingRun})={(float)PingFail / PingRun * 100}[{PackLossMount}]"; //偵錯
                 //SectionRun_Counter++;
+               
             }
             catch (SocketException ex)
             {
@@ -2480,6 +2485,36 @@ namespace NewPingTool
                 MessageBox.Show("若開啟該選項將可能導致例外錯誤被重複執行，請謹慎使用。", "警告:", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Set_Menu_Cfg_IgnoreException.Checked = true;
                 return;
+            }
+        }
+
+        private void LogsValue_Set_MaxLogCounter_Click(object sender, EventArgs e)
+        {
+            IntSetValueForm NewForm = new IntSetValueForm("設定最大紀錄比數(預設值"+MaxLogsCounter+")",
+                                                          "條件:只允許正整數",
+                                                          5000);
+            NewForm.Owner = this; //設定控制視窗
+            NewForm.ShowDialog(); //顯示設定值視窗
+            if (newValue < 5)
+            {
+                MessageBox.Show("資料筆數不建議小於5!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                ChangeStatus("同步設定作業已完成!!", info, "已將最大紀錄比數設為" + newValue, info);
+            }
+            else if (newValue > 10000)
+            {
+                MessageBox.Show("由於整底程式執行順暢度，因此資料筆數不建議大於10000!", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                ChangeStatus("同步設定作業已完成!!", info, "已將最大紀錄比數設為" + newValue, info);
+            }
+            else if (newValue <= 0)
+            {
+                MessageBox.Show("請指定有效的延遲!\n格式: 只能是數字且為正整數", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"間隔\"的值，因為資料框中的格式錯誤!", SeriousError);
+                MaxLogsCounter = 5000;
+            }
+            else
+            {
+                MaxLogsCounter = newValue;
+                ChangeStatus("同步設定作業已完成!!", info, "已將最大紀錄比數設為" + newValue, info);
             }
         }
     }

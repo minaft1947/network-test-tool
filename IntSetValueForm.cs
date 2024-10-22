@@ -27,9 +27,10 @@ namespace NewPingTool
 
         private void SetButton_Click(object sender, EventArgs e)
         {
-            if(string.IsNullOrWhiteSpace(textBox1.Text) || !textBox1.Text.All(char.IsDigit) || Convert.ToInt32(textBox1.Text) <= 0)
+            //if(string.IsNullOrWhiteSpace(textBox1.Text) || !textBox1.Text.All(char.IsDigit) || Convert.ToInt32(textBox1.Text) <= 0)
+            if (string.IsNullOrWhiteSpace(textBox1.Text) || !textBox1.Text.All(char.IsDigit))
             {
-                MessageBox.Show("值只能為正整數且大於0", "格式錯誤", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                MessageBox.Show("值只能是數字!", "格式錯誤", MessageBoxButtons.OK, MessageBoxIcon.Question);
                 textBox1.Text = Old_Value.ToString();
                 return;
             }

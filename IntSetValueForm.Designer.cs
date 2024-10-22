@@ -44,7 +44,7 @@
             // 
             this.textBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.textBox1.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox1.Location = new System.Drawing.Point(4, 196);
+            this.textBox1.Location = new System.Drawing.Point(4, 194);
             this.textBox1.Margin = new System.Windows.Forms.Padding(4);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(868, 31);
@@ -58,7 +58,7 @@
             this.label1.Location = new System.Drawing.Point(4, 0);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(868, 96);
+            this.label1.Size = new System.Drawing.Size(868, 95);
             this.label1.TabIndex = 3;
             this.label1.Text = "主要修改內容";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -68,10 +68,10 @@
             this.label2.AutoSize = true;
             this.label2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label2.Font = new System.Drawing.Font("新細明體", 12F);
-            this.label2.Location = new System.Drawing.Point(4, 96);
+            this.label2.Location = new System.Drawing.Point(4, 95);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(868, 96);
+            this.label2.Size = new System.Drawing.Size(868, 95);
             this.label2.TabIndex = 3;
             this.label2.Text = "條件";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -82,7 +82,7 @@
             this.SetButton.Location = new System.Drawing.Point(4, 4);
             this.SetButton.Margin = new System.Windows.Forms.Padding(4);
             this.SetButton.Name = "SetButton";
-            this.SetButton.Size = new System.Drawing.Size(427, 65);
+            this.SetButton.Size = new System.Drawing.Size(427, 68);
             this.SetButton.TabIndex = 0;
             this.SetButton.Text = "設定";
             this.SetButton.UseVisualStyleBackColor = true;
@@ -94,7 +94,7 @@
             this.CancelBotton.Location = new System.Drawing.Point(439, 4);
             this.CancelBotton.Margin = new System.Windows.Forms.Padding(4);
             this.CancelBotton.Name = "CancelBotton";
-            this.CancelBotton.Size = new System.Drawing.Size(427, 65);
+            this.CancelBotton.Size = new System.Drawing.Size(427, 68);
             this.CancelBotton.TabIndex = 5;
             this.CancelBotton.Text = "取消";
             this.CancelBotton.UseVisualStyleBackColor = true;
@@ -109,12 +109,12 @@
             this.tableLayoutPanel2.Controls.Add(this.CancelBotton, 1, 0);
             this.tableLayoutPanel2.Controls.Add(this.SetButton, 0, 0);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(3, 290);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(3, 287);
             this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(870, 73);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(870, 76);
             this.tableLayoutPanel2.TabIndex = 7;
             // 
             // tableLayoutPanel1

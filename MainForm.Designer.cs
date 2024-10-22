@@ -195,6 +195,7 @@ namespace NewPingTool
             this.Status_Bar_RunStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_Bar_Debug = new System.Windows.Forms.ToolStripStatusLabel();
+            this.LogsValue_Set_MaxLogCounter = new System.Windows.Forms.ToolStripMenuItem();
             Log_Time = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
@@ -1084,7 +1085,7 @@ namespace NewPingTool
             this.Status_Menu});
             this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
             this.MenuStrip1.Name = "MenuStrip1";
-            this.MenuStrip1.Size = new System.Drawing.Size(1789, 27);
+            this.MenuStrip1.Size = new System.Drawing.Size(1789, 30);
             this.MenuStrip1.TabIndex = 24;
             this.MenuStrip1.Text = "menuStrip1";
             // 
@@ -1103,7 +1104,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart,
             this.Set_Menu_Cfg_IgnoreException});
             this.Set_Menu.Name = "Set_Menu";
-            this.Set_Menu.Size = new System.Drawing.Size(53, 23);
+            this.Set_Menu.Size = new System.Drawing.Size(53, 26);
             this.Set_Menu.Text = "設定";
             // 
             // Set_Menu_Cfg
@@ -1118,14 +1119,14 @@ namespace NewPingTool
             // Set_Menu_OutputCfg
             // 
             this.Set_Menu_OutputCfg.Name = "Set_Menu_OutputCfg";
-            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(167, 26);
+            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_OutputCfg.Text = "輸出設定檔";
             this.Set_Menu_OutputCfg.Click += new System.EventHandler(this.Set_Menu_OutputCfg_Click);
             // 
             // Set_Menu_IntputCfg
             // 
             this.Set_Menu_IntputCfg.Name = "Set_Menu_IntputCfg";
-            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(167, 26);
+            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(224, 26);
             this.Set_Menu_IntputCfg.Text = "使用設定檔";
             this.Set_Menu_IntputCfg.Click += new System.EventHandler(this.Set_Menu_IntputCfg_Click);
             // 
@@ -1418,7 +1419,7 @@ namespace NewPingTool
             this.Tracert_test_ToolStripMenuItem,
             this.Tool_Menu_OutputLogs});
             this.Tool_Menu.Name = "Tool_Menu";
-            this.Tool_Menu.Size = new System.Drawing.Size(53, 23);
+            this.Tool_Menu.Size = new System.Drawing.Size(53, 26);
             this.Tool_Menu.Text = "工具";
             // 
             // Tool_Menu_GetInternet
@@ -1461,14 +1462,14 @@ namespace NewPingTool
             // Tool_Menu_OutputLog_txt
             // 
             this.Tool_Menu_OutputLog_txt.Name = "Tool_Menu_OutputLog_txt";
-            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_OutputLog_txt.Size = new System.Drawing.Size(166, 26);
             this.Tool_Menu_OutputLog_txt.Text = "匯出成 .txt";
             this.Tool_Menu_OutputLog_txt.Click += new System.EventHandler(this.Tool_Menu_OutputLog_txt_Click);
             // 
             // Tool_Menu_OutputLog_csv
             // 
             this.Tool_Menu_OutputLog_csv.Name = "Tool_Menu_OutputLog_csv";
-            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(224, 26);
+            this.Tool_Menu_OutputLog_csv.Size = new System.Drawing.Size(166, 26);
             this.Tool_Menu_OutputLog_csv.Text = "匯出成 .csv";
             this.Tool_Menu_OutputLog_csv.Click += new System.EventHandler(this.Tool_Menu_OutputLog_csv_Click);
             // 
@@ -1479,8 +1480,9 @@ namespace NewPingTool
             this.LogsValue_Medium,
             this.LogsValue_High,
             this.LogsValue_Reset,
-            this.LogsValue_Set_TimeColor,
             this.LogsValue_Set_TimeFormat,
+            this.LogsValue_Set_TimeColor,
+            this.LogsValue_Set_MaxLogCounter,
             this.toolStripSeparator2,
             this.LogsColor,
             this.LogsColor_Locate,
@@ -1491,7 +1493,7 @@ namespace NewPingTool
             this.LogsColor_Reason,
             this.toolStripSeparator3});
             this.Logs_Menu.Name = "Logs_Menu";
-            this.Logs_Menu.Size = new System.Drawing.Size(53, 23);
+            this.Logs_Menu.Size = new System.Drawing.Size(53, 26);
             this.Logs_Menu.Text = "紀錄";
             // 
             // LogsValue_Low
@@ -1613,7 +1615,7 @@ namespace NewPingTool
             this.toolStripSeparator1,
             this.Status_Messager_Debug_Visible});
             this.Status_Menu.Name = "Status_Menu";
-            this.Status_Menu.Size = new System.Drawing.Size(68, 23);
+            this.Status_Menu.Size = new System.Drawing.Size(68, 26);
             this.Status_Menu.Text = "狀態欄";
             // 
             // StatusBar_MessageColor_Set
@@ -1728,6 +1730,13 @@ namespace NewPingTool
             this.Status_Bar_Debug.Size = new System.Drawing.Size(76, 24);
             this.Status_Bar_Debug.Text = "Debug";
             this.Status_Bar_Debug.Visible = false;
+            // 
+            // LogsValue_Set_MaxLogCounter
+            // 
+            this.LogsValue_Set_MaxLogCounter.Name = "LogsValue_Set_MaxLogCounter";
+            this.LogsValue_Set_MaxLogCounter.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_Set_MaxLogCounter.Text = "最大紀錄資料數";
+            this.LogsValue_Set_MaxLogCounter.Click += new System.EventHandler(this.LogsValue_Set_MaxLogCounter_Click);
             // 
             // MainForm
             // 
@@ -1923,6 +1932,7 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem LogsValue_Set_TimeColor;
         private System.Windows.Forms.ToolStripMenuItem Tracert_test_ToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_IgnoreException;
+        private System.Windows.Forms.ToolStripMenuItem LogsValue_Set_MaxLogCounter;
     }
 }
 
