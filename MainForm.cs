@@ -2490,9 +2490,9 @@ namespace NewPingTool
 
         private void LogsValue_Set_MaxLogCounter_Click(object sender, EventArgs e)
         {
-            IntSetValueForm NewForm = new IntSetValueForm("設定最大紀錄比數(預設值"+MaxLogsCounter+")",
+            IntSetValueForm NewForm = new IntSetValueForm("設定最大紀錄比數 (預設值為5000 當前" + MaxLogsCounter + ")",
                                                           "條件:只允許正整數",
-                                                          5000);
+                                                          MaxLogsCounter);
             NewForm.Owner = this; //設定控制視窗
             NewForm.ShowDialog(); //顯示設定值視窗
             if (newValue < 5)
@@ -2508,7 +2508,7 @@ namespace NewPingTool
             else if (newValue <= 0)
             {
                 MessageBox.Show("請指定有效的延遲!\n格式: 只能是數字且為正整數", "參數錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"間隔\"的值，因為資料框中的格式錯誤!", SeriousError);
+                ChangeStatus("初始化作業已自動終止!", Error, "已自動修正\"最大紀錄筆數\"的值，因為設定的值將造成錯誤!", SeriousError);
                 MaxLogsCounter = 5000;
             }
             else
