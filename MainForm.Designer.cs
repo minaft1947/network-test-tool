@@ -168,8 +168,9 @@ namespace NewPingTool
             this.LogsValue_Medium = new System.Windows.Forms.ToolStripMenuItem();
             this.LogsValue_High = new System.Windows.Forms.ToolStripMenuItem();
             this.LogsValue_Reset = new System.Windows.Forms.ToolStripMenuItem();
-            this.LogsValue_Set_TimeColor = new System.Windows.Forms.ToolStripMenuItem();
             this.LogsValue_Set_TimeFormat = new System.Windows.Forms.ToolStripMenuItem();
+            this.LogsValue_Set_TimeColor = new System.Windows.Forms.ToolStripMenuItem();
+            this.LogsValue_Set_MaxLogCounter = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.LogsColor = new System.Windows.Forms.ToolStripMenuItem();
             this.LogsColor_Locate = new System.Windows.Forms.ToolStripMenuItem();
@@ -195,7 +196,8 @@ namespace NewPingTool
             this.Status_Bar_RunStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_bar_separate3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.Status_Bar_Debug = new System.Windows.Forms.ToolStripStatusLabel();
-            this.LogsValue_Set_MaxLogCounter = new System.Windows.Forms.ToolStripMenuItem();
+            this.label15 = new System.Windows.Forms.Label();
+            this.MaxLogsCounter_textBox = new System.Windows.Forms.TextBox();
             Log_Time = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
@@ -423,16 +425,20 @@ namespace NewPingTool
             // tableLayoutPanel6
             // 
             this.tableLayoutPanel6.AutoSize = true;
-            this.tableLayoutPanel6.ColumnCount = 5;
+            this.tableLayoutPanel6.ColumnCount = 6;
             this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 122F));
             this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 92F));
             this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 136F));
             this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
-            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 418F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 136F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 41F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel6.Controls.Add(this.label9, 0, 0);
             this.tableLayoutPanel6.Controls.Add(this.label10, 2, 0);
             this.tableLayoutPanel6.Controls.Add(this.textBox12, 3, 0);
             this.tableLayoutPanel6.Controls.Add(this.textBox11, 1, 0);
+            this.tableLayoutPanel6.Controls.Add(this.label15, 4, 0);
+            this.tableLayoutPanel6.Controls.Add(this.MaxLogsCounter_textBox, 5, 0);
             this.tableLayoutPanel6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel6.Location = new System.Drawing.Point(2, 168);
             this.tableLayoutPanel6.Margin = new System.Windows.Forms.Padding(2);
@@ -497,11 +503,11 @@ namespace NewPingTool
             this.tableLayoutPanel7.AutoSize = true;
             this.tableLayoutPanel7.ColumnCount = 7;
             this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 145F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 70F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 68F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 78F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 118F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 73F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 95F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 79F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 83F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 116F));
             this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 299F));
             this.tableLayoutPanel7.Controls.Add(this.textBox14, 6, 0);
             this.tableLayoutPanel7.Controls.Add(this.label4, 0, 0);
@@ -523,7 +529,7 @@ namespace NewPingTool
             // 
             this.textBox14.Dock = System.Windows.Forms.DockStyle.Fill;
             this.textBox14.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox14.Location = new System.Drawing.Point(579, 2);
+            this.textBox14.Location = new System.Drawing.Point(593, 2);
             this.textBox14.Margin = new System.Windows.Forms.Padding(2);
             this.textBox14.Name = "textBox14";
             this.textBox14.ReadOnly = true;
@@ -549,10 +555,10 @@ namespace NewPingTool
             this.label14.AutoSize = true;
             this.label14.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label14.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label14.Location = new System.Drawing.Point(461, 0);
+            this.label14.Location = new System.Drawing.Point(477, 0);
             this.label14.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(114, 36);
+            this.label14.Size = new System.Drawing.Size(112, 36);
             this.label14.TabIndex = 42;
             this.label14.Text = "封包遺失率:";
             this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -564,7 +570,7 @@ namespace NewPingTool
             this.textBox5.Location = new System.Drawing.Point(147, 2);
             this.textBox5.Margin = new System.Windows.Forms.Padding(2);
             this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(66, 31);
+            this.textBox5.Size = new System.Drawing.Size(69, 31);
             this.textBox5.TabIndex = 16;
             this.textBox5.Text = "1000";
             // 
@@ -573,10 +579,10 @@ namespace NewPingTool
             this.label8.AutoSize = true;
             this.label8.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label8.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label8.Location = new System.Drawing.Point(217, 0);
+            this.label8.Location = new System.Drawing.Point(220, 0);
             this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(94, 36);
+            this.label8.Size = new System.Drawing.Size(91, 36);
             this.label8.TabIndex = 26;
             this.label8.Text = "成敗次數:";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -589,7 +595,7 @@ namespace NewPingTool
             this.textBox9.Margin = new System.Windows.Forms.Padding(2);
             this.textBox9.Name = "textBox9";
             this.textBox9.ReadOnly = true;
-            this.textBox9.Size = new System.Drawing.Size(64, 31);
+            this.textBox9.Size = new System.Drawing.Size(75, 31);
             this.textBox9.TabIndex = 27;
             this.textBox9.Text = "N/A";
             // 
@@ -597,11 +603,11 @@ namespace NewPingTool
             // 
             this.textBox10.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.textBox10.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox10.Location = new System.Drawing.Point(383, 2);
+            this.textBox10.Location = new System.Drawing.Point(394, 2);
             this.textBox10.Margin = new System.Windows.Forms.Padding(2);
             this.textBox10.Name = "textBox10";
             this.textBox10.ReadOnly = true;
-            this.textBox10.Size = new System.Drawing.Size(74, 31);
+            this.textBox10.Size = new System.Drawing.Size(79, 31);
             this.textBox10.TabIndex = 28;
             this.textBox10.Text = "N/A";
             // 
@@ -610,12 +616,12 @@ namespace NewPingTool
             this.tableLayoutPanel8.AutoSize = true;
             this.tableLayoutPanel8.ColumnCount = 7;
             this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
-            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 59F));
-            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 59F));
+            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
+            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
             this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
-            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 146F));
-            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 144F));
-            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 272F));
+            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 96F));
+            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 164F));
+            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 316F));
             this.tableLayoutPanel8.Controls.Add(this.TextBox13, 6, 0);
             this.tableLayoutPanel8.Controls.Add(this.label3, 0, 0);
             this.tableLayoutPanel8.Controls.Add(this.label13, 5, 0);
@@ -636,11 +642,11 @@ namespace NewPingTool
             // 
             this.TextBox13.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.TextBox13.Font = new System.Drawing.Font("新細明體", 12F);
-            this.TextBox13.Location = new System.Drawing.Point(606, 3);
+            this.TextBox13.Location = new System.Drawing.Point(618, 3);
             this.TextBox13.Margin = new System.Windows.Forms.Padding(2);
             this.TextBox13.Name = "TextBox13";
             this.TextBox13.ReadOnly = true;
-            this.TextBox13.Size = new System.Drawing.Size(268, 31);
+            this.TextBox13.Size = new System.Drawing.Size(312, 31);
             this.TextBox13.TabIndex = 41;
             this.TextBox13.Text = "32";
             // 
@@ -662,12 +668,12 @@ namespace NewPingTool
             this.label13.AutoSize = true;
             this.label13.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label13.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label13.Location = new System.Drawing.Point(462, 0);
+            this.label13.Location = new System.Drawing.Point(454, 0);
             this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(140, 38);
+            this.label13.Size = new System.Drawing.Size(160, 38);
             this.label13.TabIndex = 40;
-            this.label13.Text = "封包大小(字節):";
+            this.label13.Text = "封包大小(位元組):";
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // textBox3
@@ -677,7 +683,7 @@ namespace NewPingTool
             this.textBox3.Location = new System.Drawing.Point(100, 3);
             this.textBox3.Margin = new System.Windows.Forms.Padding(2);
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(55, 31);
+            this.textBox3.Size = new System.Drawing.Size(76, 31);
             this.textBox3.TabIndex = 13;
             this.textBox3.Text = "50";
             // 
@@ -685,11 +691,11 @@ namespace NewPingTool
             // 
             this.textBox4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.textBox4.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox4.Location = new System.Drawing.Point(159, 3);
+            this.textBox4.Location = new System.Drawing.Point(180, 3);
             this.textBox4.Margin = new System.Windows.Forms.Padding(2);
             this.textBox4.Name = "textBox4";
             this.textBox4.ReadOnly = true;
-            this.textBox4.Size = new System.Drawing.Size(55, 31);
+            this.textBox4.Size = new System.Drawing.Size(76, 31);
             this.textBox4.TabIndex = 14;
             this.textBox4.Text = "0";
             // 
@@ -698,7 +704,7 @@ namespace NewPingTool
             this.label7.AutoSize = true;
             this.label7.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label7.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label7.Location = new System.Drawing.Point(218, 0);
+            this.label7.Location = new System.Drawing.Point(260, 0);
             this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(94, 38);
@@ -710,11 +716,11 @@ namespace NewPingTool
             // 
             this.textBox8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.textBox8.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox8.Location = new System.Drawing.Point(316, 3);
+            this.textBox8.Location = new System.Drawing.Point(358, 3);
             this.textBox8.Margin = new System.Windows.Forms.Padding(2);
             this.textBox8.Name = "textBox8";
             this.textBox8.ReadOnly = true;
-            this.textBox8.Size = new System.Drawing.Size(142, 31);
+            this.textBox8.Size = new System.Drawing.Size(92, 31);
             this.textBox8.TabIndex = 25;
             this.textBox8.Text = "N/A";
             // 
@@ -723,10 +729,10 @@ namespace NewPingTool
             this.tableLayoutPanel9.AutoSize = true;
             this.tableLayoutPanel9.ColumnCount = 6;
             this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 106F));
-            this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
-            this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
-            this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 145F));
-            this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 128F));
+            this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 155F));
+            this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 95F));
+            this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 95F));
+            this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 129F));
             this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel9.Controls.Add(this.SetRunTimerBox, 5, 0);
             this.tableLayoutPanel9.Controls.Add(this.label1, 0, 0);
@@ -748,11 +754,11 @@ namespace NewPingTool
             this.SetRunTimerBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.SetRunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
             this.SetRunTimerBox.ForeColor = System.Drawing.SystemColors.MenuText;
-            this.SetRunTimerBox.Location = new System.Drawing.Point(589, 3);
+            this.SetRunTimerBox.Location = new System.Drawing.Point(582, 3);
             this.SetRunTimerBox.Margin = new System.Windows.Forms.Padding(2);
             this.SetRunTimerBox.Name = "SetRunTimerBox";
             this.SetRunTimerBox.ReadOnly = true;
-            this.SetRunTimerBox.Size = new System.Drawing.Size(285, 31);
+            this.SetRunTimerBox.Size = new System.Drawing.Size(292, 31);
             this.SetRunTimerBox.TabIndex = 39;
             this.SetRunTimerBox.Text = "以計數器執行...";
             this.SetRunTimerBox.TextChanged += new System.EventHandler(this.SetRunTimerBox_TextChanged);
@@ -775,10 +781,10 @@ namespace NewPingTool
             this.label12.AutoSize = true;
             this.label12.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label12.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label12.Location = new System.Drawing.Point(461, 0);
+            this.label12.Location = new System.Drawing.Point(453, 0);
             this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(124, 38);
+            this.label12.Size = new System.Drawing.Size(125, 38);
             this.label12.TabIndex = 38;
             this.label12.Text = "持續執行(秒):";
             this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -790,7 +796,7 @@ namespace NewPingTool
             this.textBox2.Location = new System.Drawing.Point(108, 3);
             this.textBox2.Margin = new System.Windows.Forms.Padding(2);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(106, 31);
+            this.textBox2.Size = new System.Drawing.Size(151, 31);
             this.textBox2.TabIndex = 3;
             this.textBox2.Text = "1000";
             this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
@@ -800,10 +806,10 @@ namespace NewPingTool
             this.label6.AutoSize = true;
             this.label6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label6.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label6.Location = new System.Drawing.Point(218, 0);
+            this.label6.Location = new System.Drawing.Point(263, 0);
             this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(94, 38);
+            this.label6.Size = new System.Drawing.Size(91, 38);
             this.label6.TabIndex = 22;
             this.label6.Text = "平均延遲:";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -812,11 +818,11 @@ namespace NewPingTool
             // 
             this.textBox7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.textBox7.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox7.Location = new System.Drawing.Point(316, 3);
+            this.textBox7.Location = new System.Drawing.Point(358, 3);
             this.textBox7.Margin = new System.Windows.Forms.Padding(2);
             this.textBox7.Name = "textBox7";
             this.textBox7.ReadOnly = true;
-            this.textBox7.Size = new System.Drawing.Size(141, 31);
+            this.textBox7.Size = new System.Drawing.Size(91, 31);
             this.textBox7.TabIndex = 24;
             this.textBox7.Text = "N/A";
             // 
@@ -825,10 +831,10 @@ namespace NewPingTool
             this.tableLayoutPanel10.AutoSize = true;
             this.tableLayoutPanel10.ColumnCount = 6;
             this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 62F));
-            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 152F));
-            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
-            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 146F));
-            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 95F));
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 198F));
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 96F));
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 94F));
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 96F));
             this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel10.Controls.Add(this.label2, 0, 0);
             this.tableLayoutPanel10.Controls.Add(this.label11, 4, 0);
@@ -863,10 +869,10 @@ namespace NewPingTool
             this.label11.AutoSize = true;
             this.label11.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label11.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label11.Location = new System.Drawing.Point(460, 0);
+            this.label11.Location = new System.Drawing.Point(452, 0);
             this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(91, 38);
+            this.label11.Size = new System.Drawing.Size(92, 38);
             this.label11.TabIndex = 36;
             this.label11.Text = "經過時間:";
             this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -878,7 +884,7 @@ namespace NewPingTool
             this.textBox1.Location = new System.Drawing.Point(64, 3);
             this.textBox1.Margin = new System.Windows.Forms.Padding(2);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(148, 31);
+            this.textBox1.Size = new System.Drawing.Size(194, 31);
             this.textBox1.TabIndex = 2;
             this.textBox1.Text = "127.0.0.1";
             this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
@@ -887,11 +893,11 @@ namespace NewPingTool
             // 
             this.textBox6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.textBox6.Font = new System.Drawing.Font("新細明體", 12F);
-            this.textBox6.Location = new System.Drawing.Point(314, 3);
+            this.textBox6.Location = new System.Drawing.Point(358, 3);
             this.textBox6.Margin = new System.Windows.Forms.Padding(2);
             this.textBox6.Name = "textBox6";
             this.textBox6.ReadOnly = true;
-            this.textBox6.Size = new System.Drawing.Size(142, 31);
+            this.textBox6.Size = new System.Drawing.Size(90, 31);
             this.textBox6.TabIndex = 21;
             this.textBox6.Text = "N/A";
             // 
@@ -900,10 +906,10 @@ namespace NewPingTool
             this.label5.AutoSize = true;
             this.label5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label5.Font = new System.Drawing.Font("新細明體", 11F);
-            this.label5.Location = new System.Drawing.Point(216, 0);
+            this.label5.Location = new System.Drawing.Point(262, 0);
             this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(94, 38);
+            this.label5.Size = new System.Drawing.Size(92, 38);
             this.label5.TabIndex = 20;
             this.label5.Text = "最高延遲:";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -912,11 +918,11 @@ namespace NewPingTool
             // 
             this.RunTimerBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.RunTimerBox.Font = new System.Drawing.Font("新細明體", 12F);
-            this.RunTimerBox.Location = new System.Drawing.Point(555, 3);
+            this.RunTimerBox.Location = new System.Drawing.Point(548, 3);
             this.RunTimerBox.Margin = new System.Windows.Forms.Padding(2);
             this.RunTimerBox.Name = "RunTimerBox";
             this.RunTimerBox.ReadOnly = true;
-            this.RunTimerBox.Size = new System.Drawing.Size(319, 31);
+            this.RunTimerBox.Size = new System.Drawing.Size(326, 31);
             this.RunTimerBox.TabIndex = 37;
             this.RunTimerBox.Text = "N/A";
             // 
@@ -967,7 +973,7 @@ namespace NewPingTool
             // Logs_Delay
             // 
             this.Logs_Delay.Text = "延遲";
-            this.Logs_Delay.Width = 59;
+            this.Logs_Delay.Width = 65;
             // 
             // Logs_Packsize
             // 
@@ -1085,7 +1091,7 @@ namespace NewPingTool
             this.Status_Menu});
             this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
             this.MenuStrip1.Name = "MenuStrip1";
-            this.MenuStrip1.Size = new System.Drawing.Size(1789, 30);
+            this.MenuStrip1.Size = new System.Drawing.Size(1789, 27);
             this.MenuStrip1.TabIndex = 24;
             this.MenuStrip1.Text = "menuStrip1";
             // 
@@ -1104,7 +1110,7 @@ namespace NewPingTool
             this.Set_Menu_Cfg_Chart,
             this.Set_Menu_Cfg_IgnoreException});
             this.Set_Menu.Name = "Set_Menu";
-            this.Set_Menu.Size = new System.Drawing.Size(53, 26);
+            this.Set_Menu.Size = new System.Drawing.Size(53, 23);
             this.Set_Menu.Text = "設定";
             // 
             // Set_Menu_Cfg
@@ -1119,14 +1125,14 @@ namespace NewPingTool
             // Set_Menu_OutputCfg
             // 
             this.Set_Menu_OutputCfg.Name = "Set_Menu_OutputCfg";
-            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(224, 26);
+            this.Set_Menu_OutputCfg.Size = new System.Drawing.Size(167, 26);
             this.Set_Menu_OutputCfg.Text = "輸出設定檔";
             this.Set_Menu_OutputCfg.Click += new System.EventHandler(this.Set_Menu_OutputCfg_Click);
             // 
             // Set_Menu_IntputCfg
             // 
             this.Set_Menu_IntputCfg.Name = "Set_Menu_IntputCfg";
-            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(224, 26);
+            this.Set_Menu_IntputCfg.Size = new System.Drawing.Size(167, 26);
             this.Set_Menu_IntputCfg.Text = "使用設定檔";
             this.Set_Menu_IntputCfg.Click += new System.EventHandler(this.Set_Menu_IntputCfg_Click);
             // 
@@ -1419,7 +1425,7 @@ namespace NewPingTool
             this.Tracert_test_ToolStripMenuItem,
             this.Tool_Menu_OutputLogs});
             this.Tool_Menu.Name = "Tool_Menu";
-            this.Tool_Menu.Size = new System.Drawing.Size(53, 26);
+            this.Tool_Menu.Size = new System.Drawing.Size(53, 23);
             this.Tool_Menu.Text = "工具";
             // 
             // Tool_Menu_GetInternet
@@ -1493,7 +1499,7 @@ namespace NewPingTool
             this.LogsColor_Reason,
             this.toolStripSeparator3});
             this.Logs_Menu.Name = "Logs_Menu";
-            this.Logs_Menu.Size = new System.Drawing.Size(53, 26);
+            this.Logs_Menu.Size = new System.Drawing.Size(53, 23);
             this.Logs_Menu.Text = "紀錄";
             // 
             // LogsValue_Low
@@ -1524,6 +1530,13 @@ namespace NewPingTool
             this.LogsValue_Reset.Text = "恢復預設值";
             this.LogsValue_Reset.Click += new System.EventHandler(this.LogsValue_Reset_Click);
             // 
+            // LogsValue_Set_TimeFormat
+            // 
+            this.LogsValue_Set_TimeFormat.Name = "LogsValue_Set_TimeFormat";
+            this.LogsValue_Set_TimeFormat.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_Set_TimeFormat.Text = "修改時間格式";
+            this.LogsValue_Set_TimeFormat.Click += new System.EventHandler(this.LogsValue_Set_TimeFormat_Click);
+            // 
             // LogsValue_Set_TimeColor
             // 
             this.LogsValue_Set_TimeColor.Name = "LogsValue_Set_TimeColor";
@@ -1531,12 +1544,12 @@ namespace NewPingTool
             this.LogsValue_Set_TimeColor.Text = "修改時間顏色";
             this.LogsValue_Set_TimeColor.Click += new System.EventHandler(this.LogsValue_Set_TimeColor_Click);
             // 
-            // LogsValue_Set_TimeFormat
+            // LogsValue_Set_MaxLogCounter
             // 
-            this.LogsValue_Set_TimeFormat.Name = "LogsValue_Set_TimeFormat";
-            this.LogsValue_Set_TimeFormat.Size = new System.Drawing.Size(224, 26);
-            this.LogsValue_Set_TimeFormat.Text = "修改時間格式";
-            this.LogsValue_Set_TimeFormat.Click += new System.EventHandler(this.LogsValue_Set_TimeFormat_Click);
+            this.LogsValue_Set_MaxLogCounter.Name = "LogsValue_Set_MaxLogCounter";
+            this.LogsValue_Set_MaxLogCounter.Size = new System.Drawing.Size(224, 26);
+            this.LogsValue_Set_MaxLogCounter.Text = "最大紀錄資料數";
+            this.LogsValue_Set_MaxLogCounter.Click += new System.EventHandler(this.LogsValue_Set_MaxLogCounter_Click);
             // 
             // toolStripSeparator2
             // 
@@ -1615,7 +1628,7 @@ namespace NewPingTool
             this.toolStripSeparator1,
             this.Status_Messager_Debug_Visible});
             this.Status_Menu.Name = "Status_Menu";
-            this.Status_Menu.Size = new System.Drawing.Size(68, 26);
+            this.Status_Menu.Size = new System.Drawing.Size(68, 23);
             this.Status_Menu.Text = "狀態欄";
             // 
             // StatusBar_MessageColor_Set
@@ -1731,12 +1744,29 @@ namespace NewPingTool
             this.Status_Bar_Debug.Text = "Debug";
             this.Status_Bar_Debug.Visible = false;
             // 
-            // LogsValue_Set_MaxLogCounter
+            // label15
             // 
-            this.LogsValue_Set_MaxLogCounter.Name = "LogsValue_Set_MaxLogCounter";
-            this.LogsValue_Set_MaxLogCounter.Size = new System.Drawing.Size(224, 26);
-            this.LogsValue_Set_MaxLogCounter.Text = "最大紀錄資料數";
-            this.LogsValue_Set_MaxLogCounter.Click += new System.EventHandler(this.LogsValue_Set_MaxLogCounter_Click);
+            this.label15.AutoSize = true;
+            this.label15.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label15.Font = new System.Drawing.Font("新細明體", 11F);
+            this.label15.Location = new System.Drawing.Point(461, 0);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(130, 39);
+            this.label15.TabIndex = 34;
+            this.label15.Text = "最大紀錄筆數:";
+            this.label15.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // MaxLogsCounter_textBox
+            // 
+            this.MaxLogsCounter_textBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.MaxLogsCounter_textBox.Font = new System.Drawing.Font("新細明體", 11F);
+            this.MaxLogsCounter_textBox.Location = new System.Drawing.Point(597, 3);
+            this.MaxLogsCounter_textBox.Name = "MaxLogsCounter_textBox";
+            this.MaxLogsCounter_textBox.ReadOnly = true;
+            this.MaxLogsCounter_textBox.Size = new System.Drawing.Size(276, 29);
+            this.MaxLogsCounter_textBox.TabIndex = 35;
             // 
             // MainForm
             // 
@@ -1933,6 +1963,8 @@ namespace NewPingTool
         private System.Windows.Forms.ToolStripMenuItem Tracert_test_ToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem Set_Menu_Cfg_IgnoreException;
         private System.Windows.Forms.ToolStripMenuItem LogsValue_Set_MaxLogCounter;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.TextBox MaxLogsCounter_textBox;
     }
 }
 

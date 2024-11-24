@@ -605,9 +605,17 @@ namespace NewPingTool
                 {
                     chart1.ChartAreas[0].AxisY.ScaleView.Size = MaxMs;
                 }
-                if (Logs_listView.Items.Count >= MaxLogsCounter)
+                //如果資料數大於指定的值則移除列表內的第0項
+                //if (chart1.Series[0].Points.Count >= MaxLogsCounter || chart1.Series[1].Points.Count >= MaxLogsCounter || chart1.Series[2].Points.Count >= MaxLogsCounter)
+                //{
+                //    chart1.Series[0].Points.RemoveAt(1);
+                //    chart1.Series[1].Points.RemoveAt(1);
+                //    chart1.Series[2].Points.RemoveAt(1);
+                //}
+                //如果資料數大於指定的值則移除列表內的第0項
+                if (chart1.Series[1].Points.Count >= MaxLogsCounter)
                 {
-                    Logs_listView.Items.RemoveAt(0);
+                    chart1.Series[1].Points.Clear();
                 }
                 //如果在執行次數填入-1
                 if (textBox3.Text == "-1" || string.IsNullOrWhiteSpace(textBox3.Text) == true || !textBox3.Text.All(char.IsDigit) || Convert.ToInt32(textBox3.Text) < 0)
@@ -823,7 +831,7 @@ namespace NewPingTool
             {
                 Data_Ipaddress.ForeColor = Color.RoyalBlue;
             }
-            if (LogsColor_Reason.Checked == true && r.Options == null) //V6
+            if (LogsColor_Locate.Checked == true && r.Options == null) //V6
             {
                 Data_Ipaddress.ForeColor = Color.Crimson;
             }
@@ -857,7 +865,19 @@ namespace NewPingTool
                 Data_Item_Packsize.ForeColor = Color.Black;
             }
             //ttl
-            if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) > Math.Round(Convert.ToInt32(textBox11.Text) * 0.8) && r.Options != null)
+            if (LogsColor_TTL.Checked == true && TTL.ToString() == "Error")
+            {
+                Data_Item_TTL.ForeColor = Color.Red;
+            }
+            else if (LogsColor_TTL.Checked == true && TTL.ToString() == "Null")
+            {
+                Data_Item_TTL.ForeColor = Color.Gray;
+            }
+            else if (LogsColor_TTL.Checked == true && TTL.ToString() == "無")
+            {
+                Data_Item_TTL.ForeColor = Color.Gray;
+            }
+            else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) > Math.Round(Convert.ToInt32(textBox11.Text) * 0.8) && r.Options != null)
             {
                 Data_Item_TTL.ForeColor = Color.RoyalBlue;
             }
@@ -872,14 +892,6 @@ namespace NewPingTool
             else if (LogsColor_TTL.Checked == true && Convert.ToInt32(TTL.ToString()) < Math.Round(Convert.ToInt32(textBox11.Text) * 0.2) && r.Options != null)
             {
                 Data_Item_TTL.ForeColor = Color.DarkRed;
-            }
-            else if (LogsColor_TTL.Checked == true && TTL.ToString() == "Error")
-            {
-                Data_Item_TTL.ForeColor = Color.Red;
-            }
-            else if (LogsColor_TTL.Checked == true && TTL.ToString() == "Null")
-            {
-                Data_Item_TTL.ForeColor = Color.Gray;
             }
             else
             {
@@ -1046,7 +1058,8 @@ namespace NewPingTool
                 textBox7.Text = NowMs.ToString();
                 textBox8.Text = MinMs.ToString();
             }
-
+            //同步最大資料筆數設定
+            MaxLogsCounter_textBox.Text = MaxLogsCounter.ToString();
             //檢查完成，取得目前表單內被填入的必要資訊。
             Ticks = Convert.ToInt32(textBox2.Text);
             timeout = Convert.ToInt32(textBox5.Text);
@@ -1880,7 +1893,6 @@ namespace NewPingTool
             Type dgvType = this.Logs_listView.GetType();
             PropertyInfo pi = dgvType.GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic);
             pi.SetValue(this.Logs_listView, true, null);
-
             //var result = MessageBox.Show("使用前說明:\n由於目前該工具部分功能與程式碼(例:端口測試)還不夠完善，其所得測試結果僅供參考，不建議用於需要高精度或安全之工作環境，另外也不允許將該工具用做任何違反法律條例之操作，若仍然使用本工具所出現之任何事故，由於已事先聲明風險，作者既不會負擔任何法律責任也不會提供任何賠償，經使用者閱讀後按下\"確認\"即代表已遵守目前的使用條款。", "使用前注意事項:", MessageBoxButtons.OKCancel, MessageBoxIcon.Asterisk);
             //if (result == DialogResult.OK)
             //{
@@ -2515,6 +2527,8 @@ namespace NewPingTool
             {
                 MaxLogsCounter = newValue;
                 ChangeStatus("同步設定作業已完成!!", info, "已將最大紀錄比數設為" + newValue, info);
+                //同步最大資料筆數設定
+                MaxLogsCounter_textBox.Text = MaxLogsCounter.ToString();
             }
         }
     }
